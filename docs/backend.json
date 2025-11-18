@@ -1,0 +1,376 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the CareerCompass platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "userType": {
+          "type": "string",
+          "description": "Type of user (e.g., student, school, teacher, professional)."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the user.",
+          "format": "email"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "First name of the user."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "Last name of the user."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the user account was created.",
+          "format": "date-time"
+        },
+        "lastLogin": {
+          "type": "string",
+          "description": "Timestamp indicating the user's last login.",
+          "format": "date-time"
+        },
+        "profileId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: User 1:1 UserProfile)"
+        }
+      },
+      "required": [
+        "id",
+        "userType",
+        "email",
+        "firstName",
+        "lastName",
+        "createdAt"
+      ]
+    },
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Stores user profile information, linked to a specific user account.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user profile."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:1 UserProfile)"
+        },
+        "profilePicture": {
+          "type": "string",
+          "description": "URL to the user's profile picture.",
+          "format": "uri"
+        },
+        "bio": {
+          "type": "string",
+          "description": "A brief biography or description of the user."
+        },
+        "location": {
+          "type": "string",
+          "description": "The user's location."
+        },
+        "interests": {
+          "type": "array",
+          "description": "An array of user interests.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "userId"
+      ]
+    },
+    "PersonalityQuizResponse": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PersonalityQuizResponse",
+      "type": "object",
+      "description": "Stores responses from a user to a personality quiz, used for career roadmap generation.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the quiz response."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N PersonalityQuizResponse)"
+        },
+        "quizId": {
+          "type": "string",
+          "description": "Reference to Quiz. (Relationship: Quiz 1:N PersonalityQuizResponse)"
+        },
+        "response": {
+          "type": "string",
+          "description": "JSON string containing the quiz questions and user responses."
+        },
+        "completedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the quiz was completed.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "response",
+        "completedAt",
+        "quizId"
+      ]
+    },
+    "CareerRoadmap": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CareerRoadmap",
+      "type": "object",
+      "description": "Represents a personalized career roadmap generated for a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the career roadmap."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N CareerRoadmap)"
+        },
+        "roadmapData": {
+          "type": "string",
+          "description": "JSON string containing the roadmap data (steps, resources, etc.)."
+        },
+        "generatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the roadmap was generated.",
+          "format": "date-time"
+        },
+        "personalityQuizResponseId": {
+          "type": "string",
+          "description": "Reference to PersonalityQuizResponse. (Relationship: PersonalityQuizResponse 1:1 CareerRoadmap)"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "roadmapData",
+        "generatedAt",
+        "personalityQuizResponseId"
+      ]
+    },
+    "Notification": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Notification",
+      "type": "object",
+      "description": "Represents a notification sent to a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the notification."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Notification)"
+        },
+        "type": {
+          "type": "string",
+          "description": "Type of notification (e.g., email, SMS)."
+        },
+        "message": {
+          "type": "string",
+          "description": "Content of the notification."
+        },
+        "sentAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the notification was sent.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the notification (e.g., sent, delivered, failed)."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "type",
+        "message",
+        "sentAt",
+        "status"
+      ]
+    },
+    "Quiz": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Quiz",
+      "type": "object",
+      "description": "Represents the personality quiz for roadmap generation",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for the quiz."
+        },
+        "title": {
+          "type": "string",
+          "description": "The quiz title"
+        },
+        "questions": {
+          "type": "string",
+          "description": "The questions in JSON format."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the quiz"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "questions"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user account information. The userId parameter is the Firebase Auth UID.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The Firebase Auth UID of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/profiles/{profileId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores user profile information related to a specific user.  This is a subcollection of the user's document. Includes denormalized data for authorization independence if profile-level authorization is needed.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The Firebase Auth UID of the user who owns the profile."
+            },
+            {
+              "name": "profileId",
+              "description": "The unique ID of the user profile."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/quizResponses/{quizResponseId}",
+        "definition": {
+          "entityName": "PersonalityQuizResponse",
+          "schema": {
+            "$ref": "#/backend/entities/PersonalityQuizResponse"
+          },
+          "description": "Stores quiz responses for a specific user. A subcollection under the user's document.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The Firebase Auth UID of the user who took the quiz."
+            },
+            {
+              "name": "quizResponseId",
+              "description": "The unique ID of the quiz response."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/careerRoadmaps/{careerRoadmapId}",
+        "definition": {
+          "entityName": "CareerRoadmap",
+          "schema": {
+            "$ref": "#/backend/entities/CareerRoadmap"
+          },
+          "description": "Stores career roadmaps generated for a specific user.  A subcollection under the user's document.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The Firebase Auth UID of the user who owns the roadmap."
+            },
+            {
+              "name": "careerRoadmapId",
+              "description": "The unique ID of the career roadmap."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/notifications/{notificationId}",
+        "definition": {
+          "entityName": "Notification",
+          "schema": {
+            "$ref": "#/backend/entities/Notification"
+          },
+          "description": "Stores notifications for a specific user. A subcollection under the user's document.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The Firebase Auth UID of the user."
+            },
+            {
+              "name": "notificationId",
+              "description": "The unique ID of the notification."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/quizzes/{quizId}",
+        "definition": {
+          "entityName": "Quiz",
+          "schema": {
+            "$ref": "#/backend/entities/Quiz"
+          },
+          "description": "Stores the personality quizzes used for roadmap generation.",
+          "params": [
+            {
+              "name": "quizId",
+              "description": "The unique ID of the quiz."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_admin/{userId}",
+        "definition": {
+          "entityName": "roles_admin",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "This collection is used to store administrator roles. Document existence grants admin access.  Content is ignored.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The Firebase Auth UID of the admin user."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support CareerCompass's core features while adhering to the principles of Authorization Independence, Structural Segregation, Access Modeling, and Data Clarity.  The primary goal is to enable secure and scalable data access with easily auditable security rules. \n\nAuthorization Independence: Achieved through path-based ownership for user-specific data and membership maps for collaborative data (if applicable in future expansions). Data needed for authorization within subcollections (e.g., user roles or ownership) are denormalized into those subcollections, avoiding `get()` calls in security rules. For instance, the `UserProfile` collection is separate and linked via `userId`, but if profile-specific access control was needed based on user attributes, those attributes would be duplicated in `UserProfile`.\n\nStructural Segregation:  User-specific data is stored under `/users/{userId}`. This isolates data with similar access control requirements, simplifying security rules. The quiz and roadmap are placed as subcollections for scaling and simplicity.\n\nAccess Modeling:  Private user data follows the path-based ownership model (`/users/{userId}/...`).  This inherently restricts access to the user and admins (via existence checks in `/roles_admin/{userId}`).\n\nQAPs Support: The structure enables secure `list` operations. Since user data is segregated, listing roadmaps or quiz responses under a user is secure by default based on the path. Future collaborative features utilizing membership maps will allow secure listing of shared resources based on membership.  Global roles are managed via existence checks in the `/roles_admin/{userId}` collection, ensuring that only admins can perform administrative functions. This avoids filtering within rules, ensuring that listing operations are governed by existence-based rules only.\n\nDBAC (Database-Based Access Control) - Administration access is granted to uids listed in the `/roles_admin/{uid}` collection. This is based on existence, and is checked directly via `exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid))"
+  }
+}
