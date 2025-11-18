@@ -1,0 +1,255 @@
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+} from '@/components/ui/card';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import {
+  MessageSquare,
+  Search,
+  UserPlus,
+  Send,
+  ArrowLeft,
+} from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { ScrollArea } from '@/components/ui/scroll-area';
+
+const mentors = [
+  {
+    name: 'Dr. Evelyn Reed',
+    role: 'AI Researcher @ Google',
+    specialty: 'Machine Learning',
+    avatar: 'https://picsum.photos/seed/mentor1/200/200',
+    online: true,
+  },
+  {
+    name: 'Marcus Chen',
+    role: 'Lead Game Developer @ Epic Games',
+    specialty: 'Game Design',
+    avatar: 'https://picsum.photos/seed/mentor2/200/200',
+    online: false,
+  },
+  {
+    name: 'Aisha Khan',
+    role: 'Senior UX Designer @ Adobe',
+    specialty: 'User Experience',
+    avatar: 'https://picsum.photos/seed/mentor3/200/200',
+    online: true,
+  },
+  {
+    name: 'Ben Carter',
+    role: 'Astrophysicist @ NASA',
+    specialty: 'Space Exploration',
+    avatar: 'https://picsum.photos/seed/mentor4/200/200',
+    online: false,
+  },
+];
+
+const peers = [
+  {
+    name: 'Leo Maxwell',
+    interests: ['Coding', 'Robotics'],
+    avatar: 'https://picsum.photos/seed/peer1/200/200',
+    online: true,
+  },
+  {
+    name: 'Sofia Reyes',
+    interests: ['Digital Art', 'Storytelling'],
+    avatar: 'https://picsum.photos/seed/peer2/200/200',
+    online: true,
+  },
+  {
+    name: 'Jamal Green',
+    interests: ['Biology', 'Chess'],
+    avatar: 'https://picsum.photos/seed/peer3/200/200',
+    online: false,
+  },
+];
+
+type ChatTarget = {
+  name: string;
+  avatar: string;
+};
+
+function ChatWindow({
+  chatTarget,
+  onBack,
+}: {
+  chatTarget: ChatTarget;
+  onBack: () => void;
+}) {
+  return (
+    <Card className="flex flex-col h-[600px]">
+      <CardHeader className="flex flex-row items-center gap-4 border-b">
+        <Button variant="ghost" size="icon" onClick={onBack}>
+          <ArrowLeft className="h-5 w-5" />
+        </Button>
+        <Avatar>
+          <AvatarImage src={chatTarget.avatar} alt={chatTarget.name} />
+          <AvatarFallback>{chatTarget.name.charAt(0)}</AvatarFallback>
+        </Avatar>
+        <h3 className="font-semibold">{chatTarget.name}</h3>
+      </CardHeader>
+      <CardContent className="flex-1 p-0">
+        <ScrollArea className="h-full p-6">
+          <div className="space-y-4">
+            <div className="flex items-end gap-2">
+              <Avatar className="h-8 w-8">
+                <AvatarImage src={chatTarget.avatar} />
+                <AvatarFallback>{chatTarget.name.charAt(0)}</AvatarFallback>
+              </Avatar>
+              <div className="rounded-lg bg-muted p-3 max-w-xs">
+                <p className="text-sm">
+                  Hey! Thanks for reaching out. What's on your mind?
+                </p>
+              </div>
+            </div>
+            <div className="flex items-end gap-2 justify-end">
+              <div className="rounded-lg bg-primary text-primary-foreground p-3 max-w-xs">
+                <p className="text-sm">
+                  Hi! I'm really interested in machine learning and saw your
+                  profile. I'd love to ask a few questions!
+                </p>
+              </div>
+              <Avatar className="h-8 w-8">
+                <AvatarFallback>U</AvatarFallback>
+              </Avatar>
+            </div>
+            <p className="text-center text-xs text-muted-foreground">
+              This is a prototype. Chat functionality is not live.
+            </p>
+          </div>
+        </ScrollArea>
+      </CardContent>
+      <CardFooter className="border-t pt-6">
+        <div className="relative w-full">
+          <Input placeholder="Type a message..." className="pr-12" />
+          <Button
+            size="icon"
+            variant="ghost"
+            className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8"
+          >
+            <Send className="h-5 w-5" />
+          </Button>
+        </div>
+      </CardFooter>
+    </Card>
+  );
+}
+
+export default function CommunityPage() {
+  const [chatTarget, setChatTarget] = useState<ChatTarget | null>(null);
+
+  if (chatTarget) {
+    return (
+      <div className="container mx-auto py-12 px-4 md:px-6">
+        <ChatWindow chatTarget={chatTarget} onBack={() => setChatTarget(null)} />
+      </div>
+    );
+  }
+
+  return (
+    <div className="container mx-auto py-12 px-4 md:px-6">
+      <div className="text-center mb-12">
+        <h1 className="text-4xl font-headline font-bold tracking-tighter sm:text-5xl">
+          Connect & Grow
+        </h1>
+        <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">
+          Find mentors who can guide you and peers who share your interests.
+          Start a conversation and build your network.
+        </p>
+      </div>
+
+      <div className="max-w-xl mx-auto mb-12">
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+          <Input
+            placeholder="Search for mentors, peers, or topics..."
+            className="pl-10"
+          />
+        </div>
+      </div>
+
+      {/* Mentors Section */}
+      <section>
+        <h2 className="text-3xl font-headline font-bold mb-6">
+          Find a Mentor
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {mentors.map((mentor) => (
+            <Card key={mentor.name} className="text-center">
+              <CardHeader>
+                <Avatar className="w-24 h-24 mx-auto mb-4 relative">
+                  <AvatarImage src={mentor.avatar} alt={mentor.name} />
+                  <AvatarFallback>{mentor.name.charAt(0)}</AvatarFallback>
+                  {mentor.online && (
+                    <span className="absolute bottom-1 right-1 block h-4 w-4 rounded-full bg-green-500 border-2 border-card" />
+                  )}
+                </Avatar>
+                <h3 className="font-semibold text-lg">{mentor.name}</h3>
+                <p className="text-sm text-muted-foreground">{mentor.role}</p>
+              </CardHeader>
+              <CardContent>
+                <Badge variant="secondary">{mentor.specialty}</Badge>
+              </CardContent>
+              <CardFooter>
+                <Button
+                  className="w-full"
+                  onClick={() => setChatTarget(mentor)}
+                >
+                  <MessageSquare className="mr-2" /> Chat
+                </Button>
+              </CardFooter>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Peers Section */}
+      <section className="mt-16">
+        <h2 className="text-3xl font-headline font-bold mb-6">
+          Connect with Peers
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {peers.map((peer) => (
+            <Card key={peer.name} className="text-center">
+              <CardHeader>
+                <Avatar className="w-24 h-24 mx-auto mb-4 relative">
+                  <AvatarImage src={peer.avatar} alt={peer.name} />
+                  <AvatarFallback>{peer.name.charAt(0)}</AvatarFallback>
+                   {peer.online && (
+                    <span className="absolute bottom-1 right-1 block h-4 w-4 rounded-full bg-green-500 border-2 border-card" />
+                  )}
+                </Avatar>
+                <h3 className="font-semibold text-lg">{peer.name}</h3>
+              </CardHeader>
+              <CardContent className="flex flex-wrap justify-center gap-2">
+                {peer.interests.map((interest) => (
+                  <Badge key={interest} variant="outline">
+                    {interest}
+                  </Badge>
+                ))}
+              </CardContent>
+              <CardFooter>
+                <Button
+                  variant="outline"
+                  className="w-full"
+                  onClick={() => setChatTarget(peer)}
+                >
+                  <UserPlus className="mr-2" /> Connect
+                </Button>
+              </CardFooter>
+            </Card>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

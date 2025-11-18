@@ -24,6 +24,8 @@ import { getAuth } from 'firebase/auth';
 
 const mainNav = [
   { title: 'Quiz', href: '/quiz' },
+  { title: 'Community', href: '/community' },
+  { title: 'Learning Library', href: '/learning-library' },
   { title: 'About', href: '/about' },
   { title: 'Contact', href: '/contact' },
 ];
