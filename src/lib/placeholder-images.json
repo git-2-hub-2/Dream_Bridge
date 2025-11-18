@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "A young student sitting at a desk, looking thoughtfully at a laptop with a bright lightbulb illustration above her head.",
+      "imageUrl": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3R1ZGVudCUyMGxlYXJuaW5nfGVufDB8fHx8MTc2MzQ2MDM3Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "student learning"
+    },
+    {
+      "id": "feature-quiz",
+      "description": "A stylized icon representing a brain with puzzle pieces.",
+      "imageUrl": "https://images.unsplash.com/photo-1577401239170-897942555fb3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwdXp6bGUlMjBicmFpbnxlbnwwfHx8fDE3NjMzOTUxMjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "puzzle brain"
+    },
+    {
+      "id": "feature-dashboard",
+      "description": "A stylized icon of a dashboard with various charts and graphs.",
+      "imageUrl": "https://images.unsplash.com/photo-1649881927251-46644283751a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkYXNoYm9hcmQlMjBjaGFydHN8ZW58MHx8fHwxNzYzNDE0MzM1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dashboard charts"
+    },
+    {
+      "id": "feature-community",
+      "description": "A stylized icon of a group of diverse people connected by lines.",
+      "imageUrl": "https://images.unsplash.com/photo-1656370465119-cb8d6735bda3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwZW9wbGUlMjBuZXR3b3JrfGVufDB8fHx8MTc2MzQyNzg2Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "people network"
+    },
+    {
+      "id": "testimonial-1",
+      "description": "Headshot of a smiling teenage girl.",
+      "imageUrl": "https://images.unsplash.com/photo-1717654298160-d0a8f45df1fc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzdHVkZW50JTIwZmFjZXxlbnwwfHx8fDE3NjM0ODM1MjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "student face"
+    },
+    {
+      "id": "testimonial-2",
+      "description": "Headshot of a friendly-looking male teacher in his 40s.",
+      "imageUrl": "https://images.unsplash.com/photo-1758685848426-fcff62c9fd64?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0ZWFjaGVyJTIwZmFjZXxlbnwwfHx8fDE3NjM0ODM1MjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "teacher face"
+    },
+    {
+      "id": "about-hero",
+      "description": "A diverse group of professionals collaborating around a table.",
+      "imageUrl": "https://images.unsplash.com/photo-1557804506-669a67965ba0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0ZWFtJTIwd29ya2luZ3xlbnwwfHx8fDE3NjM0MDMzMTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "team working"
+    },
+    {
+      "id": "login-image",
+      "description": "An abstract geometric pattern with calm blue tones.",
+      "imageUrl": "https://images.unsplash.com/photo-1617691185331-3bcfc7284c3e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhYnN0cmFjdCUyMGJsdWV8ZW58MHx8fHwxNzYzMzcwNjg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract blue"
+    }
+  ]
 }
