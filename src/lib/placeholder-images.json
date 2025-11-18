@@ -39,14 +39,50 @@
     {
       "id": "about-hero",
       "description": "A diverse group of professionals collaborating around a table.",
-      "imageUrl": "https://images.unsplash.com/photo-1557804506-669a67965ba0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0ZWFtJTIwd29ya2luZ3xlbnwwfHx8fDE3NjM0MDMzMTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1557804506-669a67965ba0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0ZWFtJTIwd29ya2luZ3xlbnwwfHx8fDE3NjM0MDMzMTN8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "team working"
     },
     {
       "id": "login-image",
       "description": "An abstract geometric pattern with calm blue tones.",
-      "imageUrl": "https://images.unsplash.com/photo-1617691185331-3bcfc7284c3e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhYnN0cmFjdCUyMGJsdWV8ZW58MHx8fHwxNzYzMzcwNjg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1617691185331-3bcfc7284c3e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhYnN0cmFjdCUyMGJsdWV8ZW58MHx8fHwxNzYzMzcwNjg3fDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "abstract blue"
+    },
+    {
+      "id": "blog-image-finding-your-passion",
+      "description": "A compass on a map, symbolizing guidance and discovery.",
+      "imageUrl": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxqb3VybmV5fGVufDB8fHx8MTc2NTM4MTU3OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "journey discovery"
+    },
+    {
+      "id": "author-image-finding-your-passion",
+      "description": "Headshot of a friendly female career counselor.",
+      "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjB3b21hbnxlbnwwfHx8fDE3NjUzODE2MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "professional woman"
+    },
+    {
+      "id": "blog-image-tech-career-myths",
+      "description": "A neon sign that says 'MYTHS' in a dark room.",
+      "imageUrl": "https://images.unsplash.com/photo-1531379415843-6a58a9928545?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYW4lMjBjb2Rpbmd8ZW58MHx8fHwxNzY1MzgxNzA4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man coding"
+    },
+    {
+      "id": "author-image-tech-career-myths",
+      "description": "Headshot of a young, smiling male software engineer.",
+      "imageUrl": "https://images.unsplash.com/photo-1557862921-37829c790f19?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBtYW58ZW58MHx8fHwxNzY1MzgxNzUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "professional man"
+    },
+    {
+      "id": "blog-image-importance-of-soft-skills",
+      "description": "Two people shaking hands in a modern office.",
+      "imageUrl": "https://images.unsplash.com/photo-1520880352219-1cf3f3489376?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzb2Z0JTIwc2tpbGxzfGVufDB8fHx8MTc2NTM4MTgwMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "soft skills"
+    },
+    {
+      "id": "author-image-importance-of-soft-skills",
+      "description": "Headshot of a confident HR manager.",
+      "imageUrl": "https://images.unsplash.com/photo-1580489944761-15a19d654956?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwcm9mZXNzaW9uYWwlMjB3b21hbnxlbnwwfHx8fDE3NjUzODE2MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "professional woman"
     }
   ]
 }

@@ -26,6 +26,7 @@ const mainNav = [
   { title: 'Quiz', href: '/quiz' },
   { title: 'Community', href: '/community' },
   { title: 'Learning Library', href: '/learning-library' },
+  { title: 'Blog', href: '/blog' },
   { title: 'About', href: '/about' },
   { title: 'Contact', href: '/contact' },
 ];
