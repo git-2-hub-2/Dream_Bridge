@@ -1,13 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
-import {
-  Menu,
-  BookOpenCheck,
-  Languages,
-  ChevronDown,
-} from 'lucide-react';
+import { useState } from 'react';
+import { Menu, Languages, ChevronDown } from 'lucide-react';
 import { Logo } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import {
@@ -22,24 +17,14 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { UserNav } from '@/components/user-nav';
 
 const mainNav = [
-  { title: 'Dashboard', href: '/dashboard' },
   { title: 'Quiz', href: '/quiz' },
   { title: 'About', href: '/about' },
   { title: 'Contact', href: '/contact' },
 ];
 
 export function Header() {
-  // Mock authentication state
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
   const NavLink = ({
     href,
     children,
@@ -89,20 +74,6 @@ export function Header() {
             </DropdownMenuContent>
           </DropdownMenu>
 
-          {isClient &&
-            (isAuthenticated ? (
-              <UserNav />
-            ) : (
-              <div className="hidden sm:flex items-center gap-2">
-                <Button variant="ghost" asChild>
-                  <Link href="/login">Login</Link>
-                </Button>
-                <Button asChild>
-                  <Link href="/signup">Sign Up</Link>
-                </Button>
-              </div>
-            ))}
-
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="md:hidden">
@@ -125,22 +96,6 @@ export function Header() {
                     </SheetClose>
                   ))}
                 </nav>
-                <div className="mt-auto flex flex-col gap-2">
-                   {isClient && !isAuthenticated && (
-                     <>
-                        <SheetClose asChild>
-                            <Button variant="outline" asChild>
-                            <Link href="/login">Login</Link>
-                            </Button>
-                        </SheetClose>
-                        <SheetClose asChild>
-                            <Button asChild>
-                            <Link href="/signup">Sign Up</Link>
-                            </Button>
-                        </SheetClose>
-                     </>
-                   )}
-                </div>
               </div>
             </SheetContent>
           </Sheet>
