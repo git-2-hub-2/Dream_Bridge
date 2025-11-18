@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { Menu, Languages, ChevronDown } from 'lucide-react';
+import { Menu, Languages, ChevronDown, LogOut } from 'lucide-react';
 import { Logo } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import {
@@ -17,6 +18,9 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { ThemeToggle } from '@/components/theme-toggle';
+import { useAuth, useUser } from '@/firebase';
+import { getAuth } from 'firebase/auth';
 
 const mainNav = [
   { title: 'Quiz', href: '/quiz' },
@@ -25,6 +29,15 @@ const mainNav = [
 ];
 
 export function Header() {
+  const router = useRouter();
+  const { user, isUserLoading } = useUser();
+  const auth = useAuth();
+
+  const handleLogout = async () => {
+    await getAuth().signOut();
+    router.push('/');
+  };
+
   const NavLink = ({
     href,
     children,
@@ -57,8 +70,10 @@ export function Header() {
               {item.title}
             </NavLink>
           ))}
+          {user && <NavLink href="/dashboard">Dashboard</NavLink>}
         </nav>
         <div className="flex flex-1 items-center justify-end space-x-2">
+          <ThemeToggle />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="sm">
@@ -73,6 +88,25 @@ export function Header() {
               <DropdownMenuItem disabled>Français</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
+
+          {!isUserLoading && (
+            <div className="hidden md:flex items-center gap-2">
+              {user ? (
+                <Button variant="ghost" size="sm" onClick={handleLogout}>
+                  <LogOut className="h-4 w-4 mr-2" /> Logout
+                </Button>
+              ) : (
+                <>
+                  <Button asChild variant="ghost" size="sm">
+                    <Link href="/login">Login</Link>
+                  </Button>
+                  <Button asChild size="sm">
+                    <Link href="/signup">Sign Up</Link>
+                  </Button>
+                </>
+              )}
+            </div>
+          )}
 
           <Sheet>
             <SheetTrigger asChild>
@@ -95,7 +129,44 @@ export function Header() {
                       </NavLink>
                     </SheetClose>
                   ))}
+                  {user && (
+                    <SheetClose asChild>
+                      <NavLink href="/dashboard" className="text-lg">
+                        Dashboard
+                      </NavLink>
+                    </SheetClose>
+                  )}
                 </nav>
+                <div className="mt-auto flex flex-col gap-4">
+                  {!isUserLoading && (
+                    <>
+                      {user ? (
+                        <Button
+                          variant="ghost"
+                          onClick={() => {
+                            handleLogout();
+                          }}
+                        >
+                          <LogOut className="mr-2 h-4 w-4" />
+                          Logout
+                        </Button>
+                      ) : (
+                        <>
+                          <SheetClose asChild>
+                            <Button asChild variant="outline">
+                              <Link href="/login">Login</Link>
+                            </Button>
+                          </SheetClose>
+                          <SheetClose asChild>
+                            <Button asChild>
+                              <Link href="/signup">Sign Up</Link>
+                            </Button>
+                          </SheetClose>
+                        </>
+                      )}
+                    </>
+                  )}
+                </div>
               </div>
             </SheetContent>
           </Sheet>
