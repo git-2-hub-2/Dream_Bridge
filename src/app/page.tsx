@@ -94,7 +94,7 @@ export default function Home() {
             </div>
           </div>
           <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:grid-cols-3 mt-12">
-            <Card className="shadow-lg hover:shadow-xl transition-shadow">
+            <Card className="shadow-lg hover:shadow-xl transition-shadow flex flex-col">
               <CardHeader className="flex flex-col items-center text-center">
                 <div className="rounded-full bg-primary p-4">
                   <Puzzle className="h-8 w-8 text-primary-foreground" />
@@ -103,11 +103,11 @@ export default function Home() {
                   {pageContent.features.items[0].title}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="text-center text-muted-foreground">
+              <CardContent className="text-center text-muted-foreground flex-grow">
                 {pageContent.features.items[0].description}
               </CardContent>
             </Card>
-            <Card className="shadow-lg hover:shadow-xl transition-shadow">
+            <Card className="shadow-lg hover:shadow-xl transition-shadow flex flex-col">
               <CardHeader className="flex flex-col items-center text-center">
                 <div className="rounded-full bg-primary p-4">
                   <LayoutDashboard className="h-8 w-8 text-primary-foreground" />
@@ -116,11 +116,11 @@ export default function Home() {
                   {pageContent.features.items[1].title}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="text-center text-muted-foreground">
+              <CardContent className="text-center text-muted-foreground flex-grow">
                 {pageContent.features.items[1].description}
               </CardContent>
             </Card>
-            <Card className="shadow-lg hover:shadow-xl transition-shadow">
+            <Card className="shadow-lg hover:shadow-xl transition-shadow flex flex-col">
               <CardHeader className="flex flex-col items-center text-center">
                 <div className="rounded-full bg-primary p-4">
                   <Users className="h-8 w-8 text-primary-foreground" />
@@ -129,7 +129,7 @@ export default function Home() {
                   {pageContent.features.items[2].title}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="text-center text-muted-foreground">
+              <CardContent className="text-center text-muted-foreground flex-grow">
                 {pageContent.features.items[2].description}
               </CardContent>.
             </Card>
