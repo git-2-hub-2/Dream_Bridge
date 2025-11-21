@@ -41,7 +41,7 @@ export default function Home() {
       <section className="relative w-full py-20 md:py-32 lg:py-40 bg-card">
         <div className="container mx-auto px-4 md:px-6 text-center">
           <div className="max-w-3xl mx-auto">
-            <h1 className="text-4xl font-headline font-bold tracking-tighter sm:text-5xl md:text-6xl text-primary-foreground dark:text-primary">
+            <h1 className="text-4xl font-headline font-bold tracking-tighter sm:text-5xl md:text-6xl text-foreground dark:text-primary">
               Find Your Future, Today.
             </h1>
             <p className="mt-4 text-lg text-muted-foreground md:text-xl">
@@ -129,7 +129,7 @@ export default function Home() {
               <CardContent className="text-center text-muted-foreground">
                 Connect with professionals and educators, with multilingual
                 support for all users.
-              </CardContent>
+              </CardContent>.
             </Card>
           </div>
         </div>
