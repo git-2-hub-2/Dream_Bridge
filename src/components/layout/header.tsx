@@ -92,8 +92,7 @@ export function Header() {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem>English</DropdownMenuItem>
-              <DropdownMenuItem disabled>Español</DropdownMenuItem>
-              <DropdownMenuItem disabled>Français</DropdownMenuItem>
+              <DropdownMenuItem disabled>हिन्दी</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
 
