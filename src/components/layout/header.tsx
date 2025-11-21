@@ -93,23 +93,24 @@ export function Header() {
           ))}
         </nav>
         <div className="flex flex-1 items-center justify-end space-x-2">
-          <div className="hidden md:flex flex-1 items-center justify-end space-x-2">
+          <div className="hidden md:flex items-center justify-end space-x-2">
+              <ThemeToggle />
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="sm">
+                    <Languages className="h-4 w-4" />
+                    <span className="ml-2 hidden sm:inline">Language</span>
+                    <ChevronDown className="ml-1 h-4 w-4" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem onClick={() => setLanguage('en')}>English</DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setLanguage('hi')}>हिन्दी</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
               <AuthNav />
           </div>
-          <ThemeToggle />
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="sm">
-                <Languages className="h-4 w-4" />
-                <span className="ml-2 hidden sm:inline">Language</span>
-                <ChevronDown className="ml-1 h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={() => setLanguage('en')}>English</DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setLanguage('hi')}>हिन्दी</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          
 
           <Sheet>
             <SheetTrigger asChild>
@@ -133,7 +134,23 @@ export function Header() {
                     </SheetClose>
                   ))}
                 </nav>
-                <div className="mt-auto">
+                <div className="mt-auto space-y-4">
+                  <div className="flex justify-between">
+                    <ThemeToggle />
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="outline" size="sm">
+                          <Languages className="h-4 w-4" />
+                          <span className="ml-2">Language</span>
+                          <ChevronDown className="ml-1 h-4 w-4" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem onClick={() => setLanguage('en')}>English</DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => setLanguage('hi')}>हिन्दी</DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </div>
                     <AuthNav isMobile />
                 </div>
               </div>
