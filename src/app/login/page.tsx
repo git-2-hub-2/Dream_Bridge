@@ -17,7 +17,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { PlaceHolderImages, ImagePlaceholder } from '@/lib/placeholder-images';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function LoginPage() {
   const [email, setEmail] = React.useState('');
@@ -43,9 +43,20 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="w-full lg:grid lg:min-h-[calc(100vh-4rem)] lg:grid-cols-2 xl:min-h-[calc(100vh-4rem)]">
-      <div className="flex items-center justify-center py-12">
-        <Card className="mx-auto w-full max-w-md">
+    <div className="relative flex items-center justify-center min-h-[calc(100vh-4rem)] w-full">
+        {loginImage && (
+            <>
+                <Image
+                    src={loginImage.imageUrl}
+                    alt={loginImage.description}
+                    data-ai-hint={loginImage.imageHint}
+                    fill
+                    className="object-cover -z-10"
+                />
+                <div className="absolute inset-0 bg-black/50 -z-10" />
+            </>
+        )}
+        <Card className="mx-auto w-full max-w-md bg-background/80 backdrop-blur-sm">
           <CardHeader>
             <CardTitle className="text-2xl">Login</CardTitle>
             <CardDescription>
@@ -100,20 +111,6 @@ export default function LoginPage() {
             </div>
           </CardContent>
         </Card>
-      </div>
-      <div className="hidden bg-muted lg:block relative">
-        {loginImage && (
-            <Image
-                src={loginImage.imageUrl}
-                alt={loginImage.description}
-                data-ai-hint={loginImage.imageHint}
-                fill
-                className="object-cover dark:brightness-[0.3] dark:grayscale"
-            />
-        )}
-      </div>
     </div>
   );
 }
-
-    
