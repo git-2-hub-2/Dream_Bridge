@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import {
   Card,
@@ -11,7 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Search, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-const careerPaths = [
+const allCareerPaths = [
   {
     slug: 'software-engineer',
     title: 'Software Engineer',
@@ -45,6 +46,25 @@ const careerPaths = [
 ];
 
 export default function LearningLibraryPage() {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [filteredCareers, setFilteredCareers] = useState(allCareerPaths);
+
+  const handleSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const term = event.target.value;
+    setSearchTerm(term);
+    if (term.trim() === '') {
+      setFilteredCareers(allCareerPaths);
+    } else {
+      const lowercasedTerm = term.toLowerCase();
+      const filtered = allCareerPaths.filter(
+        (career) =>
+          career.title.toLowerCase().includes(lowercasedTerm) ||
+          career.description.toLowerCase().includes(lowercasedTerm)
+      );
+      setFilteredCareers(filtered);
+    }
+  };
+
   return (
     <div className="container mx-auto py-12 px-4 md:px-6">
       <div className="text-center mb-12">
@@ -61,14 +81,16 @@ export default function LearningLibraryPage() {
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input
-            placeholder="Search for topics, skills, or careers..."
+            placeholder="Search for a career path..."
             className="pl-10"
+            value={searchTerm}
+            onChange={handleSearch}
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {careerPaths.map((career) => (
+        {filteredCareers.map((career) => (
           <Link
             href={`/learning-library/${career.slug}`}
             key={career.slug}
@@ -83,6 +105,11 @@ export default function LearningLibraryPage() {
           </Link>
         ))}
       </div>
+      {filteredCareers.length === 0 && (
+          <div className="text-center col-span-full py-12">
+            <p className="text-muted-foreground">No career paths found matching your search.</p>
+          </div>
+        )}
 
       <div className="text-center mt-12">
         <Button variant="outline" asChild>
