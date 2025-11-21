@@ -54,22 +54,20 @@ function ResultsDisplay() {
           </CardHeader>
           <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {careerPaths.map((path) => (
-              <Link href={`/careers/${path.slug}`} key={path.slug} legacyBehavior>
-                <a className="block group">
-                    <Card className="h-full flex flex-col text-center hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                        <CardHeader>
-                            <CardTitle className="font-semibold">{path.title}</CardTitle>
-                        </CardHeader>
-                        <CardContent className="flex-grow">
-                            <p className="text-muted-foreground">{path.description}</p>
-                        </CardContent>
-                        <CardFooter className="justify-center">
-                             <span className="text-sm font-semibold text-primary group-hover:underline">
-                                Explore Path <ArrowRight className="inline-block ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                            </span>
-                        </CardFooter>
-                    </Card>
-                </a>
+              <Link href={`/careers/${path.slug}`} key={path.slug} className="block group">
+                <Card className="h-full flex flex-col text-center hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <CardHeader>
+                        <CardTitle className="font-semibold">{path.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex-grow">
+                        <p className="text-muted-foreground">{path.description}</p>
+                    </CardContent>
+                    <CardFooter className="justify-center">
+                         <span className="text-sm font-semibold text-primary group-hover:underline">
+                            Explore Path <ArrowRight className="inline-block ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        </span>
+                    </CardFooter>
+                </Card>
               </Link>
             ))}
           </CardContent>
