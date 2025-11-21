@@ -1,6 +1,9 @@
+'use client';
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/icons';
+import { useEffect, useState } from 'react';
 
 const SocialLink = ({
   href,
@@ -70,6 +73,12 @@ const LinkedinIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 export function Footer() {
+    const [year, setYear] = useState(new Date().getFullYear());
+
+    useEffect(() => {
+        setYear(new Date().getFullYear());
+    }, []);
+
   return (
     <footer className="bg-card border-t">
       <div className="container mx-auto px-4 md:px-6 py-8">
@@ -125,7 +134,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-8 text-center text-sm text-muted-foreground">
-          © {new Date().getFullYear()} CareerCompass. All rights reserved.
+          © {year} CareerCompass. All rights reserved.
         </div>
       </div>
     </footer>

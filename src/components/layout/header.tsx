@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
-import { Menu, Languages, ChevronDown, LogOut } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Menu, Languages, ChevronDown, LogOut, Loader2 } from 'lucide-react';
 import { Logo } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import {
@@ -31,32 +31,95 @@ const mainNav = [
   { title: 'Contact', href: '/contact' },
 ];
 
-export function Header() {
+const NavLink = ({
+  href,
+  children,
+  className = '',
+}: {
+  href: string;
+  children: React.ReactNode;
+  className?: string;
+}) => (
+  <Link
+    href={href}
+    className={`text-sm font-medium text-muted-foreground transition-colors hover:text-primary ${className}`}
+  >
+    {children}
+  </Link>
+);
+
+function AuthNav() {
   const router = useRouter();
   const { user, isUserLoading } = useUser();
   const auth = useAuth();
 
   const handleLogout = async () => {
-    await getAuth().signOut();
+    await auth.signOut();
     router.push('/');
   };
 
-  const NavLink = ({
-    href,
-    children,
-    className = '',
-  }: {
-    href: string;
-    children: React.ReactNode;
-    className?: string;
-  }) => (
-    <Link
-      href={href}
-      className={`text-sm font-medium text-muted-foreground transition-colors hover:text-primary ${className}`}
-    >
-      {children}
-    </Link>
+  if (isUserLoading) {
+    return <Loader2 className="h-5 w-5 animate-spin" />;
+  }
+
+  return (
+    <>
+      {user ? (
+        <>
+          <NavLink href="/dashboard">Dashboard</NavLink>
+          <div className="hidden md:flex items-center gap-2">
+            <Button variant="ghost" size="sm" onClick={handleLogout}>
+              <LogOut className="h-4 w-4 mr-2" /> Logout
+            </Button>
+          </div>
+          <div className="md:hidden">
+            <Button
+              variant="ghost"
+              className="w-full justify-start"
+              onClick={() => {
+                handleLogout();
+              }}
+            >
+              <LogOut className="mr-2 h-4 w-4" />
+              Logout
+            </Button>
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="hidden md:flex items-center gap-2">
+            <Button asChild variant="ghost" size="sm">
+              <Link href="/login">Login</Link>
+            </Button>
+            <Button asChild size="sm">
+              <Link href="/signup">Sign Up</Link>
+            </Button>
+          </div>
+          <div className="mt-auto flex flex-col gap-4 md:hidden">
+            <SheetClose asChild>
+              <Button asChild variant="outline">
+                <Link href="/login">Login</Link>
+              </Button>
+            </SheetClose>
+            <SheetClose asChild>
+              <Button asChild>
+                <Link href="/signup">Sign Up</Link>
+              </Button>
+            </SheetClose>
+          </div>
+        </>
+      )}
+    </>
   );
+}
+
+
+export function Header() {
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -73,7 +136,7 @@ export function Header() {
               {item.title}
             </NavLink>
           ))}
-          {user && <NavLink href="/dashboard">Dashboard</NavLink>}
+          {isClient && <AuthNav />}
         </nav>
         <div className="flex flex-1 items-center justify-end space-x-2">
           <ThemeToggle />
@@ -92,24 +155,9 @@ export function Header() {
             </DropdownMenuContent>
           </DropdownMenu>
 
-          {!isUserLoading && (
-            <div className="hidden md:flex items-center gap-2">
-              {user ? (
-                <Button variant="ghost" size="sm" onClick={handleLogout}>
-                  <LogOut className="h-4 w-4 mr-2" /> Logout
-                </Button>
-              ) : (
-                <>
-                  <Button asChild variant="ghost" size="sm">
-                    <Link href="/login">Login</Link>
-                  </Button>
-                  <Button asChild size="sm">
-                    <Link href="/signup">Sign Up</Link>
-                  </Button>
-                </>
-              )}
-            </div>
-          )}
+          <div className="md:hidden">
+           {isClient && <AuthNav />}
+          </div>
 
           <Sheet>
             <SheetTrigger asChild>
@@ -132,43 +180,14 @@ export function Header() {
                       </NavLink>
                     </SheetClose>
                   ))}
-                  {user && (
-                    <SheetClose asChild>
-                      <NavLink href="/dashboard" className="text-lg">
-                        Dashboard
-                      </NavLink>
+                  {isClient && (
+                     <SheetClose asChild>
+                      <div><AuthNav /></div>
                     </SheetClose>
                   )}
                 </nav>
-                <div className="mt-auto flex flex-col gap-4">
-                  {!isUserLoading && (
-                    <>
-                      {user ? (
-                        <Button
-                          variant="ghost"
-                          onClick={() => {
-                            handleLogout();
-                          }}
-                        >
-                          <LogOut className="mr-2 h-4 w-4" />
-                          Logout
-                        </Button>
-                      ) : (
-                        <>
-                          <SheetClose asChild>
-                            <Button asChild variant="outline">
-                              <Link href="/login">Login</Link>
-                            </Button>
-                          </SheetClose>
-                          <SheetClose asChild>
-                            <Button asChild>
-                              <Link href="/signup">Sign Up</Link>
-                            </Button>
-                          </SheetClose>
-                        </>
-                      )}
-                    </>
-                  )}
+                <div className="mt-auto">
+                    {isClient && <AuthNav />}
                 </div>
               </div>
             </SheetContent>
