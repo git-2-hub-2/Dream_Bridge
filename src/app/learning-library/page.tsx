@@ -2,25 +2,46 @@
 
 import Link from 'next/link';
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Search } from 'lucide-react';
+import { Search, ArrowRight } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 const careerPaths = [
-  { slug: 'software-engineer', title: 'Software Engineer' },
-  { slug: 'graphic-designer', title: 'Graphic Designer' },
-  { slug: 'data-scientist', title: 'Data Scientist' },
-  { slug: 'product-manager', title: 'Product Manager' },
-  { slug: 'digital-marketer', title: 'Digital Marketer' },
-  { slug: 'doctor', title: 'Doctor' },
-  { slug: 'architect', title: 'Architect' },
-  { slug: 'teacher', title: 'Teacher' },
-  { slug: 'chef', title: 'Chef' },
-  { slug: 'journalist', title: 'Journalist' },
+  {
+    slug: 'software-engineer',
+    title: 'Software Engineer',
+    description: 'Build the digital world, from apps to websites.',
+  },
+  {
+    slug: 'graphic-designer',
+    title: 'Graphic Designer',
+    description: 'Create stunning visuals that communicate ideas.',
+  },
+  {
+    slug: 'data-scientist',
+    title: 'Data Scientist',
+    description: 'Uncover insights from data to solve complex problems.',
+  },
+  {
+    slug: 'product-manager',
+    title: 'Product Manager',
+    description: 'Lead the vision and strategy behind a product.',
+  },
+  {
+    slug: 'digital-marketer',
+    title: 'Digital Marketer',
+    description: 'Connect with audiences online and grow brands.',
+  },
+  {
+    slug: 'doctor',
+    title: 'Doctor',
+    description: 'Care for patients and improve community health.',
+  },
 ];
 
 export default function LearningLibraryPage() {
@@ -36,7 +57,7 @@ export default function LearningLibraryPage() {
         </p>
       </div>
 
-      <div className="max-w-xl mx-auto mb-8">
+      <div className="max-w-xl mx-auto mb-12">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input
@@ -46,27 +67,29 @@ export default function LearningLibraryPage() {
         </div>
       </div>
 
-      <div className="max-w-2xl mx-auto">
-        <Accordion type="single" collapsible className="w-full">
-          <AccordionItem value="item-1">
-            <AccordionTrigger className="text-lg font-semibold">
-              Select a Career Path to Find Resources
-            </AccordionTrigger>
-            <AccordionContent>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
-                {careerPaths.map((career) => (
-                  <Link
-                    key={career.slug}
-                    href={`/learning-library/${career.slug}`}
-                    className="block p-4 border rounded-lg hover:bg-accent hover:text-accent-foreground transition-colors"
-                  >
-                    {career.title}
-                  </Link>
-                ))}
-              </div>
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {careerPaths.map((career) => (
+          <Link
+            href={`/learning-library/${career.slug}`}
+            key={career.slug}
+            className="block group"
+          >
+            <Card className="h-full hover:shadow-lg transition-shadow duration-300">
+              <CardHeader>
+                <CardTitle>{career.title}</CardTitle>
+                <CardDescription>{career.description}</CardDescription>
+              </CardHeader>
+            </Card>
+          </Link>
+        ))}
+      </div>
+
+      <div className="text-center mt-12">
+        <Button variant="outline" asChild>
+          <Link href="/careers">
+            Explore All Careers <ArrowRight className="ml-2 h-4 w-4" />
+          </Link>
+        </Button>
       </div>
     </div>
   );
