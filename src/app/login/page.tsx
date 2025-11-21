@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { useAuth } from '@/firebase';
@@ -43,20 +42,13 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative flex items-center justify-center min-h-[calc(100vh-4rem)] w-full">
-        {loginImage && (
-            <>
-                <Image
-                    src={loginImage.imageUrl}
-                    alt={loginImage.description}
-                    data-ai-hint={loginImage.imageHint}
-                    fill
-                    className="object-cover -z-10"
-                />
-                <div className="absolute inset-0 bg-black/50 -z-10" />
-            </>
-        )}
-        <Card className="mx-auto w-full max-w-md bg-background/80 backdrop-blur-sm">
+    <div
+      className="relative flex items-center justify-center min-h-[calc(100vh-4rem)] w-full bg-cover bg-center"
+      style={{ backgroundImage: `url(${loginImage?.imageUrl})` }}
+    >
+      <div className="absolute inset-0 bg-black/50 z-0" />
+      <div className="relative z-10 w-full max-w-md p-4">
+        <Card className="mx-auto w-full bg-background/80 backdrop-blur-sm">
           <CardHeader>
             <CardTitle className="text-2xl">Login</CardTitle>
             <CardDescription>
@@ -111,6 +103,7 @@ export default function LoginPage() {
             </div>
           </CardContent>
         </Card>
+      </div>
     </div>
   );
 }
