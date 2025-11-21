@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { Menu, Languages, ChevronDown } from 'lucide-react';
 import { Logo } from '@/components/icons';
 import { Button } from '@/components/ui/button';
@@ -19,6 +19,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { AuthNav } from '@/components/layout/auth-nav';
+import { cn } from '@/lib/utils';
 
 const mainNav = [
   { title: 'Quiz', href: '/quiz' },
@@ -37,23 +38,29 @@ const NavLink = ({
   href: string;
   children: React.ReactNode;
   className?: string;
-}) => (
-  <Link
-    href={href}
-    className={`text-sm font-medium text-muted-foreground transition-colors hover:text-primary ${className}`}
-  >
-    {children}
-  </Link>
-);
+}) => {
+  const pathname = usePathname();
+  const isActive = pathname === href;
+
+  return (
+    <Button
+      asChild
+      variant="ghost"
+      className={cn(
+        'transition-all duration-300',
+        isActive
+          ? 'text-primary shadow-[0_0_15px_hsl(var(--primary))]'
+          : 'text-muted-foreground hover:text-primary hover:shadow-[0_0_15px_hsl(var(--primary))]',
+        className
+      )}
+    >
+      <Link href={href}>{children}</Link>
+    </Button>
+  );
+};
 
 
 export function Header() {
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center">
@@ -63,7 +70,7 @@ export function Header() {
             CareerCompass
           </span>
         </Link>
-        <nav className="hidden gap-6 md:flex">
+        <nav className="hidden gap-2 md:flex">
           {mainNav.map((item) => (
             <NavLink key={item.href} href={item.href}>
               {item.title}
@@ -72,7 +79,7 @@ export function Header() {
         </nav>
         <div className="flex flex-1 items-center justify-end space-x-2">
           <div className="hidden md:flex flex-1 items-center justify-end space-x-2">
-              {isClient && <AuthNav />}
+              <AuthNav />
           </div>
           <ThemeToggle />
           <DropdownMenu>
@@ -103,17 +110,17 @@ export function Header() {
                   <Logo className="h-6 w-6 text-primary mr-2" />
                   <span className="font-bold font-headline">CareerCompass</span>
                 </Link>
-                <nav className="flex flex-col gap-6">
+                <nav className="flex flex-col gap-4">
                   {mainNav.map((item) => (
                     <SheetClose key={item.href} asChild>
-                      <NavLink href={item.href} className="text-lg">
+                      <NavLink href={item.href} className="text-lg w-full justify-start">
                         {item.title}
                       </NavLink>
                     </SheetClose>
                   ))}
                 </nav>
                 <div className="mt-auto">
-                    {isClient && <AuthNav isMobile />}
+                    <AuthNav isMobile />
                 </div>
               </div>
             </SheetContent>
