@@ -74,7 +74,7 @@ export function AuthNav({ isMobile = false }: { isMobile?: boolean }) {
           <Avatar className="h-8 w-8">
             <AvatarImage src={user?.photoURL || ''} alt={user?.displayName || 'User'} />
             <AvatarFallback>
-              {user ? (user.displayName?.charAt(0) || user.email?.charAt(0) || 'U') : <UserIcon className="h-5 w-5" />}
+              {user ? (user.displayName?.charAt(0) || user.email?.charAt(0) || 'U').toUpperCase() : <UserIcon className="h-5 w-5" />}
             </AvatarFallback>
           </Avatar>
         </Button>
@@ -93,6 +93,9 @@ export function AuthNav({ isMobile = false }: { isMobile?: boolean }) {
             <DropdownMenuSeparator />
             <DropdownMenuItem asChild>
               <Link href="/dashboard">Dashboard</Link>
+            </DropdownMenuItem>
+             <DropdownMenuItem asChild>
+              <Link href="/settings">Settings</Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleLogout}>
