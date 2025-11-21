@@ -33,11 +33,19 @@ export default function QuizPage() {
             <p className="max-w-2xl mx-auto mb-8">
               This short quiz is designed to understand your personality, interests, and strengths. Based on your answers, our AI will generate a personalized roadmap of potential careers that you might love.
             </p>
-            <Button asChild size="lg">
-              <Link href="/quiz/start">
-                Start the Quiz <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-            </Button>
+            {user ? (
+               <Button asChild size="lg">
+                <Link href="/quiz/start">
+                  Start the Quiz <ArrowRight className="ml-2 h-5 w-5" />
+                </Link>
+              </Button>
+            ) : (
+               <Button asChild size="lg">
+                <Link href="/login">
+                  Login to Start the Quiz <ArrowRight className="ml-2 h-5 w-5" />
+                </Link>
+              </Button>
+            )}
           </CardContent>
         </Card>
       </div>

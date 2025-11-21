@@ -33,6 +33,9 @@ export default function LoginPage() {
     setIsLoading(true);
     setError(null);
     try {
+      if (!auth) {
+        throw new Error('Auth service is not available.');
+      }
       await signInWithEmailAndPassword(auth, email, password);
       router.push('/dashboard');
     } catch (err: any) {

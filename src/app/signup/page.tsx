@@ -5,8 +5,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
-import { doc, setDoc } from 'firebase/firestore';
-import { useAuth, useFirestore } from '@/firebase';
+import { doc } from 'firebase/firestore';
+import { useAuth, useFirestore, setDocumentNonBlocking } from '@/firebase';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -19,7 +19,6 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { setDocumentNonBlocking } from '@/firebase';
 
 export default function SignupPage() {
   const [firstName, setFirstName] = useState('');
@@ -37,6 +36,12 @@ export default function SignupPage() {
     e.preventDefault();
     setIsLoading(true);
     setError(null);
+
+    if (!auth || !firestore) {
+      setError('Firebase services are not available.');
+      setIsLoading(false);
+      return;
+    }
 
     if (password.length < 6) {
       setError('Password should be at least 6 characters.');
@@ -67,7 +72,7 @@ export default function SignupPage() {
           email: user.email,
           firstName,
           lastName,
-          createdAt: new Date().toISOString(),
+          dateJoined: new Date().toISOString(),
         },
         { merge: true }
       );
