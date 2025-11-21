@@ -1,6 +1,6 @@
+
 'use client';
 
-import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, Languages, ChevronDown } from 'lucide-react';
@@ -20,6 +20,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { AuthNav } from '@/components/layout/auth-nav';
+import { useLanguage } from '@/components/language-provider';
 import { cn } from '@/lib/utils';
 
 const navLinks = {
@@ -72,7 +73,7 @@ const NavLink = ({
 
 
 export function Header() {
-  const [language, setLanguage] = useState<'en' | 'hi'>('en');
+  const { language, setLanguage } = useLanguage();
   const mainNav = navLinks[language];
 
   return (

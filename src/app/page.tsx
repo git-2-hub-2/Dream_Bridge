@@ -1,3 +1,5 @@
+
+'use client';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -17,6 +19,9 @@ import {
 } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { useLanguage } from '@/components/language-provider';
+import { content } from '@/lib/home-content';
+
 
 const heroImage = PlaceHolderImages.find((img) => img.id === 'hero');
 const featureQuizImage = PlaceHolderImages.find(
@@ -36,27 +41,28 @@ const testimonial2Image = PlaceHolderImages.find(
 );
 
 export default function Home() {
+  const { language } = useLanguage();
+  const pageContent = content[language];
+
   return (
     <div className="flex flex-col">
       <section className="relative w-full py-20 md:py-32 lg:py-40 bg-card">
         <div className="container mx-auto px-4 md:px-6 text-center">
           <div className="max-w-3xl mx-auto">
             <h1 className="text-4xl font-headline font-bold tracking-tighter sm:text-5xl md:text-6xl text-foreground dark:text-primary">
-              Find Your Future, Today.
+              {pageContent.hero.title}
             </h1>
             <p className="mt-4 text-lg text-muted-foreground md:text-xl">
-              CareerCompass helps young minds discover their passion and potential.
-              Our quiz-based platform provides a personalized roadmap for a
-              successful future.
+             {pageContent.hero.subtitle}
             </p>
             <div className="mt-8 flex justify-center gap-4">
               <Button asChild size="lg" className="font-bold">
                 <Link href="/quiz">
-                  Take the Free Quiz <ArrowRight className="ml-2 h-5 w-5" />
+                  {pageContent.hero.cta1} <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
               <Button asChild size="lg" variant="secondary" className="font-bold">
-                <Link href="/about">Learn More</Link>
+                <Link href="/about">{pageContent.hero.cta2}</Link>
               </Button>
             </div>
           </div>
@@ -77,14 +83,13 @@ export default function Home() {
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <div className="space-y-2">
               <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">
-                Key Features
+                {pageContent.features.tag}
               </div>
               <h2 className="text-3xl font-headline font-bold tracking-tighter sm:text-5xl">
-                A Compass for Every Student
+                {pageContent.features.title}
               </h2>
               <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                We provide powerful, easy-to-use tools to help students,
-                teachers, and schools navigate the world of careers.
+                {pageContent.features.subtitle}
               </p>
             </div>
           </div>
@@ -95,12 +100,11 @@ export default function Home() {
                   <Puzzle className="h-8 w-8 text-primary-foreground" />
                 </div>
                 <CardTitle className="font-headline mt-4">
-                  AI-Powered Quiz
+                  {pageContent.features.items[0].title}
                 </CardTitle>
               </CardHeader>
               <CardContent className="text-center text-muted-foreground">
-                Our fun and engaging personality quiz generates a personalized
-                career roadmap for early-schoolers.
+                {pageContent.features.items[0].description}
               </CardContent>
             </Card>
             <Card className="shadow-lg hover:shadow-xl transition-shadow">
@@ -109,12 +113,11 @@ export default function Home() {
                   <LayoutDashboard className="h-8 w-8 text-primary-foreground" />
                 </div>
                 <CardTitle className="font-headline mt-4">
-                  Analytics Dashboard
+                  {pageContent.features.items[1].title}
                 </CardTitle>
               </CardHeader>
               <CardContent className="text-center text-muted-foreground">
-                Role-based dashboards for students, teachers, and schools to
-                track progress and gain insights.
+                {pageContent.features.items[1].description}
               </CardContent>
             </Card>
             <Card className="shadow-lg hover:shadow-xl transition-shadow">
@@ -123,12 +126,11 @@ export default function Home() {
                   <Users className="h-8 w-8 text-primary-foreground" />
                 </div>
                 <CardTitle className="font-headline mt-4">
-                  Community & Support
+                  {pageContent.features.items[2].title}
                 </CardTitle>
               </CardHeader>
               <CardContent className="text-center text-muted-foreground">
-                Connect with professionals and educators, with multilingual
-                support for all users.
+                {pageContent.features.items[2].description}
               </CardContent>.
             </Card>
           </div>
@@ -140,14 +142,13 @@ export default function Home() {
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <div className="space-y-2">
               <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">
-                How It Works
+                {pageContent.howItWorks.tag}
               </div>
               <h2 className="text-3xl font-headline font-bold tracking-tighter sm:text-5xl">
-                Your Journey in 3 Simple Steps
+                {pageContent.howItWorks.title}
               </h2>
               <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Getting started with CareerCompass is as easy as one, two,
-                three.
+                {pageContent.howItWorks.subtitle}
               </p>
             </div>
           </div>
@@ -157,11 +158,10 @@ export default function Home() {
                 1
               </div>
               <h3 className="mt-4 text-xl font-headline font-bold">
-                Take the Quiz
+                {pageContent.howItWorks.steps[0].title}
               </h3>
               <p className="mt-2 text-muted-foreground">
-                Answer a few simple questions about your personality, interests,
-                and skills. It only takes a few minutes!
+                {pageContent.howItWorks.steps[0].description}
               </p>
             </div>
             <div className="flex flex-col items-center text-center">
@@ -169,11 +169,10 @@ export default function Home() {
                 2
               </div>
               <h3 className="mt-4 text-xl font-headline font-bold">
-                Get Your Roadmap
+                {pageContent.howItWorks.steps[1].title}
               </h3>
               <p className="mt-2 text-muted-foreground">
-                Our AI analyzes your answers to create a unique career roadmap
-                with suggested paths.
+                {pageContent.howItWorks.steps[1].description}
               </p>
             </div>
             <div className="flex flex-col items-center text-center">
@@ -181,11 +180,10 @@ export default function Home() {
                 3
               </div>
               <h3 className="mt-4 text-xl font-headline font-bold">
-                Explore & Grow
+                {pageContent.howItWorks.steps[2].title}
               </h3>
               <p className="mt-2 text-muted-foreground">
-                Use your dashboard to explore careers, track your progress, and
-                connect with mentors.
+                {pageContent.howItWorks.steps[2].description}
               </p>
             </div>
           </div>
@@ -195,14 +193,13 @@ export default function Home() {
       <section id="testimonials" className="w-full py-16 md:py-24 lg:py-32">
         <div className="container mx-auto px-4 md:px-6">
           <h2 className="text-3xl font-headline font-bold tracking-tighter sm:text-4xl md:text-5xl text-center">
-            Loved by Students and Educators
+            {pageContent.testimonials.title}
           </h2>
           <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 pt-12 sm:grid-cols-2">
             <Card className="bg-card">
               <CardContent className="pt-6">
                 <blockquote className="text-lg leading-relaxed">
-                  “CareerCompass opened my eyes to so many careers I never knew
-                  existed! The quiz was fun and the roadmap is super helpful.”
+                  {pageContent.testimonials.reviews[0].quote}
                 </blockquote>
               </CardContent>
               <CardFooter className="mt-4 flex items-center gap-4">
@@ -217,17 +214,17 @@ export default function Home() {
                   </Avatar>
                 )}
                 <div>
-                  <p className="font-semibold">Sarah J., Student</p>
-                  <p className="text-sm text-muted-foreground">8th Grade</p>
+                  <p className="font-semibold">{pageContent.testimonials.reviews[0].name}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {pageContent.testimonials.reviews[0].role}
+                  </p>
                 </div>
               </CardFooter>
             </Card>
             <Card className="bg-card">
               <CardContent className="pt-6">
                 <blockquote className="text-lg leading-relaxed">
-                  “An invaluable tool for our school. The analytics dashboard
-                  helps us guide our students more effectively than ever
-                  before.”
+                 {pageContent.testimonials.reviews[1].quote}
                 </blockquote>
               </CardContent>
               <CardFooter className="mt-4 flex items-center gap-4">
@@ -242,9 +239,9 @@ export default function Home() {
                   </Avatar>
                 )}
                 <div>
-                  <p className="font-semibold">Mr. David Chen</p>
+                  <p className="font-semibold">{pageContent.testimonials.reviews[1].name}</p>
                   <p className="text-sm text-muted-foreground">
-                    School Counselor
+                    {pageContent.testimonials.reviews[1].role}
                   </p>
                 </div>
               </CardFooter>
@@ -257,16 +254,15 @@ export default function Home() {
         <div className="container mx-auto grid items-center justify-center gap-4 px-4 text-center md:px-6">
           <div className="space-y-3">
             <h2 className="text-3xl font-headline font-bold md:text-4xl/tight">
-              Ready to Discover Your Path?
+              {pageContent.finalCta.title}
             </h2>
             <p className="mx-auto max-w-[600px] md:text-xl">
-              Take the first step towards a future you're passionate about.
-              Our quiz is free, quick, and made for you.
+              {pageContent.finalCta.subtitle}
             </p>
           </div>
           <div className="mx-auto w-full max-w-sm space-y-2">
             <Button asChild size="lg" variant="secondary" className="font-bold w-full">
-              <Link href="/quiz">Start Your Journey Now</Link>
+              <Link href="/quiz">{pageContent.finalCta.cta}</Link>
             </Button>
           </div>
         </div>
