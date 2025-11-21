@@ -1,9 +1,18 @@
+
 'use client';
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/icons';
 import { useEffect, useState } from 'react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { Languages, ChevronDown } from 'lucide-react';
+import { useLanguage } from '@/components/language-provider';
 
 const SocialLink = ({
   href,
@@ -74,6 +83,8 @@ const LinkedinIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export function Footer() {
     const [year, setYear] = useState(new Date().getFullYear());
+    const { setLanguage } = useLanguage();
+
 
     useEffect(() => {
         setYear(new Date().getFullYear());
@@ -121,7 +132,20 @@ export function Footer() {
               Quiz
             </Link>
           </nav>
-          <div className="flex gap-1 mt-4 md:mt-0">
+          <div className="flex items-center gap-1 mt-4 md:mt-0">
+             <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="sm">
+                  <Languages className="h-4 w-4" />
+                  <span className="ml-2 hidden sm:inline">Language</span>
+                  <ChevronDown className="ml-1 h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={() => setLanguage('en')}>English</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setLanguage('hi')}>हिन्दी</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <SocialLink href="https://twitter.com">
               <TwitterIcon className="w-5 h-5" />
             </SocialLink>
