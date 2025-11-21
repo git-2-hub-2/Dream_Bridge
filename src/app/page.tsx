@@ -131,7 +131,7 @@ export default function Home() {
               </CardHeader>
               <CardContent className="text-center text-muted-foreground flex-grow">
                 {pageContent.features.items[2].description}
-              </CardContent>.
+              </CardContent>
             </Card>
           </div>
         </div>
