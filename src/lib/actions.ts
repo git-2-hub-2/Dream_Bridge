@@ -47,11 +47,14 @@ export async function generatePersonalizedRoadmap(
     };
     
     const result = await generateRoadmap(roadmapInput);
-
-    if (result.careerRoadmap) {
+    
+    if (result.careerPaths) {
+      // This part is now handled on the client, but the action can still return success.
       return {
         message: 'Success!',
-        roadmap: result.careerRoadmap,
+        // The client will handle the redirect with the payload.
+        // We can pass the stringified data for server-side logging if needed.
+        roadmap: JSON.stringify(result.careerPaths)
       };
     } else {
         return { message: 'Failed to generate roadmap. The AI model did not return a result.' };

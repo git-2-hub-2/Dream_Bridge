@@ -23,8 +23,14 @@ const RoadmapInputSchema = z.object({
 });
 export type RoadmapInput = z.infer<typeof RoadmapInputSchema>;
 
+const CareerPathSchema = z.object({
+  slug: z.string().describe('A URL-friendly slug for the career path, e.g., "software-engineer".'),
+  title: z.string().describe('The title of the career path, e.g., "Software Engineer".'),
+  description: z.string().describe('A short, one-sentence description of the career path.'),
+});
+
 const RoadmapOutputSchema = z.object({
-  careerRoadmap: z.string().describe('The generated career roadmap.'),
+  careerPaths: z.array(CareerPathSchema).describe('An array of 3-5 recommended career paths based on the user\'s input.'),
 });
 export type RoadmapOutput = z.infer<typeof RoadmapOutputSchema>;
 
@@ -38,14 +44,14 @@ const prompt = ai.definePrompt({
   output: {schema: RoadmapOutputSchema},
   prompt: `You are a career guidance counselor specializing in helping early school students discover potential career paths.
 
-  Based on the following information about the student, generate a personalized career roadmap that includes potential career paths aligned with their interests, strengths, and learning style.
+  Based on the following information about the student, generate a personalized career roadmap that includes 3-5 potential career paths aligned with their interests, strengths, and learning style. For each career path, provide a title, a URL-friendly slug, and a brief one-sentence description.
 
   Personality Traits: {{{personalityTraits}}}
   Interests: {{{interests}}}
   Skills: {{{skills}}}
   Learning Style: {{{learningStyle}}}
 
-  Career Roadmap:`,
+  Respond with a JSON object containing a "careerPaths" array.`,
 });
 
 const generateRoadmapFlow = ai.defineFlow(

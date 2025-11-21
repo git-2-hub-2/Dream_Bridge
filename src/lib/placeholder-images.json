@@ -39,13 +39,13 @@
     {
       "id": "about-hero",
       "description": "A diverse group of professionals collaborating around a table.",
-      "imageUrl": "https://images.unsplash.com/photo-1557804506-669a67965ba0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0ZWFtJTIwd29ya2luZ3xlbnwwfHx8fDE3NjM0MDMzMTN8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1557804506-669a67965ba0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0ZWFtJTIwd29ya2luZ3xlbnwwfHx8fDE3NjM0MDMzMTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "team working"
     },
     {
       "id": "login-image",
       "description": "An abstract geometric pattern with calm blue tones.",
-      "imageUrl": "https://images.unsplash.com/photo-1617691185331-3bcfc7284c3e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhYnN0cmFjdCUyMGJsdWV8ZW58MHx8fHwxNzYzMzcwNjg3fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1617691185331-3bcfc7284c3e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhYnN0cmFjdCUyMGJsdWV8ZW58MHx8fHwxNzYzMzcwNjg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "abstract blue"
     },
     {
@@ -83,6 +83,18 @@
       "description": "Headshot of a confident HR manager.",
       "imageUrl": "https://images.unsplash.com/photo-1580489944761-15a19d654956?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwcm9mZXNzaW9uYWwlMjB3b21hbnxlbnwwfHx8fDE3NjUzODE2MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "professional woman"
+    },
+    {
+      "id": "career-software-engineer",
+      "description": "A developer's desk with multiple monitors displaying code.",
+      "imageUrl": "https://images.unsplash.com/photo-1522252234503-e35653245858?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "coding setup"
+    },
+    {
+      "id": "career-graphic-designer",
+      "description": "A graphic designer working on a tablet with a colorful design.",
+      "imageUrl": "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=1964&auto=format&fit=crop",
+      "imageHint": "design process"
     }
   ]
 }
