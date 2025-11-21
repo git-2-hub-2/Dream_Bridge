@@ -9,7 +9,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone } from 'lucide-react';
 
 export default function ContactPage() {
   return (
@@ -83,10 +83,10 @@ export default function ContactPage() {
                     Reach out to us via email for any inquiries.
                   </p>
                   <a
-                    href="mailto:support@careercompass.com"
+                    href="mailto:support@example.com"
                     className="text-primary hover:underline"
                   >
-                    support@careercompass.com
+                    support@example.com
                   </a>
                 </div>
               </div>
@@ -99,22 +99,8 @@ export default function ContactPage() {
                   <p className="text-muted-foreground">
                     Our support team is available during business hours.
                   </p>
-                  <a href="tel:+1234567890" className="text-primary hover:underline">
-                    +1 (234) 567-890
-                  </a>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-primary rounded-full">
-                  <MapPin className="h-6 w-6 text-primary-foreground" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg">Office</h3>
-                  <p className="text-muted-foreground">
-                    123 Innovation Drive, Tech City, 12345
-                  </p>
-                  <a href="#" className="text-primary hover:underline">
-                    Get Directions
+                  <a href="tel:+11234567890" className="text-primary hover:underline">
+                    +1 (123) 456-7890
                   </a>
                 </div>
               </div>
