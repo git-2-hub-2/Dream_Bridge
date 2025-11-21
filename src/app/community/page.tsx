@@ -7,6 +7,7 @@ import {
   CardContent,
   CardFooter,
   CardHeader,
+  CardTitle,
 } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -17,6 +18,12 @@ import {
   UserPlus,
   Send,
   ArrowLeft,
+  GraduationCap,
+  HardHat,
+  Book,
+  Briefcase,
+  Stethoscope,
+  Users,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -73,6 +80,14 @@ const peers = [
   },
 ];
 
+const communities = [
+    { name: 'Class 12th', icon: GraduationCap, avatar: '/icons/class12.svg' },
+    { name: 'Engineering', icon: HardHat, avatar: '/icons/engineering.svg' },
+    { name: 'Class 10th', icon: Book, avatar: '/icons/class10.svg' },
+    { name: 'MBA', icon: Briefcase, avatar: '/icons/mba.svg' },
+    { name: 'MBBS', icon: Stethoscope, avatar: '/icons/mbbs.svg' },
+];
+
 type ChatTarget = {
   name: string;
   avatar: string;
@@ -107,15 +122,14 @@ function ChatWindow({
               </Avatar>
               <div className="rounded-lg bg-muted p-3 max-w-xs">
                 <p className="text-sm">
-                  Hey! Thanks for reaching out. What's on your mind?
+                  Welcome to the {chatTarget.name} community! Feel free to ask questions and share resources.
                 </p>
               </div>
             </div>
             <div className="flex items-end gap-2 justify-end">
               <div className="rounded-lg bg-primary text-primary-foreground p-3 max-w-xs">
                 <p className="text-sm">
-                  Hi! I'm really interested in machine learning and saw your
-                  profile. I'd love to ask a few questions!
+                  Hi everyone! I'm new here and excited to connect.
                 </p>
               </div>
               <Avatar className="h-8 w-8">
@@ -162,8 +176,7 @@ export default function CommunityPage() {
           Connect & Grow
         </h1>
         <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">
-          Find mentors who can guide you and peers who share your interests.
-          Start a conversation and build your network.
+          Find mentors, join communities, and connect with peers who share your interests.
         </p>
       </div>
 
@@ -176,6 +189,27 @@ export default function CommunityPage() {
           />
         </div>
       </div>
+
+      {/* Communities Section */}
+      <section className="mb-16">
+        <h2 className="text-3xl font-headline font-bold mb-6">
+          Join a Community
+        </h2>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+          {communities.map((community) => (
+            <Card
+              key={community.name}
+              className="flex flex-col items-center justify-center text-center p-6 hover:shadow-lg transition-shadow cursor-pointer"
+              onClick={() => setChatTarget(community)}
+            >
+              <div className="p-4 bg-primary rounded-full mb-4">
+                <community.icon className="h-8 w-8 text-primary-foreground" />
+              </div>
+              <h3 className="font-semibold">{community.name}</h3>
+            </Card>
+          ))}
+        </div>
+      </section>
 
       {/* Mentors Section */}
       <section>
