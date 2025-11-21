@@ -1,9 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useState, useEffect } from 'react';
-import { Menu, Languages, ChevronDown, LogOut, Loader2 } from 'lucide-react';
+import { Menu, Languages, ChevronDown } from 'lucide-react';
 import { Logo } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import {
@@ -19,8 +18,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { ThemeToggle } from '@/components/theme-toggle';
-import { useAuth, useUser } from '@/firebase';
-import { getAuth } from 'firebase/auth';
+import { AuthNav } from '@/components/layout/auth-nav';
 
 const mainNav = [
   { title: 'Quiz', href: '/quiz' },
@@ -48,71 +46,6 @@ const NavLink = ({
   </Link>
 );
 
-function AuthNav() {
-  const router = useRouter();
-  const { user, isUserLoading } = useUser();
-  const auth = useAuth();
-
-  const handleLogout = async () => {
-    await auth.signOut();
-    router.push('/');
-  };
-
-  if (isUserLoading) {
-    return <Loader2 className="h-5 w-5 animate-spin" />;
-  }
-
-  return (
-    <>
-      {user ? (
-        <>
-          <NavLink href="/dashboard">Dashboard</NavLink>
-          <div className="hidden md:flex items-center gap-2">
-            <Button variant="ghost" size="sm" onClick={handleLogout}>
-              <LogOut className="h-4 w-4 mr-2" /> Logout
-            </Button>
-          </div>
-          <div className="md:hidden">
-            <Button
-              variant="ghost"
-              className="w-full justify-start"
-              onClick={() => {
-                handleLogout();
-              }}
-            >
-              <LogOut className="mr-2 h-4 w-4" />
-              Logout
-            </Button>
-          </div>
-        </>
-      ) : (
-        <>
-          <div className="hidden md:flex items-center gap-2">
-            <Button asChild variant="ghost" size="sm">
-              <Link href="/login">Login</Link>
-            </Button>
-            <Button asChild size="sm">
-              <Link href="/signup">Sign Up</Link>
-            </Button>
-          </div>
-          <div className="mt-auto flex flex-col gap-4 md:hidden">
-            <SheetClose asChild>
-              <Button asChild variant="outline">
-                <Link href="/login">Login</Link>
-              </Button>
-            </SheetClose>
-            <SheetClose asChild>
-              <Button asChild>
-                <Link href="/signup">Sign Up</Link>
-              </Button>
-            </SheetClose>
-          </div>
-        </>
-      )}
-    </>
-  );
-}
-
 
 export function Header() {
   const [isClient, setIsClient] = useState(false);
@@ -136,9 +69,11 @@ export function Header() {
               {item.title}
             </NavLink>
           ))}
-          {isClient && <AuthNav />}
         </nav>
         <div className="flex flex-1 items-center justify-end space-x-2">
+          <div className="hidden md:flex flex-1 items-center justify-end space-x-2">
+              {isClient && <AuthNav />}
+          </div>
           <ThemeToggle />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -154,10 +89,6 @@ export function Header() {
               <DropdownMenuItem disabled>Français</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-
-          <div className="md:hidden">
-           {isClient && <AuthNav />}
-          </div>
 
           <Sheet>
             <SheetTrigger asChild>
@@ -180,14 +111,9 @@ export function Header() {
                       </NavLink>
                     </SheetClose>
                   ))}
-                  {isClient && (
-                     <SheetClose asChild>
-                      <div><AuthNav /></div>
-                    </SheetClose>
-                  )}
                 </nav>
                 <div className="mt-auto">
-                    {isClient && <AuthNav />}
+                    {isClient && <AuthNav isMobile />}
                 </div>
               </div>
             </SheetContent>
