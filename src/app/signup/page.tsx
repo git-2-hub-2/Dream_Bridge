@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -64,18 +65,16 @@ export default function SignupPage() {
 
       // Create user document in Firestore
       const userRef = doc(firestore, 'users', user.uid);
-      setDocumentNonBlocking(
-        userRef,
-        {
-          id: user.uid,
-          userType: 'student',
-          email: user.email,
-          firstName,
-          lastName,
-          dateJoined: new Date().toISOString(),
-        },
-        { merge: true }
-      );
+      const userData = {
+        id: user.uid,
+        userType: 'student',
+        email: user.email,
+        firstName,
+        lastName,
+        dateJoined: new Date().toISOString(),
+      };
+      
+      setDocumentNonBlocking(userRef, userData, { merge: true });
 
       router.push('/dashboard');
     } catch (err: any) {
@@ -165,3 +164,5 @@ export default function SignupPage() {
     </div>
   );
 }
+
+    

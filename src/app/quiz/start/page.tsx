@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -20,6 +21,8 @@ import {
 } from '@/components/ui/radio-group';
 import { Progress } from '@/components/ui/progress';
 import { Loader2, Sparkles } from 'lucide-react';
+import { useUser } from '@/firebase';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const quizSections = [
   {
@@ -82,7 +85,18 @@ export default function StartQuizPage() {
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string[]>>({});
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const router = useRouter();
+  const { user, isUserLoading } = useUser();
+
+  if (isUserLoading) {
+     return <div className="flex h-screen items-center justify-center"><Loader2 className="h-16 w-16 animate-spin"/></div>
+  }
+
+  if (!user) {
+    router.push('/login');
+    return null; // or a loading indicator
+  }
 
   const handleCheckboxChange = (sectionId: string, optionLabel: string, checked: boolean) => {
     setAnswers(prev => {
@@ -107,6 +121,7 @@ export default function StartQuizPage() {
 
   const handleSubmit = async () => {
     setIsLoading(true);
+    setError(null);
     try {
       const result = await generateRoadmap({
         personalityTraits: answers.personalityTraits?.join(', ') || '',
@@ -115,15 +130,20 @@ export default function StartQuizPage() {
         learningStyle: answers.learningStyle?.[0] || '',
       });
 
+      if (!result.careerPaths || result.careerPaths.length === 0) {
+        throw new Error("The AI model didn't return any career paths. Please try again.");
+      }
+
       const queryString = new URLSearchParams({
         results: JSON.stringify(result.careerPaths),
+        answers: JSON.stringify(answers), // Pass answers for saving
       }).toString();
 
       router.push(`/quiz/results?${queryString}`);
-    } catch (error) {
-      console.error("Failed to generate roadmap:", error);
+    } catch (e: any) {
+      console.error("Failed to generate roadmap:", e);
+      setError(e.message || "An unexpected error occurred. Please try again.");
       setIsLoading(false);
-      // Handle error display to the user
     }
   };
   
@@ -132,7 +152,7 @@ export default function StartQuizPage() {
 
   if (isLoading) {
     return (
-       <div className="py-12 md:py-20 flex flex-col items-center justify-center text-center">
+       <div className="py-12 md:py-20 flex flex-col items-center justify-center text-center h-[60vh]">
           <Loader2 className="h-16 w-16 animate-spin text-primary mb-4" />
           <h2 className="text-2xl font-headline font-semibold">Generating Your Future...</h2>
           <p className="text-muted-foreground mt-2">Our AI is crafting your personalized career roadmap!</p>
@@ -150,6 +170,12 @@ export default function StartQuizPage() {
             <CardDescription>{currentSection.description}</CardDescription>
           </CardHeader>
           <CardContent className="min-h-[250px]">
+            {error && (
+                <Alert variant="destructive" className="mb-4">
+                    <AlertTitle>Error</AlertTitle>
+                    <AlertDescription>{error}</AlertDescription>
+                </Alert>
+            )}
             <fieldset className="space-y-4">
               {currentSection.type === 'checkbox' && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -185,8 +211,8 @@ export default function StartQuizPage() {
             {currentStep < quizSections.length - 1 ? (
               <Button onClick={handleNext} className="w-full">Next</Button>
             ) : (
-              <Button onClick={handleSubmit} className="w-full">
-                <Sparkles className="mr-2 h-4 w-4" /> Discover My Future
+              <Button onClick={handleSubmit} className="w-full" disabled={isLoading}>
+                <Sparkles className="mr-2 h-4 w-4" /> {isLoading ? 'Generating...' : 'Discover My Future'}
               </Button>
             )}
           </CardFooter>
@@ -195,3 +221,5 @@ export default function StartQuizPage() {
     </div>
   );
 }
+
+    

@@ -1,6 +1,7 @@
+
 'use client';
 
-import { Suspense } from 'react';
+import { Suspense, useMemo } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -12,7 +13,9 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Sparkles, Loader2 } from 'lucide-react';
+import { useUser, useFirestore, addDocumentNonBlocking } from '@/firebase';
+import { collection } from 'firebase/firestore';
 
 type CareerPath = {
   slug: string;
@@ -23,16 +26,52 @@ type CareerPath = {
 function ResultsDisplay() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const resultsParam = searchParams.get('results');
+  const { user } = useUser();
+  const firestore = useFirestore();
 
-  let careerPaths: CareerPath[] = [];
-  try {
-    if (resultsParam) {
-      careerPaths = JSON.parse(resultsParam);
+  const { careerPaths, quizAnswers } = useMemo(() => {
+    const resultsParam = searchParams.get('results');
+    const answersParam = searchParams.get('answers');
+    let paths: CareerPath[] = [];
+    let answers: Record<string, string[]> = {};
+    try {
+      if (resultsParam) {
+        paths = JSON.parse(resultsParam);
+      }
+      if (answersParam) {
+        answers = JSON.parse(answersParam);
+      }
+    } catch (error) {
+      console.error('Failed to parse results or answers:', error);
     }
-  } catch (error) {
-    console.error('Failed to parse results:', error);
-  }
+    return { careerPaths: paths, quizAnswers: answers };
+  }, [searchParams]);
+
+  useEffect(() => {
+    if (user && firestore && careerPaths.length > 0) {
+      const roadmapsRef = collection(firestore, 'users', user.uid, 'career_roadmaps');
+      addDocumentNonBlocking(roadmapsRef, {
+        userId: user.uid,
+        roadmapData: { careerPaths },
+        generationDate: new Date().toISOString(),
+      });
+    }
+
+    if (user && firestore && Object.keys(quizAnswers).length > 0) {
+        const responsesRef = collection(firestore, 'users', user.uid, 'personality_quiz_responses');
+        Object.entries(quizAnswers).forEach(([questionId, responses]) => {
+            responses.forEach(response => {
+                addDocumentNonBlocking(responsesRef, {
+                    userId: user.uid,
+                    questionId: questionId,
+                    response: response,
+                    createdAt: new Date().toISOString(),
+                });
+            });
+        });
+    }
+  }, [user, firestore, careerPaths, quizAnswers]);
+
 
   if (careerPaths.length === 0) {
     return (
@@ -73,7 +112,7 @@ function ResultsDisplay() {
           </CardContent>
            <CardFooter className="flex-col gap-4 pt-6">
               <p className="text-sm text-muted-foreground">This is just a starting point. The most important thing is to stay curious and keep learning!</p>
-              <Button onClick={() => router.push('/quiz/start')} variant="outline">Take the Quiz Again</Button>
+              <Button onClick={() => router.push('/dashboard')} variant="outline">View in Dashboard</Button>
           </CardFooter>
         </Card>
       </div>
@@ -81,11 +120,13 @@ function ResultsDisplay() {
   );
 }
 
-
+// React's Suspense requires a default export, so we wrap the main component.
 export default function ResultsPage() {
     return (
-        <Suspense fallback={<div>Loading results...</div>}>
+        <Suspense fallback={<div className="flex h-screen items-center justify-center"><Loader2 className="h-16 w-16 animate-spin"/></div>}>
             <ResultsDisplay />
         </Suspense>
     )
 }
+
+    
