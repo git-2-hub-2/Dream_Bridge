@@ -1,121 +1,27 @@
+'use client';
+
 import Link from 'next/link';
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  CardFooter,
-} from '@/components/ui/card';
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
 import { Input } from '@/components/ui/input';
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from '@/components/ui/tabs';
-import { Search, Video, FileText, GraduationCap } from 'lucide-react';
+import { Search } from 'lucide-react';
 
-const resources = {
-  technology: [
-    {
-      title: 'Intro to Python for Beginners',
-      type: 'Video',
-      icon: Video,
-      description: 'A 1-hour crash course on the fundamentals of Python programming.',
-      link: '#',
-    },
-    {
-      title: 'What is an Algorithm?',
-      type: 'Article',
-      icon: FileText,
-      description: 'A simple explanation of algorithms and why they are important in computer science.',
-      link: '#',
-    },
-    {
-      title: 'Build Your First Website with HTML & CSS',
-      type: 'Course',
-      icon: GraduationCap,
-      description: 'A free, interactive course that walks you through creating a simple webpage.',
-      link: '#',
-    },
-    {
-      title: 'The Magic of AI',
-      type: 'Video',
-      icon: Video,
-      description: 'Explore the basics of Artificial Intelligence and Machine Learning in this fun animated video.',
-      link: '#',
-    },
-  ],
-  arts: [
-    {
-      title: 'Digital Drawing for Absolute Beginners',
-      type: 'Course',
-      icon: GraduationCap,
-      description: 'Learn the tools and techniques to start creating digital art on your computer or tablet.',
-      link: '#',
-    },
-    {
-      title: 'The Elements of Storytelling',
-      type: 'Article',
-      icon: FileText,
-      description: 'Discover the key components that make a great story, from character to plot.',
-      link: '#',
-    },
-    {
-        title: 'Music Theory Basics',
-        type: 'Video',
-        icon: Video,
-        description: 'An engaging video series that demystifies music theory for beginners.',
-        link: '#',
-    },
-  ],
-  science: [
-    {
-      title: 'The Amazing World of Cells',
-      type: 'Video',
-      icon: Video,
-      description: 'An animated journey inside a cell to discover its different parts and functions.',
-      link: '#',
-    },
-    {
-      title: 'Kitchen Chemistry Experiments',
-      type: 'Article',
-      icon: FileText,
-      description: 'Fun and safe science experiments you can do at home using common kitchen ingredients.',
-      link: '#',
-    },
-    {
-      title: 'Introduction to the Solar System',
-      type: 'Course',
-      icon: GraduationCap,
-      description: 'Explore the planets, moons, and other celestial bodies in our cosmic neighborhood.',
-      link: '#',
-    },
-  ],
-};
-
-type Resource = (typeof resources.technology)[0];
-
-const ResourceCard = ({ resource }: { resource: Resource }) => (
-  <Card className="flex flex-col">
-    <CardHeader className="flex-row gap-4 items-center">
-      <resource.icon className="h-8 w-8 text-primary" />
-      <div>
-        <CardTitle>{resource.title}</CardTitle>
-        <CardDescription>{resource.type}</CardDescription>
-      </div>
-    </CardHeader>
-    <CardContent className="flex-grow">
-      <p className="text-muted-foreground text-sm">{resource.description}</p>
-    </CardContent>
-    <CardFooter>
-      <Link href={resource.link} className="text-sm font-semibold text-primary hover:underline">
-        View Resource &rarr;
-      </Link>
-    </CardFooter>
-  </Card>
-);
+const careerPaths = [
+  { slug: 'software-engineer', title: 'Software Engineer' },
+  { slug: 'graphic-designer', title: 'Graphic Designer' },
+  { slug: 'data-scientist', title: 'Data Scientist' },
+  { slug: 'product-manager', title: 'Product Manager' },
+  { slug: 'digital-marketer', title: 'Digital Marketer' },
+  { slug: 'doctor', title: 'Doctor' },
+  { slug: 'architect', title: 'Architect' },
+  { slug: 'teacher', title: 'Teacher' },
+  { slug: 'chef', title: 'Chef' },
+  { slug: 'journalist', title: 'Journalist' },
+];
 
 export default function LearningLibraryPage() {
   return (
@@ -130,7 +36,7 @@ export default function LearningLibraryPage() {
         </p>
       </div>
 
-      <div className="max-w-xl mx-auto mb-12">
+      <div className="max-w-xl mx-auto mb-8">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input
@@ -140,35 +46,28 @@ export default function LearningLibraryPage() {
         </div>
       </div>
 
-      <Tabs defaultValue="technology" className="w-full">
-        <TabsList className="grid w-full grid-cols-3 max-w-2xl mx-auto mb-8">
-          <TabsTrigger value="technology">Technology</TabsTrigger>
-          <TabsTrigger value="arts">Arts</TabsTrigger>
-          <TabsTrigger value="science">Science</TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="technology">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {resources.technology.map((res) => (
-              <ResourceCard key={res.title} resource={res} />
-            ))}
-          </div>
-        </TabsContent>
-        <TabsContent value="arts">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {resources.arts.map((res) => (
-              <ResourceCard key={res.title} resource={res} />
-            ))}
-          </div>
-        </TabsContent>
-        <TabsContent value="science">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {resources.science.map((res) => (
-              <ResourceCard key={res.title} resource={res} />
-            ))}
-          </div>
-        </TabsContent>
-      </Tabs>
+      <div className="max-w-2xl mx-auto">
+        <Accordion type="single" collapsible className="w-full">
+          <AccordionItem value="item-1">
+            <AccordionTrigger className="text-lg font-semibold">
+              Select a Career Path to Find Resources
+            </AccordionTrigger>
+            <AccordionContent>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                {careerPaths.map((career) => (
+                  <Link
+                    key={career.slug}
+                    href={`/learning-library/${career.slug}`}
+                    className="block p-4 border rounded-lg hover:bg-accent hover:text-accent-foreground transition-colors"
+                  >
+                    {career.title}
+                  </Link>
+                ))}
+              </div>
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </div>
     </div>
   );
 }
