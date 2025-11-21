@@ -11,8 +11,8 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { MessageSquare, Send, X, Loader2, Bot } from 'lucide-react';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Send, X, Loader2, Bot } from 'lucide-react';
 import { askChatbot } from '@/ai/flows/chatbot';
 import { cn } from '@/lib/utils';
 
@@ -27,15 +27,11 @@ export function Chatbot() {
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (scrollAreaRef.current) {
-        // Using `querySelector` to find the viewport element inside the ScrollArea
-        const viewport = scrollAreaRef.current.querySelector('[data-radix-scroll-area-viewport]');
-        if (viewport) {
-            viewport.scrollTop = viewport.scrollHeight;
-        }
+    if (viewportRef.current) {
+        viewportRef.current.scrollTop = viewportRef.current.scrollHeight;
     }
   }, [messages]);
 
@@ -110,9 +106,9 @@ export function Chatbot() {
               <X className="h-5 w-5" />
             </Button>
           </CardHeader>
-          <CardContent className="flex-1 p-0">
-            <ScrollArea className="h-full p-6" ref={scrollAreaRef}>
-              <div className="space-y-6">
+          <CardContent className="flex-1 p-0 overflow-hidden">
+            <ScrollArea className="h-full" viewportRef={viewportRef}>
+              <div className="space-y-6 p-6">
                 <div className="flex items-end gap-2">
                     <Avatar className="h-8 w-8">
                     <AvatarFallback><Bot/></AvatarFallback>

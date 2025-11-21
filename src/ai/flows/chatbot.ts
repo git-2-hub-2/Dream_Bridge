@@ -25,21 +25,21 @@ const ChatbotOutputSchema = z.string();
 export type ChatbotOutput = z.infer<typeof ChatbotOutputSchema>;
 
 export async function askChatbot(input: ChatbotInput): Promise<ChatbotOutput> {
+  const chatbotFlow = ai.defineFlow(
+    {
+      name: 'chatbotFlow',
+      inputSchema: ChatbotInputSchema,
+      outputSchema: ChatbotOutputSchema,
+    },
+    async ({ history }) => {
+      const response = await ai.generate({
+        prompt: `You are CompassBot, a friendly and encouraging career counselor for young students. Your goal is to provide helpful, concise, and easy-to-understand information about careers, skills, and education paths. Keep your answers short and to the point.`,
+        history,
+        model: 'googleai/gemini-2.5-flash',
+      });
+      return response.text;
+    }
+  );
+
   return chatbotFlow(input);
 }
-
-const chatbotFlow = ai.defineFlow(
-  {
-    name: 'chatbotFlow',
-    inputSchema: ChatbotInputSchema,
-    outputSchema: ChatbotOutputSchema,
-  },
-  async ({ history }) => {
-    const response = await ai.generate({
-      prompt: `You are CompassBot, a friendly and encouraging career counselor for young students. Your goal is to provide helpful, concise, and easy-to-understand information about careers, skills, and education paths. Keep your answers short and to the point.`,
-      history,
-      model: 'googleai/gemini-2.5-flash',
-    });
-    return response.text;
-  }
-);
