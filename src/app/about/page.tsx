@@ -5,6 +5,7 @@ import { Users, Target, Compass } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 const aboutHeroImage = PlaceHolderImages.find((img) => img.id === 'about-hero');
+const teamPhotoImage = PlaceHolderImages.find((img) => img.id === 'team-photo');
 
 export default function AboutPage() {
   return (
@@ -93,29 +94,27 @@ export default function AboutPage() {
 
       <section className="py-16 md:py-24">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-headline font-bold tracking-tighter sm:text-4xl">
-              Meet the Team
-            </h2>
-            <p className="mt-2 text-muted-foreground">
-              A passionate group of educators, developers, and visionaries.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {Array.from({ length: 4 }).map((_, i) => (
-              <Card key={i} className="text-center">
-                <CardContent className="pt-6">
-                  <Avatar className="w-24 h-24 mx-auto mb-4">
-                    <AvatarImage
-                      src={`https://picsum.photos/seed/person${i}/200/200`}
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+             <div>
+                <h2 className="text-3xl font-headline font-bold tracking-tighter sm:text-4xl">
+                    Meet the Team
+                </h2>
+                <p className="mt-4 max-w-[600px] text-muted-foreground md:text-lg">
+                    We are a passionate group of educators, developers, and visionaries united by a common goal: to empower the next generation. We believe that with the right guidance, every student can find a career they love. Our diverse backgrounds in technology and education fuel our mission to build tools that are not only powerful but also empathetic and accessible to all.
+                </p>
+             </div>
+            <div className="w-full max-w-md mx-auto">
+                {teamPhotoImage && (
+                    <Image
+                    src={teamPhotoImage.imageUrl}
+                    alt={teamPhotoImage.description}
+                    data-ai-hint={teamPhotoImage.imageHint}
+                    width={600}
+                    height={400}
+                    className="rounded-xl shadow-2xl"
                     />
-                    <AvatarFallback>T</AvatarFallback>
-                  </Avatar>
-                  <h4 className="font-semibold text-lg">Team Member</h4>
-                  <p className="text-primary">Role at Company</p>
-                </CardContent>
-              </Card>
-            ))}
+                )}
+            </div>
           </div>
         </div>
       </section>
