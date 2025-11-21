@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, Languages, ChevronDown } from 'lucide-react';
@@ -21,14 +22,24 @@ import { ThemeToggle } from '@/components/theme-toggle';
 import { AuthNav } from '@/components/layout/auth-nav';
 import { cn } from '@/lib/utils';
 
-const mainNav = [
-  { title: 'Quiz', href: '/quiz' },
-  { title: 'Community', href: '/community' },
-  { title: 'Learning Library', href: '/learning-library' },
-  { title: 'Blog', href: '/blog' },
-  { title: 'About', href: '/about' },
-  { title: 'Contact', href: '/contact' },
-];
+const navLinks = {
+  en: [
+    { title: 'Quiz', href: '/quiz' },
+    { title: 'Community', href: '/community' },
+    { title: 'Learning Library', href: '/learning-library' },
+    { title: 'Blog', href: '/blog' },
+    { title: 'About', href: '/about' },
+    { title: 'Contact', href: '/contact' },
+  ],
+  hi: [
+    { title: 'प्रश्नोत्तरी', href: '/quiz' },
+    { title: 'समुदाय', href: '/community' },
+    { title: 'सीखने की लाइब्रेरी', href: '/learning-library' },
+    { title: 'ब्लॉग', href: '/blog' },
+    { title: 'हमारे बारे में', href: '/about' },
+    { title: 'संपर्क', href: '/contact' },
+  ],
+};
 
 const NavLink = ({
   href,
@@ -61,6 +72,9 @@ const NavLink = ({
 
 
 export function Header() {
+  const [language, setLanguage] = useState<'en' | 'hi'>('en');
+  const mainNav = navLinks[language];
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center">
@@ -91,8 +105,8 @@ export function Header() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem>English</DropdownMenuItem>
-              <DropdownMenuItem disabled>हिन्दी</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setLanguage('en')}>English</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setLanguage('hi')}>हिन्दी</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
 
