@@ -9,6 +9,15 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -24,9 +33,11 @@ import {
   Briefcase,
   Stethoscope,
   Users,
+  PlusCircle,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { Label } from '@/components/ui/label';
 
 const mentors = [
   {
@@ -81,11 +92,11 @@ const peers = [
 ];
 
 const communities = [
-    { name: 'Class 12th', icon: GraduationCap, avatar: '/icons/class12.svg' },
-    { name: 'Engineering', icon: HardHat, avatar: '/icons/engineering.svg' },
-    { name: 'Class 10th', icon: Book, avatar: '/icons/class10.svg' },
-    { name: 'MBA', icon: Briefcase, avatar: '/icons/mba.svg' },
-    { name: 'MBBS', icon: Stethoscope, avatar: '/icons/mbbs.svg' },
+  { name: 'Class 12th', icon: GraduationCap, avatar: '/icons/class12.svg' },
+  { name: 'Engineering', icon: HardHat, avatar: '/icons/engineering.svg' },
+  { name: 'Class 10th', icon: Book, avatar: '/icons/class10.svg' },
+  { name: 'MBA', icon: Briefcase, avatar: '/icons/mba.svg' },
+  { name: 'MBBS', icon: Stethoscope, avatar: '/icons/mbbs.svg' },
 ];
 
 type ChatTarget = {
@@ -122,7 +133,8 @@ function ChatWindow({
               </Avatar>
               <div className="rounded-lg bg-muted p-3 max-w-xs">
                 <p className="text-sm">
-                  Welcome to the {chatTarget.name} community! Feel free to ask questions and share resources.
+                  Welcome to the {chatTarget.name} community! Feel free to ask
+                  questions and share resources.
                 </p>
               </div>
             </div>
@@ -164,7 +176,10 @@ export default function CommunityPage() {
   if (chatTarget) {
     return (
       <div className="container mx-auto py-12 px-4 md:px-6">
-        <ChatWindow chatTarget={chatTarget} onBack={() => setChatTarget(null)} />
+        <ChatWindow
+          chatTarget={chatTarget}
+          onBack={() => setChatTarget(null)}
+        />
       </div>
     );
   }
@@ -176,7 +191,8 @@ export default function CommunityPage() {
           Connect & Grow
         </h1>
         <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">
-          Find mentors, join communities, and connect with peers who share your interests.
+          Find mentors, join communities, and connect with peers who share your
+          interests.
         </p>
       </div>
 
@@ -195,7 +211,7 @@ export default function CommunityPage() {
         <h2 className="text-3xl font-headline font-bold mb-6">
           Join a Community
         </h2>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
           {communities.map((community) => (
             <Card
               key={community.name}
@@ -208,6 +224,50 @@ export default function CommunityPage() {
               <h3 className="font-semibold">{community.name}</h3>
             </Card>
           ))}
+          <Dialog>
+            <DialogTrigger asChild>
+              <Card className="flex flex-col items-center justify-center text-center p-6 hover:shadow-lg transition-shadow cursor-pointer border-dashed">
+                <div className="p-4 bg-secondary rounded-full mb-4">
+                  <PlusCircle className="h-8 w-8 text-secondary-foreground" />
+                </div>
+                <h3 className="font-semibold">Add a Community</h3>
+              </Card>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-[425px]">
+              <DialogHeader>
+                <DialogTitle>Create a new community</DialogTitle>
+                <DialogDescription>
+                  Fill in the details below to create a new space for people to
+                  connect.
+                </DialogDescription>
+              </DialogHeader>
+              <div className="grid gap-4 py-4">
+                <div className="grid grid-cols-4 items-center gap-4">
+                  <Label htmlFor="name" className="text-right">
+                    Name
+                  </Label>
+                  <Input
+                    id="name"
+                    placeholder="e.g., Aspiring Writers"
+                    className="col-span-3"
+                  />
+                </div>
+                <div className="grid grid-cols-4 items-center gap-4">
+                  <Label htmlFor="subject" className="text-right">
+                    Subject
+                  </Label>
+                  <Input
+                    id="subject"
+                    placeholder="What is the main topic?"
+                    className="col-span-3"
+                  />
+                </div>
+              </div>
+              <DialogFooter>
+                <Button type="submit">Create Community</Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
         </div>
       </section>
 
@@ -258,7 +318,7 @@ export default function CommunityPage() {
                 <Avatar className="w-24 h-24 mx-auto mb-4 relative">
                   <AvatarImage src={peer.avatar} alt={peer.name} />
                   <AvatarFallback>{peer.name.charAt(0)}</AvatarFallback>
-                   {peer.online && (
+                  {peer.online && (
                     <span className="absolute bottom-1 right-1 block h-4 w-4 rounded-full bg-green-500 border-2 border-card" />
                   )}
                 </Avatar>
