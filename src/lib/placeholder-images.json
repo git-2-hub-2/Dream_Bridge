@@ -43,10 +43,22 @@
       "imageHint": "team working"
     },
     {
-      "id": "login-image",
-      "description": "An abstract geometric pattern with calm blue tones.",
-      "imageUrl": "https://images.unsplash.com/photo-1617691185331-3bcfc7284c3e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhYnN0cmFjdCUyMGJsdWV8ZW58MHx8fHwxNzYzMzcwNjg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "abstract blue"
+      "id": "login-image-1",
+      "description": "A student architect looking at a model of a building.",
+      "imageUrl": "https://images.unsplash.com/photo-1511075394763-a7353f465b6f?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "student architect"
+    },
+    {
+      "id": "login-image-2",
+      "description": "A student in a science lab looking at a test tube.",
+      "imageUrl": "https://images.unsplash.com/photo-1576086213369-97a306d36557?q=80&w=1974&auto=format&fit=crop",
+      "imageHint": "student science"
+    },
+    {
+      "id": "login-image-3",
+      "description": "A person's hands coding on a laptop in a dark room.",
+      "imageUrl": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072&auto=format&fit=crop",
+      "imageHint": "laptop coding"
     },
     {
       "id": "blog-image-finding-your-passion",
