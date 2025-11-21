@@ -18,12 +18,6 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { PlaceHolderImages, ImagePlaceholder } from '@/lib/placeholder-images';
-import Autoplay from 'embla-carousel-autoplay';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-} from '@/components/ui/carousel';
 
 export default function LoginPage() {
   const [email, setEmail] = React.useState('');
@@ -32,15 +26,7 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = React.useState(false);
   const router = useRouter();
   const auth = useAuth();
-  const loginImages = [
-    PlaceHolderImages.find((img) => img.id === 'login-image-1'),
-    PlaceHolderImages.find((img) => img.id === 'login-image-2'),
-    PlaceHolderImages.find((img) => img.id === 'login-image-3'),
-  ].filter((img): img is ImagePlaceholder => !!img);
-
-  const plugin = React.useRef(
-    Autoplay({ delay: 3000, stopOnInteraction: false })
-  );
+  const loginImage = PlaceHolderImages.find((img) => img.id === 'login-image');
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -116,30 +102,18 @@ export default function LoginPage() {
         </Card>
       </div>
       <div className="hidden bg-muted lg:block relative">
-        <Carousel
-          className="w-full h-full"
-          plugins={[plugin.current]}
-          onMouseEnter={plugin.current.stop}
-          onMouseLeave={plugin.current.reset}
-        >
-          <CarouselContent className="h-full">
-            {loginImages.map((image) => (
-              <CarouselItem key={image.id}>
-                <div className="relative h-full w-full">
-                  <Image
-                    src={image.imageUrl}
-                    alt={image.description}
-                    data-ai-hint={image.imageHint}
-                    fill
-                    className="object-cover dark:brightness-[0.3] dark:grayscale"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />
-                </div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-        </Carousel>
+        {loginImage && (
+            <Image
+                src={loginImage.imageUrl}
+                alt={loginImage.description}
+                data-ai-hint={loginImage.imageHint}
+                fill
+                className="object-cover dark:brightness-[0.3] dark:grayscale"
+            />
+        )}
       </div>
     </div>
   );
 }
+
+    
