@@ -12,7 +12,7 @@ const getPostData = (slug: string) => {
       title: '5 Ways to Discover Your True Passion in High School',
       author: 'Dr. Emily Carter',
       authorRole: 'Career Counselor',
-      date: 'June 25, 2024',
+      date: '2024-06-25',
       tags: ['Career Advice', 'Self-Discovery'],
       content: `
         <p>It's never too early to start exploring what you love. High school is a fantastic time to try new things and figure out what truly excites you. Here are five practical ways to start your journey of self-discovery and find your passion.</p>
@@ -34,7 +34,7 @@ const getPostData = (slug: string) => {
       title: 'Debunking Common Myths About Careers in Tech',
       author: 'Alex Rivera',
       authorRole: 'Software Engineer',
-      date: 'June 22, 2024',
+      date: '2024-06-22',
       tags: ['Technology', 'Careers'],
       content: `
         <p>The tech industry is booming, but many students are held back by common misconceptions. Let's debunk a few of them!</p>
@@ -51,7 +51,7 @@ const getPostData = (slug: string) => {
       title: 'Why Soft Skills Are Your Secret Superpower',
       author: 'Maria Garcia',
       authorRole: 'HR Manager',
-      date: 'June 18, 2024',
+      date: '2024-06-18',
       tags: ['Skills', 'Career Advice'],
       content: `
         <p>In a world focused on technical abilities, don't underestimate the power of soft skills. These are the personal attributes that enable you to interact effectively and harmoniously with other people.</p>
@@ -71,6 +71,14 @@ const getPostData = (slug: string) => {
   );
   return { post, image, authorImage };
 };
+
+const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    });
+}
 
 export default function BlogPostPage({ params }: { params: { slug: string } }) {
   const { post, image, authorImage } = getPostData(params.slug);
@@ -125,7 +133,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             <div>
               <p className="font-semibold">{post.author}</p>
               <p className="text-sm text-muted-foreground">
-                {post.authorRole} &middot; {post.date}
+                {post.authorRole} &middot; {formatDate(post.date)}
               </p>
             </div>
           </div>
