@@ -17,6 +17,9 @@ import {
 } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
+import { Bar, BarChart, XAxis, YAxis, ResponsiveContainer } from 'recharts';
+import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from '@/components/ui/chart';
+
 
 export default function DashboardPage() {
   const { user, isUserLoading, userError } = useUser();
@@ -50,22 +53,33 @@ export default function DashboardPage() {
 
   const latestRoadmap = useMemo(() => {
     if (!roadmaps || roadmaps.length === 0) return null;
-    // Assuming roadmaps are sorted by date, or just taking the first one
     return roadmaps[0];
   }, [roadmaps]);
   
-  const userTraits = useMemo(() => {
-    if (!quizResponses || quizResponses.length === 0) return [];
-    const traitsSet = new Set<string>();
-    quizResponses.forEach(response => {
-        // This assumes a certain structure for your quiz responses.
-        // You might need to adjust this based on your actual data.
-        if (response.response) {
-            traitsSet.add(response.response);
-        }
-    });
-    return Array.from(traitsSet).slice(0, 4); // Display up to 4 traits
+   const { userSkillsChartData, userSkillsCount } = useMemo(() => {
+    if (!quizResponses || quizResponses.length === 0) {
+      return { userSkillsChartData: [], userSkillsCount: 0 };
+    }
+
+    const skillResponses = quizResponses.filter(r => r.questionId === 'skills');
+    const skills = skillResponses.map(r => r.response);
+    
+    // For simplicity, we'll assign a value of 1 to each skill for the chart.
+    const chartData = skills.map(skill => ({
+      name: skill.split(' ')[0].replace(',', ''), // Use a short name for the chart
+      label: skill, // Full label for tooltip
+      value: 1,
+    }));
+    
+    return { userSkillsChartData: chartData, userSkillsCount: skills.length };
   }, [quizResponses]);
+
+  const chartConfig = {
+    value: {
+      label: "Selected",
+      color: "hsl(var(--chart-1))",
+    },
+  } satisfies ChartConfig;
 
 
   if (isUserLoading || !user || isLoadingRoadmaps || isLoadingQuiz || isUserDataLoading) {
@@ -136,21 +150,43 @@ export default function DashboardPage() {
           </Card>
         </div>
 
-        {/* Right column for traits and careers */}
+        {/* Right column for skills and careers */}
         <div className="md:col-span-2 space-y-8">
            <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2"><BrainCircuit className="h-6 w-6 text-primary"/> Your Traits</CardTitle>
-              <CardDescription>These are the personality traits identified from your quiz.</CardDescription>
+              <CardTitle className="flex items-center gap-2"><BrainCircuit className="h-6 w-6 text-primary"/> Your Top Skills</CardTitle>
+              <CardDescription>These are your strengths identified from the quiz.</CardDescription>
             </CardHeader>
             <CardContent>
-                {userTraits.length > 0 ? (
-                    <div className="flex flex-wrap gap-2">
-                        {userTraits.map(trait => <p key={trait} className="bg-secondary text-secondary-foreground rounded-full px-3 py-1 text-sm">{trait}</p>)}
-                    </div>
+                {userSkillsCount > 0 ? (
+                    <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
+                        <BarChart accessibilityLayer data={userSkillsChartData} layout="vertical" margin={{ left: 10 }}>
+                            <YAxis
+                                dataKey="name"
+                                type="category"
+                                tickLine={false}
+                                tickMargin={10}
+                                axisLine={false}
+                            />
+                            <XAxis dataKey="value" type="number" hide />
+                            <ChartTooltip
+                                cursor={false}
+                                content={<ChartTooltipContent 
+                                    formatter={(value, name, item) => (
+                                        <div className="flex flex-col">
+                                            <span className="font-bold">{item.payload.label}</span>
+                                        </div>
+                                    )}
+                                    hideLabel
+                                    hideIndicator
+                                />}
+                             />
+                            <Bar dataKey="value" layout="vertical" radius={5} />
+                        </BarChart>
+                    </ChartContainer>
                 ) : (
                      <div className="text-center py-8">
-                        <p className="text-muted-foreground mb-4">You haven't taken the quiz yet. Discover your traits!</p>
+                        <p className="text-muted-foreground mb-4">You haven't taken the quiz yet. Discover your skills!</p>
                         <Button asChild>
                             <Link href="/quiz">Take the Quiz</Link>
                         </Button>
@@ -198,3 +234,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    
