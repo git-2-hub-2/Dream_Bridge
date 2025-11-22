@@ -72,6 +72,9 @@ export default function SignupPage() {
         firstName,
         lastName,
         dateJoined: new Date().toISOString(),
+        currentlyPursuing: 'High School',
+        language: 'English',
+        country: 'Not Set',
       };
       
       setDocumentNonBlocking(userRef, userData, { merge: true });
@@ -164,5 +167,3 @@ export default function SignupPage() {
     </div>
   );
 }
-
-    

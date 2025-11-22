@@ -4,8 +4,8 @@
 import { useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection } from 'firebase/firestore';
+import { useUser, useFirestore, useCollection, useDoc, useMemoFirebase } from '@/firebase';
+import { collection, doc } from 'firebase/firestore';
 import { Loader2, User, BookOpen, Globe, Map, Sparkles, ArrowRight, BrainCircuit } from 'lucide-react';
 import {
   Card,
@@ -22,6 +22,12 @@ export default function DashboardPage() {
   const { user, isUserLoading, userError } = useUser();
   const firestore = useFirestore();
   const router = useRouter();
+
+  const userDocRef = useMemoFirebase(() => {
+    if (!user || !firestore) return null;
+    return doc(firestore, 'users', user.uid);
+  }, [user, firestore]);
+  const { data: userData, isLoading: isUserDataLoading } = useDoc(userDocRef);
 
   const roadmapsQuery = useMemoFirebase(() => {
     if (!user || !firestore) return null;
@@ -62,7 +68,7 @@ export default function DashboardPage() {
   }, [quizResponses]);
 
 
-  if (isUserLoading || !user || isLoadingRoadmaps || isLoadingQuiz) {
+  if (isUserLoading || !user || isLoadingRoadmaps || isLoadingQuiz || isUserDataLoading) {
     return (
       <div className="flex items-center justify-center min-h-[calc(100vh-8rem)]">
         <Loader2 className="h-16 w-16 animate-spin text-primary" />
@@ -109,21 +115,21 @@ export default function DashboardPage() {
                     <BookOpen className="h-5 w-5 text-primary" />
                     <div>
                         <p className="font-semibold">Currently Pursuing</p>
-                        <p className="text-muted-foreground">High School</p>
+                        <p className="text-muted-foreground">{userData?.currentlyPursuing || 'Not Set'}</p>
                     </div>
                 </div>
                 <div className="flex items-center gap-3">
                     <Globe className="h-5 w-5 text-primary" />
                     <div>
                         <p className="font-semibold">Language</p>
-                        <p className="text-muted-foreground">English</p>
+                        <p className="text-muted-foreground">{userData?.language || 'Not Set'}</p>
                     </div>
                 </div>
                  <div className="flex items-center gap-3">
                     <Map className="h-5 w-5 text-primary" />
                     <div>
                         <p className="font-semibold">Country</p>
-                        <p className="text-muted-foreground">Not Set</p>
+                        <p className="text-muted-foreground">{userData?.country || 'Not Set'}</p>
                     </div>
                 </div>
             </CardContent>
@@ -192,5 +198,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    

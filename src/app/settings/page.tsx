@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { useUser, useAuth, useFirestore, setDocumentNonBlocking } from '@/firebase';
+import { useUser, useAuth, useFirestore, setDocumentNonBlocking, useDoc, useMemoFirebase } from '@/firebase';
 import { updateProfile, deleteUser, reauthenticateWithCredential, EmailAuthProvider } from 'firebase/auth';
 import { doc } from 'firebase/firestore';
 import {
@@ -36,22 +36,40 @@ export default function SettingsPage() {
   const router = useRouter();
   const { toast } = useToast();
 
+  const userDocRef = useMemoFirebase(() => {
+    if (!user || !firestore) return null;
+    return doc(firestore, 'users', user.uid);
+  }, [user, firestore]);
+  const { data: userData, isLoading: isUserDataLoading } = useDoc(userDocRef);
+
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [currentlyPursuing, setCurrentlyPursuing] = useState('');
+  const [language, setLanguage] = useState('');
+  const [country, setCountry] = useState('');
+
 
   const [isSaving, setIsSaving] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    if (user) {
-      const nameParts = user.displayName?.split(' ') || ['', ''];
-      setFirstName(nameParts[0] || '');
-      setLastName(nameParts.slice(1).join(' ') || '');
+    if (user && userData) {
+      setFirstName(userData.firstName || '');
+      setLastName(userData.lastName || '');
       setEmail(user.email || '');
+      setCurrentlyPursuing(userData.currentlyPursuing || '');
+      setLanguage(userData.language || '');
+      setCountry(userData.country || '');
+    } else if (user) {
+        // Fallback to user display name if firestore doc is slow
+        const nameParts = user.displayName?.split(' ') || ['', ''];
+        setFirstName(nameParts[0] || '');
+        setLastName(nameParts.slice(1).join(' ') || '');
+        setEmail(user.email || '');
     }
-  }, [user]);
+  }, [user, userData]);
 
   useEffect(() => {
     if (!isUserLoading && !user) {
@@ -75,6 +93,9 @@ export default function SettingsPage() {
       setDocumentNonBlocking(userRef, {
         firstName,
         lastName,
+        currentlyPursuing,
+        language,
+        country
       }, { merge: true });
 
       toast({
@@ -119,7 +140,7 @@ export default function SettingsPage() {
       }
   };
 
-  if (isUserLoading || !user) {
+  if (isUserLoading || isUserDataLoading || !user) {
     return (
       <div className="flex items-center justify-center min-h-[calc(100vh-8rem)]">
         <Loader2 className="h-16 w-16 animate-spin text-primary" />
@@ -172,6 +193,35 @@ export default function SettingsPage() {
                     type="email"
                     value={email}
                     disabled
+                  />
+              </div>
+               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="currently-pursuing">Currently Pursuing</Label>
+                    <Input
+                      id="currently-pursuing"
+                      value={currentlyPursuing}
+                      onChange={(e) => setCurrentlyPursuing(e.target.value)}
+                      placeholder="e.g., High School"
+                    />
+                  </div>
+                   <div className="space-y-2">
+                    <Label htmlFor="language">Language</Label>
+                    <Input
+                      id="language"
+                      value={language}
+                      onChange={(e) => setLanguage(e.target.value)}
+                       placeholder="e.g., English"
+                    />
+                  </div>
+               </div>
+                <div className="space-y-2">
+                  <Label htmlFor="country">Country</Label>
+                  <Input
+                    id="country"
+                    value={country}
+                    onChange={(e) => setCountry(e.target.value)}
+                    placeholder="e.g., USA"
                   />
                 </div>
               <div className="flex justify-end">
