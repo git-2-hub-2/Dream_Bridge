@@ -184,7 +184,7 @@ export default function DashboardPage() {
                             <RadialBar dataKey="value" background cornerRadius={5} />
                              <ChartTooltip
                                 cursor={false}
-                                content={<ChartTooltipContent nameKey="name" hideLabel />}
+                                content={<ChartTooltipContent nameKey="name" hideIndicator />}
                             />
                         </RadialBarChart>
                     </ChartContainer>
@@ -238,5 +238,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    
