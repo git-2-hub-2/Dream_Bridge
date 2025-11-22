@@ -184,7 +184,10 @@ export default function DashboardPage() {
                             <RadialBar dataKey="value" background cornerRadius={5} />
                              <ChartTooltip
                                 cursor={false}
-                                content={<ChartTooltipContent nameKey="name" hideIndicator />}
+                                content={<ChartTooltipContent
+                                  formatter={(value, name, payload) => payload.payload.name}
+                                  hideIndicator
+                                />}
                             />
                         </RadialBarChart>
                     </ChartContainer>
