@@ -181,7 +181,7 @@ export default function DashboardPage() {
                                     hideIndicator
                                 />}
                              />
-                            <Bar dataKey="value" layout="vertical" radius={5} />
+                            <Bar dataKey="value" layout="vertical" radius={5} fill="var(--color-value)" />
                         </BarChart>
                     </ChartContainer>
                 ) : (
@@ -234,5 +234,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    
