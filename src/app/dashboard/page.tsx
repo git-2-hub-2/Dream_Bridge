@@ -53,7 +53,9 @@ export default function DashboardPage() {
 
   const latestRoadmap = useMemo(() => {
     if (!roadmaps || roadmaps.length === 0) return null;
-    return roadmaps[0];
+    // Assuming roadmaps are sorted by date, with the latest first.
+    // If not, you might need to sort them here.
+    return roadmaps.sort((a, b) => new Date(b.generationDate).getTime() - new Date(a.generationDate).getTime())[0];
   }, [roadmaps]);
   
    const { userSkillsChartData, userSkillsCount, chartConfig } = useMemo(() => {
@@ -69,7 +71,7 @@ export default function DashboardPage() {
     }
 
     const skillResponses = quizResponses.filter(r => r.questionId === 'skills');
-    const skills = skillResponses.map(r => r.response);
+    const skills = [...new Set(skillResponses.map(r => r.response))]; // Ensure unique skills
     
     // Assign a consistent value for the radial chart and a color
     const chartData = skills.map((skill, index) => ({
@@ -79,7 +81,8 @@ export default function DashboardPage() {
     }));
 
     const dynamicConfig: ChartConfig = skills.reduce((acc, skill, index) => {
-        acc[skill] = {
+        const formattedSkillId = skill.toLowerCase().replace(/[^a-z0-9]/g, '');
+        acc[formattedSkillId] = {
             label: skill,
             color: `hsl(var(--chart-${(index % 5) + 1}))`
         };
@@ -166,8 +169,10 @@ export default function DashboardPage() {
         <div className="md:col-span-2 space-y-8">
            <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2"><BrainCircuit className="h-6 w-6 text-primary"/> Your Top Skills</CardTitle>
-              <CardDescription>These are your strengths identified from the quiz.</CardDescription>
+              <CardTitle className="flex items-center gap-2"><BrainCircuit className="h-6 w-6 text-primary"/> Your {userSkillsCount > 0 ? `${userSkillsCount} ` : ''}Top Skills</CardTitle>
+              <CardDescription>
+                {userSkillsCount > 0 ? `These are your strengths identified from the quiz.` : `Take the quiz to discover your top skills!`}
+              </CardDescription>
             </CardHeader>
             <CardContent>
                 {userSkillsCount > 0 ? (
