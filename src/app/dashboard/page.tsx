@@ -17,7 +17,7 @@ import {
 } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { Bar, BarChart, XAxis, YAxis, ResponsiveContainer } from 'recharts';
+import { PolarGrid, PolarAngleAxis, RadialBar, RadialBarChart } from 'recharts';
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from '@/components/ui/chart';
 
 
@@ -56,30 +56,42 @@ export default function DashboardPage() {
     return roadmaps[0];
   }, [roadmaps]);
   
-   const { userSkillsChartData, userSkillsCount } = useMemo(() => {
+   const { userSkillsChartData, userSkillsCount, chartConfig } = useMemo(() => {
+    const defaultChartConfig = {
+      skills: {
+        label: 'Skills',
+        color: 'hsl(var(--chart-1))',
+      },
+    } satisfies ChartConfig;
+
     if (!quizResponses || quizResponses.length === 0) {
-      return { userSkillsChartData: [], userSkillsCount: 0 };
+      return { userSkillsChartData: [], userSkillsCount: 0, chartConfig: defaultChartConfig };
     }
 
     const skillResponses = quizResponses.filter(r => r.questionId === 'skills');
     const skills = skillResponses.map(r => r.response);
     
-    // For simplicity, we'll assign a value of 1 to each skill for the chart.
-    const chartData = skills.map(skill => ({
-      name: skill.split(' ')[0].replace(',', ''), // Use a short name for the chart
-      label: skill, // Full label for tooltip
-      value: 1,
+    // Assign a consistent value for the radial chart and a color
+    const chartData = skills.map((skill, index) => ({
+      name: skill,
+      value: 100, // Use a consistent value for a clean radial look
+      fill: `hsl(var(--chart-${(index % 5) + 1}))` // Cycle through 5 chart colors
     }));
-    
-    return { userSkillsChartData: chartData, userSkillsCount: skills.length };
-  }, [quizResponses]);
 
-  const chartConfig = {
-    value: {
-      label: "Selected",
-      color: "hsl(var(--chart-1))",
-    },
-  } satisfies ChartConfig;
+    const dynamicConfig: ChartConfig = skills.reduce((acc, skill, index) => {
+        acc[skill] = {
+            label: skill,
+            color: `hsl(var(--chart-${(index % 5) + 1}))`
+        };
+        return acc;
+    }, {} as ChartConfig);
+    
+    return { 
+        userSkillsChartData: chartData, 
+        userSkillsCount: skills.length,
+        chartConfig: dynamicConfig
+    };
+  }, [quizResponses]);
 
 
   if (isUserLoading || !user || isLoadingRoadmaps || isLoadingQuiz || isUserDataLoading) {
@@ -159,30 +171,22 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent>
                 {userSkillsCount > 0 ? (
-                    <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
-                        <BarChart accessibilityLayer data={userSkillsChartData} layout="vertical" margin={{ left: 10 }}>
-                            <YAxis
-                                dataKey="name"
-                                type="category"
-                                tickLine={false}
-                                tickMargin={10}
-                                axisLine={false}
-                            />
-                            <XAxis dataKey="value" type="number" hide />
-                            <ChartTooltip
+                    <ChartContainer config={chartConfig} className="mx-auto aspect-square max-h-[300px]">
+                        <RadialBarChart
+                            data={userSkillsChartData}
+                            startAngle={90}
+                            endAngle={-270}
+                            innerRadius="30%"
+                            outerRadius="80%"
+                        >
+                            <PolarGrid gridType="circle" />
+                            <PolarAngleAxis type="number" domain={[0, 100]} dataKey="value" tick={false} />
+                            <RadialBar dataKey="value" background cornerRadius={5} />
+                             <ChartTooltip
                                 cursor={false}
-                                content={<ChartTooltipContent 
-                                    formatter={(value, name, item) => (
-                                        <div className="flex flex-col">
-                                            <span className="font-bold">{item.payload.label}</span>
-                                        </div>
-                                    )}
-                                    hideLabel
-                                    hideIndicator
-                                />}
-                             />
-                            <Bar dataKey="value" layout="vertical" radius={5} fill="var(--color-value)" />
-                        </BarChart>
+                                content={<ChartTooltipContent nameKey="name" hideLabel />}
+                            />
+                        </RadialBarChart>
                     </ChartContainer>
                 ) : (
                      <div className="text-center py-8">
@@ -234,3 +238,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    
