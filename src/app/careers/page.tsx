@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Search } from 'lucide-react';
 import { careerTreeData } from '@/lib/career-tree-data';
 
-export default function CareerTreePage() {
+export default function CareerPage() {
   const [searchTerm, setSearchTerm] = useState('');
 
   const filteredData =
