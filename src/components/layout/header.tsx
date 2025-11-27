@@ -26,7 +26,7 @@ import { cn } from '@/lib/utils';
 const navLinks = {
   en: [
     { title: 'Quiz', href: '/quiz' },
-    { title: 'Career Tree', href: '/career-tree' },
+    { title: 'Careers', href: '/careers' },
     { title: 'Community', href: '/community' },
     { title: 'Learning Library', href: '/learning-library' },
     { title: 'Blog', href: '/blog' },
@@ -35,7 +35,7 @@ const navLinks = {
   ],
   hi: [
     { title: 'प्रश्नोत्तरी', href: '/quiz' },
-    { title: 'करियर ट्री', href: '/career-tree' },
+    { title: 'करियर', href: '/careers' },
     { title: 'समुदाय', href: '/community' },
     { title: 'सीखने की लाइब्रेरी', href: '/learning-library' },
     { title: 'ब्लॉग', href: '/blog' },
