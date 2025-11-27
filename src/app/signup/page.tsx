@@ -80,6 +80,7 @@ export default function SignupPage() {
         firstName,
         lastName,
         dateJoined: new Date().toISOString(),
+        emailNotificationsEnabled: true,
         currentlyPursuing: userType === 'student' ? 'High School' : 'Professional',
         language: 'English',
         country: 'Not Set',
@@ -157,6 +158,7 @@ export default function SignupPage() {
               <div className="grid gap-2">
                 <Label>Are you a...</Label>
                 <RadioGroup
+                  required
                   value={userType}
                   onValueChange={(value) => setUserType(value as 'student' | 'mentor')}
                   className="flex gap-4"

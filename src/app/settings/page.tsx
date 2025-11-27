@@ -31,7 +31,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
-import { Separator } from '@/components/ui/separator';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 export default function SettingsPage() {
   const { user, isUserLoading } = useUser();
@@ -50,6 +50,7 @@ export default function SettingsPage() {
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [userType, setUserType] = useState<'student' | 'mentor' | ''>('');
   const [currentlyPursuing, setCurrentlyPursuing] = useState('');
   const [language, setLanguage] = useState('');
   const [country, setCountry] = useState('');
@@ -63,6 +64,7 @@ export default function SettingsPage() {
       setFirstName(userData.firstName || '');
       setLastName(userData.lastName || '');
       setEmail(user.email || '');
+      setUserType(userData.userType || 'student'); // Default to student
       setCurrentlyPursuing(userData.currentlyPursuing || '');
       setLanguage(userData.language || '');
       setCountry(userData.country || '');
@@ -98,6 +100,7 @@ export default function SettingsPage() {
       setDocumentNonBlocking(userRef, {
         firstName,
         lastName,
+        userType,
         currentlyPursuing,
         language,
         country,
@@ -120,11 +123,11 @@ export default function SettingsPage() {
   };
 
   const handleDeleteAccount = async () => {
-      if (!user || !auth) return;
+      if (!user || !auth || !user.email) return;
 
       setIsDeleting(true);
       
-      const credential = EmailAuthProvider.credential(user.email!, password);
+      const credential = EmailAuthProvider.credential(user.email, password);
       
       try {
         await reauthenticateWithCredential(user, credential);
@@ -164,16 +167,15 @@ export default function SettingsPage() {
       </div>
 
       <div className="space-y-8">
-        <Card>
-          <CardHeader>
-            <CardTitle>Profile</CardTitle>
-            <CardDescription>
-              This is how others will see you on the site.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleProfileUpdate} className="space-y-6">
-              <div className="space-y-4">
+        <form onSubmit={handleProfileUpdate}>
+          <Card>
+            <CardHeader>
+              <CardTitle>Profile</CardTitle>
+              <CardDescription>
+                This is how others will see you on the site.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="first-name">First Name</Label>
@@ -201,6 +203,23 @@ export default function SettingsPage() {
                       value={email}
                       disabled
                     />
+                </div>
+                <div className="space-y-2">
+                    <Label>Profile Type</Label>
+                     <RadioGroup
+                        value={userType}
+                        onValueChange={(value) => setUserType(value as 'student' | 'mentor')}
+                        className="flex gap-4"
+                        >
+                        <div className="flex items-center space-x-2">
+                            <RadioGroupItem value="student" id="student" />
+                            <Label htmlFor="student">Student</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                            <RadioGroupItem value="mentor" id="mentor" />
+                            <Label htmlFor="mentor">Mentor</Label>
+                        </div>
+                    </RadioGroup>
                 </div>
                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
@@ -231,16 +250,15 @@ export default function SettingsPage() {
                       placeholder="e.g., USA"
                     />
                   </div>
-                </div>
-              <div className="flex justify-end">
+            </CardContent>
+            <CardFooter className="flex justify-end">
                 <Button type="submit" disabled={isSaving}>
                   {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                   Save Changes
                 </Button>
-              </div>
-            </form>
-          </CardContent>
-        </Card>
+            </CardFooter>
+          </Card>
+        </form>
 
         <Card>
             <CardHeader>
@@ -316,5 +334,3 @@ export default function SettingsPage() {
     </div>
   );
 }
-
-    

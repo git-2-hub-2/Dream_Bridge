@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useUser, useFirestore, useCollection, useDoc, useMemoFirebase } from '@/firebase';
 import { collection, doc } from 'firebase/firestore';
-import { Loader2, User, BookOpen, Globe, Map, Sparkles, ArrowRight, BrainCircuit } from 'lucide-react';
+import { Loader2, User, BookOpen, Globe, Map, Sparkles, ArrowRight, BrainCircuit, Briefcase } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -140,6 +140,13 @@ export default function DashboardPage() {
                 <CardTitle className="text-lg">Details</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 text-sm">
+                 <div className="flex items-center gap-3">
+                    <Briefcase className="h-5 w-5 text-primary" />
+                    <div>
+                        <p className="font-semibold">Profile Type</p>
+                        <p className="text-muted-foreground capitalize">{userData?.userType || 'Not Set'}</p>
+                    </div>
+                </div>
                  <div className="flex items-center gap-3">
                     <BookOpen className="h-5 w-5 text-primary" />
                     <div>
