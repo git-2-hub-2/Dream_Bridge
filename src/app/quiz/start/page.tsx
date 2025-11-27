@@ -154,8 +154,8 @@ export default function StartQuizPage() {
     return (
        <div className="py-12 md:py-20 flex flex-col items-center justify-center text-center h-[60vh]">
           <Loader2 className="h-16 w-16 animate-spin text-primary mb-4" />
-          <h2 className="text-2xl font-headline font-semibold">Generating Your Future...</h2>
-          <p className="text-muted-foreground mt-2">Our AI is crafting your personalized career roadmap!</p>
+          <h2 className="text-2xl font-headline font-semibold">Building Your Dream Bridge...</h2>
+          <p className="text-muted-foreground mt-2">Our AI is analyzing your results to connect you with your future.</p>
       </div>
     )
   }
@@ -221,5 +221,3 @@ export default function StartQuizPage() {
     </div>
   );
 }
-
-    
