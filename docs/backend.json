@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "User": {
@@ -35,6 +36,10 @@
           "type": "string",
           "description": "Timestamp of when the user joined",
           "format": "date-time"
+        },
+        "emailNotificationsEnabled": {
+          "type": "boolean",
+          "description": "Indicates whether the user has enabled email notifications."
         }
       },
       "required": [

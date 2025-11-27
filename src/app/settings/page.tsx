@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -15,6 +16,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -28,6 +30,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
+import { Separator } from '@/components/ui/separator';
 
 export default function SettingsPage() {
   const { user, isUserLoading } = useUser();
@@ -49,7 +52,7 @@ export default function SettingsPage() {
   const [currentlyPursuing, setCurrentlyPursuing] = useState('');
   const [language, setLanguage] = useState('');
   const [country, setCountry] = useState('');
-
+  const [emailNotificationsEnabled, setEmailNotificationsEnabled] = useState(true);
 
   const [isSaving, setIsSaving] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -62,6 +65,7 @@ export default function SettingsPage() {
       setCurrentlyPursuing(userData.currentlyPursuing || '');
       setLanguage(userData.language || '');
       setCountry(userData.country || '');
+      setEmailNotificationsEnabled(userData.emailNotificationsEnabled !== false); // Default to true
     } else if (user) {
         // Fallback to user display name if firestore doc is slow
         const nameParts = user.displayName?.split(' ') || ['', ''];
@@ -95,7 +99,8 @@ export default function SettingsPage() {
         lastName,
         currentlyPursuing,
         language,
-        country
+        country,
+        emailNotificationsEnabled,
       }, { merge: true });
 
       toast({
@@ -166,63 +171,65 @@ export default function SettingsPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <form onSubmit={handleProfileUpdate} className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="first-name">First Name</Label>
-                  <Input
-                    id="first-name"
-                    value={firstName}
-                    onChange={(e) => setFirstName(e.target.value)}
-                    required
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="last-name">Last Name</Label>
-                  <Input
-                    id="last-name"
-                    value={lastName}
-                    onChange={(e) => setLastName(e.target.value)}
-                  />
-                </div>
-              </div>
-              <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    value={email}
-                    disabled
-                  />
-              </div>
-               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <form onSubmit={handleProfileUpdate} className="space-y-6">
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="currently-pursuing">Currently Pursuing</Label>
+                    <Label htmlFor="first-name">First Name</Label>
                     <Input
-                      id="currently-pursuing"
-                      value={currentlyPursuing}
-                      onChange={(e) => setCurrentlyPursuing(e.target.value)}
-                      placeholder="e.g., High School"
+                      id="first-name"
+                      value={firstName}
+                      onChange={(e) => setFirstName(e.target.value)}
+                      required
                     />
                   </div>
-                   <div className="space-y-2">
-                    <Label htmlFor="language">Language</Label>
+                  <div className="space-y-2">
+                    <Label htmlFor="last-name">Last Name</Label>
                     <Input
-                      id="language"
-                      value={language}
-                      onChange={(e) => setLanguage(e.target.value)}
-                       placeholder="e.g., English"
+                      id="last-name"
+                      value={lastName}
+                      onChange={(e) => setLastName(e.target.value)}
                     />
                   </div>
-               </div>
+                </div>
                 <div className="space-y-2">
-                  <Label htmlFor="country">Country</Label>
-                  <Input
-                    id="country"
-                    value={country}
-                    onChange={(e) => setCountry(e.target.value)}
-                    placeholder="e.g., USA"
-                  />
+                    <Label htmlFor="email">Email</Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      value={email}
+                      disabled
+                    />
+                </div>
+                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="currently-pursuing">Currently Pursuing</Label>
+                      <Input
+                        id="currently-pursuing"
+                        value={currentlyPursuing}
+                        onChange={(e) => setCurrentlyPursuing(e.target.value)}
+                        placeholder="e.g., High School"
+                      />
+                    </div>
+                     <div className="space-y-2">
+                      <Label htmlFor="language">Language</Label>
+                      <Input
+                        id="language"
+                        value={language}
+                        onChange={(e) => setLanguage(e.target.value)}
+                         placeholder="e.g., English"
+                      />
+                    </div>
+                 </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="country">Country</Label>
+                    <Input
+                      id="country"
+                      value={country}
+                      onChange={(e) => setCountry(e.target.value)}
+                      placeholder="e.g., USA"
+                    />
+                  </div>
                 </div>
               <div className="flex justify-end">
                 <Button type="submit" disabled={isSaving}>
@@ -232,6 +239,32 @@ export default function SettingsPage() {
               </div>
             </form>
           </CardContent>
+        </Card>
+
+        <Card>
+            <CardHeader>
+                <CardTitle>Notifications</CardTitle>
+                <CardDescription>Manage how you receive notifications from CareerCompass.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <div className="flex items-center justify-between rounded-lg border p-4">
+                    <div>
+                        <Label htmlFor="email-notifications" className="font-semibold">Email Notifications</Label>
+                        <p className="text-sm text-muted-foreground">Receive emails about your account, new features, and recommendations.</p>
+                    </div>
+                    <Switch
+                        id="email-notifications"
+                        checked={emailNotificationsEnabled}
+                        onCheckedChange={setEmailNotificationsEnabled}
+                    />
+                </div>
+            </CardContent>
+             <CardFooter className="flex justify-end">
+                <Button onClick={handleProfileUpdate} disabled={isSaving}>
+                  {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                  Save Preferences
+                </Button>
+              </CardFooter>
         </Card>
 
         <Card className="border-destructive">
