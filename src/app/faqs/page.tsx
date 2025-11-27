@@ -1,6 +1,7 @@
 
 'use client';
 
+import { useState } from 'react';
 import {
   Accordion,
   AccordionContent,
@@ -16,11 +17,15 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  DialogClose,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { HelpCircle } from 'lucide-react';
+import { HelpCircle, Loader2 } from 'lucide-react';
+import { useFirestore, addDocumentNonBlocking } from '@/firebase';
+import { collection } from 'firebase/firestore';
+import { useToast } from '@/hooks/use-toast';
 
 const faqs = [
   {
@@ -76,6 +81,59 @@ const faqs = [
 ];
 
 export default function FaqsPage() {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [question, setQuestion] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  
+  const firestore = useFirestore();
+  const { toast } = useToast();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!firestore || !name || !email || !question) {
+        toast({
+            variant: "destructive",
+            title: "Missing Information",
+            description: "Please fill out all fields before submitting.",
+        });
+        return;
+    }
+    
+    setIsLoading(true);
+
+    try {
+        const questionsRef = collection(firestore, 'user_questions');
+        await addDocumentNonBlocking(questionsRef, {
+            name,
+            email,
+            question,
+            createdAt: new Date().toISOString(),
+        });
+
+        toast({
+            title: "Question Submitted!",
+            description: "Thank you for your question. Our team will get back to you shortly.",
+        });
+
+        // Reset form and close dialog
+        setName('');
+        setEmail('');
+        setQuestion('');
+        setIsDialogOpen(false);
+    } catch (error) {
+        console.error("Error submitting question:", error);
+        toast({
+            variant: "destructive",
+            title: "Submission Failed",
+            description: "Something went wrong. Please try again.",
+        });
+    } finally {
+        setIsLoading(false);
+    }
+  };
+
   return (
     <div className="container mx-auto max-w-4xl py-12 px-4 md:px-6">
       <div className="text-center mb-12">
@@ -105,56 +163,73 @@ export default function FaqsPage() {
           Can't find the answer you're looking for? Please don't hesitate to
           reach out to us.
         </p>
-        <Dialog>
+        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
             <Button size="lg">
               <HelpCircle className="mr-2 h-5 w-5" /> Ask a Question
             </Button>
           </DialogTrigger>
           <DialogContent className="sm:max-w-[480px]">
-            <DialogHeader>
-              <DialogTitle>Ask a New Question</DialogTitle>
-              <DialogDescription>
-                Fill out the form below, and our team will get back to you as soon as
-                possible.
-              </DialogDescription>
-            </DialogHeader>
-            <div className="grid gap-4 py-4">
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="name" className="text-right">
-                  Name
-                </Label>
-                <Input
-                  id="name"
-                  placeholder="Your Name"
-                  className="col-span-3"
-                />
+            <form onSubmit={handleSubmit}>
+              <DialogHeader>
+                <DialogTitle>Ask a New Question</DialogTitle>
+                <DialogDescription>
+                  Fill out the form below, and our team will get back to you as soon as
+                  possible.
+                </DialogDescription>
+              </DialogHeader>
+              <div className="grid gap-4 py-4">
+                <div className="grid grid-cols-4 items-center gap-4">
+                  <Label htmlFor="name" className="text-right">
+                    Name
+                  </Label>
+                  <Input
+                    id="name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Your Name"
+                    className="col-span-3"
+                    required
+                  />
+                </div>
+                <div className="grid grid-cols-4 items-center gap-4">
+                  <Label htmlFor="email" className="text-right">
+                    Email
+                  </Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="your.email@example.com"
+                    className="col-span-3"
+                    required
+                  />
+                </div>
+                <div className="grid grid-cols-4 items-start gap-4">
+                  <Label htmlFor="question" className="text-right pt-2">
+                    Question
+                  </Label>
+                  <Textarea
+                    id="question"
+                    value={question}
+                    onChange={(e) => setQuestion(e.target.value)}
+                    placeholder="What would you like to know?"
+                    className="col-span-3 min-h-[100px]"
+                    required
+                  />
+                </div>
               </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="email" className="text-right">
-                  Email
-                </Label>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="your.email@example.com"
-                  className="col-span-3"
-                />
-              </div>
-              <div className="grid grid-cols-4 items-start gap-4">
-                <Label htmlFor="question" className="text-right pt-2">
-                  Question
-                </Label>
-                <Textarea
-                  id="question"
-                  placeholder="What would you like to know?"
-                  className="col-span-3 min-h-[100px]"
-                />
-              </div>
-            </div>
-            <DialogFooter>
-              <Button type="submit">Submit Question</Button>
-            </DialogFooter>
+              <DialogFooter>
+                <DialogClose asChild>
+                    <Button type="button" variant="outline">Cancel</Button>
+                </DialogClose>
+                <Button type="submit" disabled={isLoading}>
+                    {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    Submit Question
+                </Button>
+              </DialogFooter>
+            </form>
           </DialogContent>
         </Dialog>
       </div>

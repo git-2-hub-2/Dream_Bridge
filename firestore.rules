@@ -6,7 +6,8 @@
  * Data Structure: All user-specific data, including quiz responses, career
  * roadmaps, and notifications, is hierarchically organized as subcollections
  * under `/users/{userId}`. A top-level `/questions` collection holds public
- * quiz data, accessible to all signed-in users.
+ * quiz data, accessible to all signed-in users. A top-level `/user_questions`
+ * collection stores submissions from the FAQ form.
  *
  * Key Security Decisions:
  * - User data is private: A user can only access documents within their own
@@ -16,6 +17,8 @@
  * - Public data is read-only: The `/questions` collection is readable by any
  *   authenticated user but cannot be modified by clients, ensuring data
  *   integrity. It is assumed this data is populated via the Admin SDK.
+ * - FAQ questions are write-only: Anyone can create a document in `/user_questions`,
+ *   but no client can read, update, or delete them, protecting privacy.
  * - Secure by default: Any access not explicitly granted is denied.
  *
  * Denormalization for Authorization: This ruleset relies on path-based security.
@@ -166,6 +169,21 @@ service cloud.firestore {
       allow get: if isSignedIn();
       allow list: if isSignedIn();
       allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+    
+    /**
+     * @description Stores questions submitted by users from the FAQ page.
+     * @path /user_questions/{questionId}
+     * @allow (create) Anyone can submit a question.
+     * @deny (get, list, update, delete) Clients cannot read, update, or delete questions to protect privacy.
+     * @principle Allows for public submission while keeping the data private and managed by backend processes only.
+     */
+    match /user_questions/{questionId} {
+      allow get: if false;
+      allow list: if false;
+      allow create: if true;
       allow update: if false;
       allow delete: if false;
     }
