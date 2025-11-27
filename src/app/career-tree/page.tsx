@@ -6,15 +6,8 @@ import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Search, ArrowRight, Book, Code, Palette, Microscope } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { careerTreeData } from '@/lib/career-tree-data';
-
-const iconMap = {
-  Technology: <Code className="h-8 w-8 text-primary-foreground" />,
-  Creative: <Palette className="h-8 w-8 text-primary-foreground" />,
-  Science: <Microscope className="h-8 w-8 text-primary-foreground" />,
-  Humanities: <Book className="h-8 w-8 text-primary-foreground" />,
-};
 
 export default function CareerTreePage() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -30,6 +23,9 @@ export default function CareerTreePage() {
             ),
           }))
           .filter((category) => category.careers.length > 0);
+
+  const topCategories = filteredData.filter(c => ['Healthcare', 'Technology'].includes(c.name));
+  const bottomCategories = filteredData.filter(c => ['Education', 'Business'].includes(c.name));
 
   return (
     <div className="container mx-auto py-12 px-4 md:px-6">
@@ -54,47 +50,82 @@ export default function CareerTreePage() {
         </div>
       </div>
 
-      <div className="space-y-20">
-        {filteredData.map((category) => (
-          <div key={category.name} className="relative flex flex-col items-center">
-            {/* Category Card - The Center of the Flowchart Node */}
-            <Card className="max-w-sm mx-auto text-center z-10 relative shadow-lg">
-              <CardHeader className="flex flex-col items-center">
-                <div className="p-4 bg-primary rounded-full mb-2">
-                    {iconMap[category.name as keyof typeof iconMap] || <Code className="h-8 w-8 text-primary-foreground" />}
-                </div>
-                <CardTitle className="font-headline text-2xl">{category.name}</CardTitle>
-              </CardHeader>
-            </Card>
+      {filteredData.length > 0 ? (
+        <div className="relative flex flex-col items-center space-y-16">
+          {/* Central 'Career' Node */}
+          <Card className="bg-primary text-primary-foreground font-bold text-2xl w-64 text-center z-10 shadow-lg">
+            <CardContent className="p-4">
+              CAREER
+            </CardContent>
+          </Card>
+          {/* Main vertical line */}
+          <div className="absolute top-0 left-1/2 w-0.5 h-full bg-border -translate-x-1/2 -z-1"></div>
 
-            {/* Horizontal connecting line */}
-             <div className="w-full h-1 bg-border mt-12 mb-12"></div>
-            
-            {/* Career Branches */}
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-12 w-full">
-                {category.careers.map((career) => (
-                    <div key={career.slug} className="flex flex-col items-center text-center relative">
-                         {/* Vertical line connecting career to the horizontal line */}
-                        <div className="absolute bottom-full h-12 w-1 bg-border"></div>
-                        <Button asChild variant="outline" className="w-full h-auto py-3 shadow-md hover:shadow-lg transition-shadow">
-                            <Link href={`/careers/${career.slug}`}>
-                                <div className="flex flex-col items-center">
-                                    <span className="font-semibold">{career.title}</span>
-                                    <ArrowRight className="h-4 w-4 mt-1 text-primary opacity-70" />
-                                </div>
-                            </Link>
+          {/* Top Row Categories */}
+          <div className="w-full grid grid-cols-2 gap-x-24 z-10 relative">
+            {topCategories.map(category => (
+              <div key={category.name} className="relative flex flex-col items-center">
+                {/* Connector from main vertical line */}
+                <div className="absolute bottom-full left-1/2 w-0.5 h-16 bg-border"></div>
+                <div className={`absolute bottom-full h-0.5 bg-border ${category.name === 'Healthcare' ? 'left-1/2 w-1/2' : 'right-1/2 w-1/2'}`}></div>
+
+                <Card className={`bg-secondary w-56 text-center shadow-md`}>
+                   <CardContent className="p-3 font-semibold text-secondary-foreground">{category.name}</CardContent>
+                </Card>
+                
+                {/* Sub-careers */}
+                <div className="mt-16 w-full grid grid-cols-2 gap-4 relative">
+                  <div className="absolute bottom-full left-1/2 w-0.5 h-16 bg-border"></div>
+                  <div className="absolute bottom-full left-0 w-full h-0.5 bg-border"></div>
+                   {category.careers.map(career => (
+                     <div key={career.slug} className="relative flex flex-col items-center">
+                        <div className="absolute bottom-full w-0.5 h-8 bg-border"></div>
+                        <Button asChild variant="outline" className="w-full shadow-sm hover:shadow-md">
+                           <Link href={`/careers/${career.slug}`}>{career.title}</Link>
                         </Button>
+                     </div>
+                   ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Bottom Row Categories */}
+          <div className="w-full grid grid-cols-2 gap-x-24 z-10 relative mt-8">
+            {bottomCategories.map(category => (
+               <div key={category.name} className="relative flex flex-col items-center">
+                {/* Connector from main vertical line */}
+                <div className="absolute bottom-full left-1/2 w-0.5 h-16 bg-border"></div>
+                <div className={`absolute bottom-full h-0.5 bg-border ${category.name === 'Education' ? 'left-1/2 w-1/2' : 'right-1/2 w-1/2'}`}></div>
+
+                <Card className={`bg-secondary w-56 text-center shadow-md`}>
+                   <CardContent className="p-3 font-semibold text-secondary-foreground">{category.name}</CardContent>
+                </Card>
+                
+                 {/* Sub-careers */}
+                 {category.careers.length > 0 && (
+                    <div className="mt-16 w-full grid grid-cols-2 gap-4 relative">
+                        <div className="absolute bottom-full left-1/2 w-0.5 h-16 bg-border"></div>
+                        <div className="absolute bottom-full left-0 w-full h-0.5 bg-border"></div>
+                        {category.careers.map(career => (
+                            <div key={career.slug} className="relative flex flex-col items-center">
+                                <div className="absolute bottom-full w-0.5 h-8 bg-border"></div>
+                                <Button asChild variant="outline" className="w-full shadow-sm hover:shadow-md">
+                                <Link href={`/careers/${career.slug}`}>{career.title}</Link>
+                                </Button>
+                            </div>
+                        ))}
                     </div>
-                ))}
-            </div>
+                 )}
+              </div>
+            ))}
           </div>
-        ))}
-         {filteredData.length === 0 && (
-          <div className="text-center col-span-full py-12">
+        </div>
+      ) : (
+        <div className="text-center col-span-full py-12">
             <p className="text-muted-foreground">No careers found matching your search. Try a different term!</p>
-          </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }
