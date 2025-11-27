@@ -42,7 +42,7 @@ export default function CareerTreePage() {
         </p>
       </div>
 
-      <div className="max-w-2xl mx-auto mb-12">
+      <div className="max-w-2xl mx-auto mb-16">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input
@@ -54,14 +54,11 @@ export default function CareerTreePage() {
         </div>
       </div>
 
-      <div className="space-y-12">
+      <div className="space-y-20">
         {filteredData.map((category) => (
-          <div key={category.name} className="relative">
-            {/* The "trunk" and "branch" lines */}
-            <div className="absolute left-1/2 -translate-x-1/2 top-0 h-16 w-1 bg-border rounded-t-full -mt-16"></div>
-            <div className="absolute left-1/2 -translate-x-1/2 top-16 h-1 w-full bg-border"></div>
-
-            <Card className="max-w-sm mx-auto text-center z-10 relative">
+          <div key={category.name} className="relative flex flex-col items-center">
+            {/* Category Card - The Center of the Flowchart Node */}
+            <Card className="max-w-sm mx-auto text-center z-10 relative shadow-lg">
               <CardHeader className="flex flex-col items-center">
                 <div className="p-4 bg-primary rounded-full mb-2">
                     {iconMap[category.name as keyof typeof iconMap] || <Code className="h-8 w-8 text-primary-foreground" />}
@@ -70,12 +67,16 @@ export default function CareerTreePage() {
               </CardHeader>
             </Card>
 
-            <div className="mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-12 relative">
-                {category.careers.map((career, index) => (
+            {/* Horizontal connecting line */}
+             <div className="w-full h-1 bg-border mt-12 mb-12"></div>
+            
+            {/* Career Branches */}
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-12 w-full">
+                {category.careers.map((career) => (
                     <div key={career.slug} className="flex flex-col items-center text-center relative">
-                         {/* Branch line connecting to the main horizontal line */}
-                        <div className="absolute bottom-full h-8 w-1 bg-border"></div>
-                        <Button asChild variant="outline" className="w-full h-auto py-3">
+                         {/* Vertical line connecting career to the horizontal line */}
+                        <div className="absolute bottom-full h-12 w-1 bg-border"></div>
+                        <Button asChild variant="outline" className="w-full h-auto py-3 shadow-md hover:shadow-lg transition-shadow">
                             <Link href={`/careers/${career.slug}`}>
                                 <div className="flex flex-col items-center">
                                     <span className="font-semibold">{career.title}</span>
