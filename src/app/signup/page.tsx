@@ -20,12 +20,14 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 export default function SignupPage() {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [userType, setUserType] = useState<'student' | 'mentor' | ''>('');
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
@@ -49,6 +51,12 @@ export default function SignupPage() {
       setIsLoading(false);
       return;
     }
+    
+    if (!userType) {
+        setError('Please select whether you are a student or a mentor.');
+        setIsLoading(false);
+        return;
+    }
 
     try {
       const userCredential = await createUserWithEmailAndPassword(
@@ -67,12 +75,12 @@ export default function SignupPage() {
       const userRef = doc(firestore, 'users', user.uid);
       const userData = {
         id: user.uid,
-        userType: 'student',
+        userType: userType,
         email: user.email,
         firstName,
         lastName,
         dateJoined: new Date().toISOString(),
-        currentlyPursuing: 'High School',
+        currentlyPursuing: userType === 'student' ? 'High School' : 'Professional',
         language: 'English',
         country: 'Not Set',
       };
@@ -89,7 +97,7 @@ export default function SignupPage() {
 
   return (
      <div
-      className="relative flex items-center justify-center min-h-[calc(100vh-4rem)] w-full bg-cover bg-center"
+      className="relative flex items-center justify-center min-h-[calc(100vh-4rem)] w-full bg-cover bg-center py-8"
       style={{ backgroundImage: `url(${loginImage?.imageUrl})` }}
     >
       <div className="absolute inset-0 bg-black/50 z-0" />
@@ -146,6 +154,24 @@ export default function SignupPage() {
                   onChange={(e) => setPassword(e.target.value)}
                 />
               </div>
+              <div className="grid gap-2">
+                <Label>Are you a...</Label>
+                <RadioGroup
+                  value={userType}
+                  onValueChange={(value) => setUserType(value as 'student' | 'mentor')}
+                  className="flex gap-4"
+                >
+                  <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="student" id="student" />
+                    <Label htmlFor="student">Student</Label>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="mentor" id="mentor" />
+                    <Label htmlFor="mentor">Mentor</Label>
+                  </div>
+                </RadioGroup>
+              </div>
+
               {error && (
                 <Alert variant="destructive">
                   <AlertDescription>{error}</AlertDescription>
