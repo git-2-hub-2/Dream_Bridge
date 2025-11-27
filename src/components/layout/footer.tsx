@@ -113,6 +113,12 @@ export function Footer() {
             >
               Blog
             </Link>
+             <Link
+              href="/faqs"
+              className="text-sm hover:underline underline-offset-4"
+            >
+              FAQs
+            </Link>
             <Link
               href="/contact"
               className="text-sm hover:underline underline-offset-4"

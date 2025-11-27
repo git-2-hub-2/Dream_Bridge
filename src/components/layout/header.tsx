@@ -32,6 +32,7 @@ const navLinks = {
     { title: 'Blog', href: '/blog' },
     { title: 'About', href: '/about' },
     { title: 'Contact', href: '/contact' },
+    { title: 'FAQs', href: '/faqs' },
   ],
   hi: [
     { title: 'प्रश्नोत्तरी', href: '/quiz' },
@@ -41,6 +42,7 @@ const navLinks = {
     { title: 'ब्लॉग', href: '/blog' },
     { title: 'हमारे बारे में', href: '/about' },
     { title: 'संपर्क', href: '/contact' },
+    { title: 'पूछे जाने वाले प्रश्न', href: '/faqs' },
   ],
 };
 
