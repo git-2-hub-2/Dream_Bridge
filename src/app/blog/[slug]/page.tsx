@@ -4,6 +4,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ChevronLeft } from 'lucide-react';
+import { format } from 'date-fns';
 
 const getPostData = (slug: string) => {
   const posts = [
@@ -73,11 +74,8 @@ const getPostData = (slug: string) => {
 };
 
 const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-    });
+    // Add a time to the date string to ensure it's parsed in a consistent timezone (UTC)
+    return format(new Date(`${dateString}T00:00:00`), 'MMMM d, yyyy');
 }
 
 export default function BlogPostPage({ params }: { params: { slug: string } }) {

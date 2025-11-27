@@ -23,6 +23,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Search, Filter } from 'lucide-react';
+import { format } from 'date-fns';
 
 const blogPosts = [
   {
@@ -80,11 +81,8 @@ export default function BlogPage() {
   }, [searchTerm, sortOption]);
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-    });
+    // Add a time to the date string to ensure it's parsed in a consistent timezone (UTC)
+    return format(new Date(`${dateString}T00:00:00`), 'MMMM d, yyyy');
   }
 
   return (
