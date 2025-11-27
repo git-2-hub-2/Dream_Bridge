@@ -59,7 +59,7 @@ export default function CareerTreePage() {
             </CardContent>
           </Card>
           {/* Main vertical line */}
-          <div className="absolute top-0 left-1/2 w-0.5 h-full bg-border -translate-x-1/2 -z-1"></div>
+          <div className="absolute top-0 left-1/2 w-0.5 h-full bg-border -translate-x-1/2"></div>
 
           {/* Top Row Categories */}
           <div className="w-full grid grid-cols-2 gap-x-24 z-10 relative">
@@ -74,18 +74,20 @@ export default function CareerTreePage() {
                 </Card>
                 
                 {/* Sub-careers */}
-                <div className="mt-16 w-full grid grid-cols-2 gap-4 relative">
-                  <div className="absolute bottom-full left-1/2 w-0.5 h-16 bg-border"></div>
-                  <div className="absolute bottom-full left-0 w-full h-0.5 bg-border"></div>
-                   {category.careers.map(career => (
-                     <div key={career.slug} className="relative flex flex-col items-center">
-                        <div className="absolute bottom-full w-0.5 h-8 bg-border"></div>
-                        <Button asChild variant="outline" className="w-full shadow-sm hover:shadow-md">
-                           <Link href={`/careers/${career.slug}`}>{career.title}</Link>
-                        </Button>
-                     </div>
-                   ))}
-                </div>
+                {category.careers.length > 0 && (
+                    <div className="mt-16 w-full grid grid-cols-2 gap-4 relative">
+                        <div className="absolute bottom-full left-1/2 w-0.5 h-16 bg-border"></div>
+                        <div className="absolute bottom-full left-0 w-full h-0.5 bg-border"></div>
+                        {category.careers.map(career => (
+                            <div key={career.slug} className="relative flex flex-col items-center">
+                                <div className="absolute bottom-full w-0.5 h-8 bg-border"></div>
+                                <Button asChild variant="outline" className="w-full shadow-sm hover:shadow-md">
+                                <Link href={`/careers/${career.slug}`}>{career.title}</Link>
+                                </Button>
+                            </div>
+                        ))}
+                    </div>
+                )}
               </div>
             ))}
           </div>
