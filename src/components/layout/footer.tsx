@@ -82,7 +82,7 @@ const LinkedinIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 export function Footer() {
-    const [year, setYear] = useState(new Date().getFullYear());
+    const [year, setYear] = useState<number | null>(null);
     const { setLanguage } = useLanguage();
 
 
@@ -97,7 +97,7 @@ export function Footer() {
           <div className="flex items-center gap-2">
             <Logo className="w-6 h-6 text-primary" />
             <span className="font-headline font-semibold text-lg">
-              CareerCompass
+              Dream Bridge
             </span>
           </div>
           <nav className="flex flex-wrap justify-center gap-4 md:gap-6 mt-4 md:mt-0">
@@ -164,7 +164,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-8 text-center text-sm text-muted-foreground">
-          © {year} CareerCompass. All rights reserved.
+          © {year} Dream Bridge. All rights reserved.
         </div>
       </div>
     </footer>

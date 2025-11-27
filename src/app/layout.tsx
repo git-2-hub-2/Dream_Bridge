@@ -10,7 +10,7 @@ import { Chatbot } from '@/components/chatbot/Chatbot';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'CareerCompass',
+  title: 'Dream Bridge',
   description:
     'A career guidance platform for early schoolers with a personality-based roadmap generator.',
 };

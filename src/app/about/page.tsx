@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent } from '@/components/ui/card';
@@ -18,7 +19,7 @@ export default function AboutPage() {
                 Guiding the Next Generation of Innovators
               </h1>
               <p className="mt-4 max-w-[600px] text-muted-foreground md:text-xl">
-                CareerCompass was founded on a simple belief: every student
+                Dream Bridge was founded on a simple belief: every student
                 deserves a clear path to a fulfilling future. We leverage
                 cutting-edge technology to make career discovery accessible,
                 engaging, and personalized for young learners.

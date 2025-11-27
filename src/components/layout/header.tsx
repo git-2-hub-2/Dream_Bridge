@@ -86,7 +86,7 @@ export function Header() {
         <Link href="/" className="mr-6 flex items-center space-x-2">
           <Logo className="h-6 w-6 text-primary" />
           <span className="font-headline font-bold sm:inline-block">
-            CareerCompass
+            Dream Bridge
           </span>
         </Link>
         <nav className="hidden gap-2 md:flex">
@@ -127,7 +127,7 @@ export function Header() {
               <div className="flex flex-col h-full">
                 <Link href="/" className="mb-8 flex items-center">
                   <Logo className="h-6 w-6 text-primary mr-2" />
-                  <span className="font-bold font-headline">CareerCompass</span>
+                  <span className="font-bold font-headline">Dream Bridge</span>
                 </Link>
                 <nav className="flex flex-col gap-4">
                   {mainNav.map((item) => (

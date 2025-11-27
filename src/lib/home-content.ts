@@ -3,13 +3,13 @@ export const content = {
     en: {
         hero: {
             title: "Find Your Future, Today.",
-            subtitle: "CareerCompass helps young minds discover their passion and potential. Our quiz-based platform provides a personalized roadmap for a successful future.",
+            subtitle: "Dream Bridge helps young minds discover their passion and potential. Our quiz-based platform provides a personalized roadmap for a successful future.",
             cta1: "Take the Free Quiz",
             cta2: "Learn More",
         },
         features: {
             tag: "Key Features",
-            title: "A Compass for Every Student",
+            title: "A Bridge for Every Student",
             subtitle: "We provide powerful, easy-to-use tools to help students, teachers, and schools navigate the world of careers.",
             items: [
                 {
@@ -29,7 +29,7 @@ export const content = {
         howItWorks: {
             tag: "How It Works",
             title: "Your Journey in 3 Simple Steps",
-            subtitle: "Getting started with CareerCompass is as easy as one, two, three.",
+            subtitle: "Getting started with Dream Bridge is as easy as one, two, three.",
             steps: [
                 {
                     title: "Take the Quiz",
@@ -49,7 +49,7 @@ export const content = {
             title: "Loved by Students and Educators",
             reviews: [
                 {
-                    quote: "“CareerCompass opened my eyes to so many careers I never knew existed! The quiz was fun and the roadmap is super helpful.”",
+                    quote: "“Dream Bridge opened my eyes to so many careers I never knew existed! The quiz was fun and the roadmap is super helpful.”",
                     name: "Sarah J., Student",
                     role: "8th Grade",
                 },
@@ -69,13 +69,13 @@ export const content = {
     hi: {
         hero: {
             title: "अपना भविष्य खोजें, आज।",
-            subtitle: "करियरकंपास युवा मनों को उनके जुनून और क्षमता की खोज में मदद करता है। हमारा प्रश्नोत्तरी-आधारित प्लेटफ़ॉर्म एक सफल भविष्य के लिए एक व्यक्तिगत रोडमैप प्रदान करता है।",
+            subtitle: "ड्रीम ब्रिज युवा मनों को उनके जुनून और क्षमता की खोज में मदद करता है। हमारा प्रश्नोत्तरी-आधारित प्लेटफ़ॉर्म एक सफल भविष्य के लिए एक व्यक्तिगत रोडमैप प्रदान करता है।",
             cta1: "मुफ्त प्रश्नोत्तरी लें",
             cta2: "और जानें",
         },
         features: {
             tag: "मुख्य विशेषताएँ",
-            title: "हर छात्र के लिए एक कंपास",
+            title: "हर छात्र के लिए एक पुल",
             subtitle: "हम छात्रों, शिक्षकों और स्कूलों को करियर की दुनिया में नेविगेट करने में मदद करने के लिए शक्तिशाली, उपयोग में आसान उपकरण प्रदान करते हैं।",
             items: [
                 {
@@ -95,7 +95,7 @@ export const content = {
         howItWorks: {
             tag: "यह कैसे काम करता है",
             title: "आपकी यात्रा 3 सरल चरणों में",
-            subtitle: "करियरकंपास के साथ शुरुआत करना एक, दो, तीन जितना आसान है।",
+            subtitle: "ड्रीम ब्रिज के साथ शुरुआत करना एक, दो, तीन जितना आसान है।",
             steps: [
                 {
                     title: "प्रश्नोत्तरी लें",
@@ -115,7 +115,7 @@ export const content = {
             title: "छात्रों और शिक्षकों द्वारा पसंद किया गया",
             reviews: [
                 {
-                    quote: "“करियरकंपास ने मेरी आँखें उन कई करियर के लिए खोल दीं जिनके बारे में मुझे कभी पता ही नहीं था! प्रश्नोत्तरी मजेदार थी और रोडमैP super helpful.”",
+                    quote: "“ड्रीम ब्रिज ने मेरी आँखें उन कई करियर के लिए खोल दीं जिनके बारे में मुझे कभी पता ही नहीं था! प्रश्नोत्तरी मजेदार थी और रोडमैP super helpful.”",
                     name: "सारा जे., छात्रा",
                     role: "8वीं कक्षा",
                 },

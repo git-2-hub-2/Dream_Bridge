@@ -263,7 +263,7 @@ export default function SettingsPage() {
         <Card>
             <CardHeader>
                 <CardTitle>Notifications</CardTitle>
-                <CardDescription>Manage how you receive notifications from CareerCompass.</CardDescription>
+                <CardDescription>Manage how you receive notifications from Dream Bridge.</CardDescription>
             </CardHeader>
             <CardContent>
                 <div className="flex items-center justify-between rounded-lg border p-4">

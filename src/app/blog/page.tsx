@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -89,7 +90,7 @@ export default function BlogPage() {
     <div className="container mx-auto py-12 px-4 md:px-6">
       <div className="text-center mb-12">
         <h1 className="text-4xl font-headline font-bold tracking-tighter sm:text-5xl">
-          The CareerCompass Blog
+          The Dream Bridge Blog
         </h1>
         <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">
           Insights and advice on career guidance, skill development, and the

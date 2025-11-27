@@ -29,9 +29,9 @@ import { useToast } from '@/hooks/use-toast';
 
 const faqs = [
   {
-    question: 'What is CareerCompass?',
+    question: 'What is Dream Bridge?',
     answer:
-      'CareerCompass is an AI-powered platform designed to help early-school students discover their passions and explore potential career paths. We use a personality quiz to generate a personalized career roadmap.',
+      'Dream Bridge is an AI-powered platform designed to help early-school students discover their passions and explore potential career paths. We use a personality quiz to generate a personalized career roadmap.',
   },
   {
     question: 'Is the personality quiz free?',
@@ -46,7 +46,7 @@ const faqs = [
   {
     question: 'Who is this platform for?',
     answer:
-      'CareerCompass is primarily designed for early to high school students. However, it can also be a useful tool for teachers, school counselors, and even parents who want to support their children in their career discovery journey.',
+      'Dream Bridge is primarily designed for early to high school students. However, it can also be a useful tool for teachers, school counselors, and even parents who want to support their children in their career discovery journey.',
   },
   {
     question: 'Can I change my answers on the quiz?',

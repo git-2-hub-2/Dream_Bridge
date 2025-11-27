@@ -1,7 +1,8 @@
+
 'use server';
 
 /**
- * @fileOverview A simple chatbot AI flow for CareerCompass.
+ * @fileOverview A simple chatbot AI flow for Dream Bridge.
  *
  * - askChatbot - A function that handles a user's message and returns the bot's response.
  * - ChatbotInput - The input type for the chatbot flow.
