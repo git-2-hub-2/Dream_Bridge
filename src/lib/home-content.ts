@@ -47,6 +47,7 @@ export const content = {
         },
         testimonials: {
             title: "Loved by Students and Educators",
+            subtitle: "(These testimonials are samples to show what people might say)",
             reviews: [
                 {
                     quote: "“Dream Bridge opened my eyes to so many careers I never knew existed! The quiz was fun and the roadmap is super helpful.”",
@@ -113,6 +114,7 @@ export const content = {
         },
         testimonials: {
             title: "छात्रों और शिक्षकों द्वारा पसंद किया गया",
+            subtitle: "(ये प्रशंसापत्र नमूने हैं यह दिखाने के लिए कि लोग क्या कह सकते हैं)",
             reviews: [
                 {
                     quote: "“ड्रीम ब्रिज ने मेरी आँखें उन कई करियर के लिए खोल दीं जिनके बारे में मुझे कभी पता ही नहीं था! प्रश्नोत्तरी मजेदार थी और रोडमैP super helpful.”",
