@@ -26,13 +26,11 @@ type Answers = {
   [key: string]: {
     values: string[];
     category: QuizOption['category'];
-    nextQuestionId?: string;
   };
 };
 
 export default function StartQuizPage() {
-  const [questionHistory, setQuestionHistory] = useState<string[]>([]);
-  const [currentQuestionId, setCurrentQuestionId] = useState<string | null>(null);
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,15 +38,6 @@ export default function StartQuizPage() {
   const { user, isUserLoading } = useUser();
   const router = useRouter();
 
-  // Find and set the initial question on mount
-  useEffect(() => {
-    const initialQuestion = Object.values(quizQuestions).find(q => q.isInitial);
-    if (initialQuestion) {
-      setCurrentQuestionId(initialQuestion.id);
-      setQuestionHistory([initialQuestion.id]);
-    }
-  }, []);
-  
   // Redirect if user not logged in
   useEffect(() => {
     if (!isUserLoading && !user) {
@@ -56,7 +45,8 @@ export default function StartQuizPage() {
     }
   }, [user, isUserLoading, router]);
 
-  const currentQuestion: QuizQuestion | undefined = currentQuestionId ? quizQuestions[currentQuestionId] : undefined;
+  const questions = Object.values(quizQuestions);
+  const currentQuestion: QuizQuestion | undefined = questions[currentQuestionIndex];
   
   const handleAnswerChange = (questionId: string, option: QuizOption) => {
     setError(null);
@@ -80,40 +70,10 @@ export default function StartQuizPage() {
         [questionId]: {
           values: newValues,
           category: option.category,
-          // For single-select questions, store the next question ID from the selected option
-          nextQuestionId: !isMultiSelect ? option.nextQuestionId : undefined,
         }
       };
     });
   };
-
-  const determineNextQuestionId = () => {
-    if (!currentQuestion) return null;
-    
-    const currentAnswer = answers[currentQuestion.id];
-    
-    // 1. If it's a branching question, use the nextQuestionId from the answer
-    if (currentAnswer && currentAnswer.nextQuestionId) {
-      return currentAnswer.nextQuestionId;
-    }
-
-    // 2. If it's a multi-select, it won't have a nextQuestionId in the option, so we move linearly
-    // 3. If it's the last question in a linear sequence, we also move linearly
-    const currentIndex = Object.keys(quizQuestions).findIndex(id => id === currentQuestionId);
-
-    // If there is a "next" question in the main list, go to it.
-    // This handles the initial linear questions.
-    const nextLinearQuestionId = Object.keys(quizQuestions)[currentIndex + 1];
-    
-    // Stop if we've reached the end of a branch and there's no more linear questions
-    const nextLinearQuestion = nextLinearQuestionId ? quizQuestions[nextLinearQuestionId] : undefined;
-    if (nextLinearQuestion && !nextLinearQuestion.isInitial && currentQuestion.isInitial) {
-        return null;
-    }
-    
-    return nextLinearQuestionId || null;
-  };
-
 
   const handleNext = () => {
     if (!currentQuestion) return;
@@ -125,11 +85,8 @@ export default function StartQuizPage() {
     }
     setError(null);
     
-    const nextQuestionId = determineNextQuestionId();
-
-    if (nextQuestionId && quizQuestions[nextQuestionId]) {
-      setCurrentQuestionId(nextQuestionId);
-      setQuestionHistory(prev => [...prev, nextQuestionId]);
+    if (currentQuestionIndex < questions.length - 1) {
+      setCurrentQuestionIndex(prev => prev + 1);
     } else {
       handleSubmit();
     }
@@ -137,12 +94,8 @@ export default function StartQuizPage() {
 
   const handlePrevious = () => {
     setError(null);
-    if (questionHistory.length > 1) {
-      const prevHistory = [...questionHistory];
-      prevHistory.pop();
-      const previousQuestionId = prevHistory[prevHistory.length - 1];
-      setQuestionHistory(prevHistory);
-      setCurrentQuestionId(previousQuestionId);
+    if (currentQuestionIndex > 0) {
+      setCurrentQuestionIndex(prev => prev - 1);
     }
   };
 
@@ -205,7 +158,7 @@ export default function StartQuizPage() {
     }
   }
   
-  if (isUserLoading || !user || !currentQuestionId) {
+  if (isUserLoading || !user) {
     return (
       <div className="flex items-center justify-center min-h-[calc(100vh-8rem)]">
         <Loader2 className="h-16 w-16 animate-spin text-primary" />
@@ -242,7 +195,7 @@ export default function StartQuizPage() {
       <div className="container mx-auto px-4 md:px-6">
         <Card className="max-w-3xl mx-auto shadow-lg">
           <CardHeader>
-             <Progress value={(questionHistory.length / 6) * 100} className="mb-4" />
+             <Progress value={((currentQuestionIndex + 1) / questions.length) * 100} className="mb-4" />
                 <CardTitle className="text-2xl font-headline">
                   {currentQuestion.question}
                 </CardTitle>
@@ -301,14 +254,14 @@ export default function StartQuizPage() {
             </CardContent>
 
             <CardFooter className="flex justify-between">
-              {questionHistory.length > 1 ? (
+              {currentQuestionIndex > 0 ? (
                 <Button type="button" variant="outline" onClick={handlePrevious}>
                   Previous
                 </Button>
               ) : <div></div>}
 
               <Button type="button" onClick={handleNext}>
-                {determineNextQuestionId() === null ? 'Finish & See Results' : 'Next'}
+                {currentQuestionIndex === questions.length - 1 ? 'Finish & See Results' : 'Next'}
               </Button>
             </CardFooter>
         </Card>
