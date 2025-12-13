@@ -164,7 +164,7 @@ export const quizQuestions: Record<string, QuizQuestion> = {
     question: 'In medicine, are you more interested in...',
     options: [
         { text: 'Directly treating patients.', value: 'Clinical Care', category: 'interest', nextQuestionId: 'science_3_clinical' },
-        { text: 'Doing research to find new cures.', value: 'Medical Research', category 'interest', nextQuestionId: 'science_3_research' },
+        { text: 'Doing research to find new cures.', value: 'Medical Research', category: 'interest', nextQuestionId: 'science_3_research' },
     ]
   },
    science_3_clinical: {
