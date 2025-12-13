@@ -31,8 +31,8 @@ export type DynamicQuizInput = z.infer<typeof DynamicQuizInputSchema>;
 // Output schema for a single quiz question
 const QuizQuestionSchema = z.object({
   question: z.string().describe('The next question to ask the user.'),
-  options: z.array(z.string()).optional().describe('A list of multiple-choice options, if applicable.'),
-  isFinalQuestion: z.boolean().describe('Set to true if you have gathered enough information to create a roadmap (aim for 5-7 questions).'),
+  options: z.array(z.string()).optional().describe('A list of about 6 multiple-choice options, if applicable.'),
+  isFinalQuestion: z.boolean().describe('Set to true if you have gathered enough information to create a roadmap (aim for 20 questions).'),
 });
 export type QuizQuestion = z.infer<typeof QuizQuestionSchema>;
 
@@ -47,17 +47,33 @@ const dynamicQuizFlow = ai.defineFlow(
     outputSchema: QuizQuestionSchema,
   },
   async ({ history, questionCount }) => {
-    const prompt = `You are a friendly and insightful career counselor AI. Your goal is to understand a young student's personality, interests, and skills by asking a series of conversational questions.
+    const prompt = `You are a friendly and insightful career counselor AI. Your goal is to understand a young student's personality, interests, and skills by asking a series of conversational questions. You will conduct this quiz in two phases. The total length of the quiz should be around 20 questions.
 
-Your task is to generate the *next* question to ask, based on the conversation history.
+**Phase 1: Domain Discovery (First 2-3 Questions)**
+Your first few questions should be broad, designed to identify the user's general domain of interest. Explore a wide variety of domains beyond typical academic subjects, including:
+- Technology & Engineering
+- Creative Arts & Design
+- Healthcare & Life Sciences
+- Business & Entrepreneurship
+- Community & Social Impact
+- Government & Public Sector
+- Sports & Physical Activities
+- Hands-on & Skilled Trades
 
+Example first question: "If you could spend a whole day doing any activity you wanted, what would be most exciting? A) Building a robot, B) Writing a story, C) Helping at a local charity, D) Playing sports with friends, E) Designing a new product, F) Researching a scientific mystery."
+
+**Phase 2: Deep Dive (Remaining Questions)**
+Based on their initial answers, transition to asking more specific questions within their identified domain. For example:
+- If they show interest in 'Sports', ask about their interest in strategy vs. performance, individual vs. team sports, or the business side of sports.
+- If they show interest in 'Government', ask about their interest in policy-making, public service, or international relations.
+
+**Your Task:**
+Generate the *next* single question to ask based on the conversation history.
+
+**Rules:**
 - Ask one question at a time.
-- The questions should be engaging and easy for a student to answer.
-- Your first question should be broad, like "What subjects in school do you enjoy the most, and which ones do you find challenging?"
-- Based on the user's answer, ask a follow-up question that digs deeper. For example, if they say they like 'Art', you could ask what kind of art they enjoy. If they like 'Science', ask what topics in science are most interesting.
-- **Important**: Ensure your questions explore a wide variety of domains beyond typical academic subjects. Ask about interests in areas like sports, creative arts, hands-on building, community service, government or public sector work, entrepreneurship, and technology.
-- Provide 4-6 multiple-choice options if it makes sense for the question, otherwise, expect a free-form text answer.
-- After you have asked around 5-7 questions and feel you have a good understanding of the user, set "isFinalQuestion" to true. Do not ask more than 7 questions.
+- Generate about 6 relevant multiple-choice options where it makes sense for the question.
+- After you have asked around 20 questions and feel you have a comprehensive understanding of the user, set "isFinalQuestion" to true.
 
 Current Question Number: ${questionCount + 1}`;
 
