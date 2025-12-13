@@ -1,50 +1,176 @@
 
-export type QuizQuestion = {
-  id: string;
-  question: string;
-  description?: string;
-  options: string[];
+export type QuizOption = {
+  text: string;
+  nextQuestion?: string; // The key of the next question to jump to
+  value: string; // The value to be stored for this answer
 };
 
-export const quizQuestions: QuizQuestion[] = [
-  {
+export type QuizQuestion = {
+  id: string; // Unique identifier for the question (e.g., 'interests', 'tech-sub')
+  question: string;
+  description?: string;
+  options: QuizOption[];
+  isMultiSelect?: boolean; // To allow checkbox behavior
+};
+
+export type QuizData = {
+  [key: string]: QuizQuestion;
+};
+
+export const quizQuestions: QuizData = {
+  // --- STARTING POINT ---
+  start: {
+    id: 'start',
+    question: 'What kind of activities do you enjoy the most?',
+    description: 'Choose the area that sparks your curiosity the most. This will help us tailor the next set of questions.',
+    options: [
+      { text: 'Technology & Building Things', nextQuestion: 'tech-interest', value: 'Technology' },
+      { text: 'Creative & Artistic Expression', nextQuestion: 'creative-interest', value: 'Creative' },
+      { text: 'Science & Discovery', nextQuestion: 'science-interest', value: 'Science' },
+      { text: 'Business & Leadership', nextQuestion: 'business-interest', value: 'Business' },
+      { text: 'Helping People & Community', nextQuestion: 'community-interest', value: 'Community' },
+    ],
+  },
+  
+  // --- TECHNOLOGY BRANCH (5 Questions) ---
+  'tech-interest': {
+    id: 'tech-interest',
+    question: 'Within technology, what excites you?',
+    description: 'Select all that apply.',
+    isMultiSelect: true,
+    options: [
+      { text: 'Writing code and building software', nextQuestion: 'tech-focus', value: 'Software Development' },
+      { text: 'Designing beautiful and easy-to-use websites/apps', nextQuestion: 'tech-focus', value: 'UX/UI Design' },
+      { text: 'Analyzing data to find patterns and insights', nextQuestion: 'tech-focus', value: 'Data Science' },
+      { text: 'Building physical things with electronics or robots', nextQuestion: 'tech-focus', value: 'Robotics/Hardware' },
+      { text: 'Managing tech projects and teams', nextQuestion: 'tech-focus', value: 'Project Management' },
+    ],
+  },
+  'tech-focus': {
+    id: 'tech-focus',
+    question: 'When solving a technical problem, what is your approach?',
+    options: [
+        { text: 'Dive deep into the code to find the root cause', nextQuestion: 'tech-skill', value: 'Debugging' },
+        { text: 'Think about the overall system architecture', nextQuestion: 'tech-skill', value: 'Systems Thinking' },
+        { text: 'Focus on the end-user experience', nextQuestion: 'tech-skill', value: 'User-Centric' },
+        { text: 'Experiment with new tools and technologies', nextQuestion: 'tech-skill', value: 'Experimental' },
+    ],
+  },
+  'tech-skill': {
+    id: 'tech-skill',
+    question: 'What kind of tech skill would you like to learn most?',
+    isMultiSelect: true,
+    options: [
+        { text: 'Artificial Intelligence (AI)', nextQuestion: 'learning-style', value: 'AI' },
+        { text: 'Cybersecurity', nextQuestion: 'learning-style', value: 'Cybersecurity' },
+        { text: 'Mobile App Development', nextQuestion: 'learning-style', value: 'Mobile Development' },
+        { text: 'Game Development', nextQuestion: 'learning-style', value: 'Game Development' },
+        { text: 'Cloud Computing', nextQuestion: 'learning-style', value: 'Cloud Computing' },
+    ],
+  },
+
+  // --- CREATIVE BRANCH (5 Questions) ---
+  'creative-interest': {
+    id: 'creative-interest',
+    question: 'What form of creative expression do you prefer?',
+    description: 'Select all that apply.',
+    isMultiSelect: true,
+    options: [
+      { text: 'Visual Arts (drawing, painting, digital art)', nextQuestion: 'creative-focus', value: 'Visual Arts' },
+      { text: 'Writing (stories, poems, articles)', nextQuestion: 'creative-focus', value: 'Writing' },
+      { text: 'Music (playing an instrument, singing, composing)', nextQuestion: 'creative-focus', value: 'Music' },
+      { text: 'Performance (acting, dancing)', nextQuestion: 'creative-focus', value: 'Performance' },
+      { text: 'Design (fashion, interior, graphic)', nextQuestion: 'creative-focus', value: 'Design' },
+    ],
+  },
+  'creative-focus': {
+      id: 'creative-focus',
+      question: 'When you have a creative idea, what do you do first?',
+      options: [
+          { text: 'Start sketching or creating immediately', nextQuestion: 'creative-skill', value: 'Action-oriented' },
+          { text: 'Research and gather inspiration', nextQuestion: 'creative-skill', value: 'Research-oriented' },
+          { text: 'Plan out the entire project from start to finish', nextQuestion: 'creative-skill', value: 'Planning-oriented' },
+          { text: 'Collaborate with others to brainstorm', nextQuestion: 'creative-skill', value: 'Collaboration-oriented' },
+      ],
+  },
+  'creative-skill': {
+      id: 'creative-skill',
+      question: 'Which creative tool would you most like to master?',
+      isMultiSelect: true,
+      options: [
+          { text: 'Adobe Photoshop / Illustrator', nextQuestion: 'learning-style', value: 'Adobe Suite' },
+          { text: 'A musical instrument', nextQuestion: 'learning-style', value: 'Musical Instrument' },
+          { text: 'A video editing software (e.g., Final Cut, Premiere)', nextQuestion: 'learning-style', value: 'Video Editing' },
+          { text: 'A 3D modeling software (e.g., Blender)', nextQuestion: 'learning-style', value: '3D Modeling' },
+          { text: 'A writing or screenwriting software', nextQuestion: 'learning-style', value: 'Writing Software' },
+      ],
+  },
+  
+  // --- SCIENCE BRANCH (5 Questions) ---
+  'science-interest': {
+      id: 'science-interest',
+      question: 'Which area of science fascinates you the most?',
+      isMultiSelect: true,
+      options: [
+          { text: 'Biology and the natural world', nextQuestion: 'science-focus', value: 'Biology' },
+          { text: 'Chemistry and how substances interact', nextQuestion: 'science-focus', value: 'Chemistry' },
+          { text: 'Physics and the laws of the universe', nextQuestion: 'science-focus', value: 'Physics' },
+          { text: 'Space and astronomy', nextQuestion: 'science-focus', value: 'Astronomy' },
+          { text: 'Environmental science and sustainability', nextQuestion: 'science-focus', value: 'Environmental Science' },
+      ],
+  },
+  'science-focus': {
+      id: 'science-focus',
+      question: 'What part of the scientific process do you enjoy most?',
+      options: [
+          { text: 'Coming up with a hypothesis or a question', nextQuestion: 'science-skill', value: 'Hypothesizing' },
+          { text: 'Conducting experiments and collecting data', nextQuestion: 'science-skill', value: 'Experimenting' },
+          { text: 'Analyzing data and drawing conclusions', nextQuestion: 'science-skill', value: 'Analyzing' },
+          { text: 'Communicating findings to others', nextQuestion: 'science-skill', value: 'Communicating Science' },
+      ],
+  },
+  'science-skill': {
+      id: 'science-skill',
+      question: 'What scientific skill is most interesting to you?',
+      isMultiSelect: true,
+      options: [
+          { text: 'Genetic Engineering', nextQuestion: 'learning-style', value: 'Genetic Engineering' },
+          { text: 'Field Research', nextQuestion: 'learning-style', value: 'Field Research' },
+          { text: 'Laboratory Work', nextQuestion: 'learning-style', value: 'Lab Work' },
+          { text: 'Mathematical Modeling', nextQuestion: 'learning-style', value: 'Modeling' },
+          { text: 'Data Visualization', nextQuestion: 'learning-style', value: 'Data Visualization' },
+      ],
+  },
+
+  // --- SHARED ENDING QUESTIONS ---
+  'learning-style': {
+    id: 'learning-style',
+    question: "What's your preferred way of learning?",
+    options: [
+      { text: 'Visual (seeing charts, diagrams, videos)', value: 'Visual' },
+      { text: 'Auditory (listening to lectures, discussions)', value: 'Auditory' },
+      { text: 'Reading/Writing (reading texts, taking notes)', value: 'Reading/Writing' },
+      { text: 'Kinesthetic (hands-on projects, interactive exercises)', value: 'Kinesthetic' },
+    ],
+  },
+  'personality': {
     id: 'personality',
     question: 'Which of these best describes you?',
-    description: 'Select a few traits that resonate with you.',
+    description: 'Select up to 3 traits that resonate with you.',
+    isMultiSelect: true,
     options: [
-      'Creative & Imaginative',
-      'Analytical & Logical',
-      'Organized & Detail-Oriented',
-      'Sociable & Outgoing',
-      'Empathetic & Caring',
-      'Adventurous & Risk-Taking',
+      { text: 'Creative & Imaginative', value: 'Creative', nextQuestion: 'final-summary' },
+      { text: 'Analytical & Logical', value: 'Analytical', nextQuestion: 'final-summary' },
+      { text: 'Organized & Detail-Oriented', value: 'Organized', nextQuestion: 'final-summary' },
+      { text: 'Sociable & Outgoing', value: 'Sociable', nextQuestion: 'final-summary' },
+      { text: 'Empathetic & Caring', value: 'Empathetic', nextQuestion: 'final-summary' },
+      { text: 'Adventurous & Risk-Taking', value: 'Adventurous', nextQuestion: 'final-summary' },
     ],
   },
-  {
-    id: 'interests',
-    question: 'What kind of activities do you enjoy the most?',
-    description: 'Choose the topics that you find most engaging.',
-    options: [
-      'Technology & Gadgets',
-      'Art, Music, or Writing',
-
-      'Science & Nature',
-      'Business & Finance',
-      'Sports & Physical Activity',
-      'Helping Others & Community Work',
-    ],
-  },
-  {
-    id: 'skills',
-    question: 'Which of these skills do you feel you are good at, or would like to be?',
-    description: 'This helps us understand your strengths.',
-    options: [
-      'Problem Solving',
-      'Public Speaking',
-      'Working with my hands',
-      'Research & Analysis',
-      'Leadership',
-      'Using Software/Tools',
-    ],
-  },
-];
+  // Dummy question to signify the end
+  'final-summary': {
+      id: 'final-summary',
+      question: 'Thank you! We are generating your roadmap.',
+      options: [],
+  }
+};

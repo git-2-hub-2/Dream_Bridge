@@ -1,10 +1,11 @@
+
 'use server';
 
 import { z } from 'zod';
 import { generateRoadmap, type RoadmapInput } from '@/ai/flows/personality-based-roadmap-generation';
 
 const quizSchema = z.object({
-  personalityTraits: z.array(z.string()).min(1, 'Please select at least one personality trait.'),
+  personalityTraits: z.array(z.string()).optional(),
   interests: z.array(z.string()).min(1, 'Please select at least one interest.'),
   skills: z.array(z.string()).min(1, 'Please select at least one skill.'),
   learningStyle: z.string().min(1, 'Please select your learning style.'),
@@ -22,9 +23,10 @@ export async function generatePersonalizedRoadmap(
   data: FormData
 ): Promise<FormState> {
   const formData = {
-    personalityTraits: data.getAll('personalityTraits'),
+    // These keys now match the names from the new branching quiz structure
     interests: data.getAll('interests'),
     skills: data.getAll('skills'),
+    personalityTraits: data.getAll('personalityTraits'),
     learningStyle: data.get('learningStyle'),
   };
 
@@ -40,7 +42,7 @@ export async function generatePersonalizedRoadmap(
 
   try {
     const roadmapInput: RoadmapInput = {
-      personalityTraits: parsed.data.personalityTraits.join(', '),
+      personalityTraits: parsed.data.personalityTraits?.join(', ') || '',
       interests: parsed.data.interests.join(', '),
       skills: parsed.data.skills.join(', '),
       learningStyle: parsed.data.learningStyle,
@@ -49,11 +51,8 @@ export async function generatePersonalizedRoadmap(
     const result = await generateRoadmap(roadmapInput);
     
     if (result.careerPaths) {
-      // This part is now handled on the client, but the action can still return success.
       return {
         message: 'Success!',
-        // The client will handle the redirect with the payload.
-        // We can pass the stringified data for server-side logging if needed.
         roadmap: JSON.stringify(result.careerPaths)
       };
     } else {

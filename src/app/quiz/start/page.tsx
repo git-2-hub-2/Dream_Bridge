@@ -3,7 +3,6 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { useFormState } from 'react-dom';
 import {
   Card,
   CardContent,
@@ -18,21 +17,21 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Progress } from '@/components/ui/progress';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { generatePersonalizedRoadmap, type FormState } from '@/lib/actions';
+import { generateRoadmap, type RoadmapInput } from '@/ai/flows/personality-based-roadmap-generation';
 import { useUser } from '@/firebase';
 import { Loader2 } from 'lucide-react';
-import { quizQuestions } from '@/lib/quiz-data';
+import { quizQuestions, type QuizQuestion } from '@/lib/quiz-data';
 
-const initialState: FormState = {
-  message: '',
+type Answers = {
+  [key: string]: string[];
 };
 
 export default function StartQuizPage() {
-  const [currentStep, setCurrentStep] = useState(0);
-  const [formState, formAction] = useFormState(
-    generatePersonalizedRoadmap,
-    initialState
-  );
+  const [currentQuestionKey, setCurrentQuestionKey] = useState<string>('start');
+  const [answers, setAnswers] = useState<Answers>({});
+  const [history, setHistory] = useState<string[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const { user, isUserLoading } = useUser();
   const router = useRouter();
@@ -44,33 +43,127 @@ export default function StartQuizPage() {
     }
   }, [user, isUserLoading, router]);
 
-  // Handle successful form submission
-  useEffect(() => {
-    if (formState.message === 'Success!' && formState.roadmap) {
-      const answers = {
-        personalityTraits: [], // These would be collected if needed
-        skills: [],
-        interests: [],
-      };
-      const queryString = new URLSearchParams({
-        results: formState.roadmap,
-        answers: JSON.stringify(answers),
-      }).toString();
-      router.push(`/quiz/results?${queryString}`);
-    }
-  }, [formState, router]);
+  const currentQuestion: QuizQuestion | undefined = quizQuestions[currentQuestionKey];
+  const questionIds = Object.keys(quizQuestions);
+  const currentStep = history.length;
+  // Estimate total steps. This is not perfect in a branching quiz but gives a good idea.
+  const totalSteps = 6; 
+  const progress = ((currentStep + 1) / totalSteps) * 100;
+  
+  const handleAnswerChange = (questionId: string, value: string, isMultiSelect: boolean) => {
+    setAnswers((prev) => {
+      const existingAnswers = prev[questionId] || [];
+      if (isMultiSelect) {
+        if (existingAnswers.includes(value)) {
+          return { ...prev, [questionId]: existingAnswers.filter((v) => v !== value) };
+        } else {
+          return { ...prev, [questionId]: [...existingAnswers, value] };
+        }
+      } else {
+        return { ...prev, [questionId]: [value] };
+      }
+    });
+  };
 
-  const handleNext = () => {
-    if (currentStep < quizQuestions.length) {
-      setCurrentStep(currentStep + 1);
+  const handleNext = async () => {
+    const currentAnswers = answers[currentQuestionKey] || [];
+    if (currentAnswers.length === 0) {
+      setError('Please select at least one option.');
+      return;
     }
+    setError(null);
+    
+    // Determine the next question
+    let nextQuestionKey: string | undefined;
+    if (!currentQuestion?.isMultiSelect && currentQuestion?.options.length) {
+       const selectedOption = currentQuestion.options.find(opt => opt.value === currentAnswers[0]);
+       nextQuestionKey = selectedOption?.nextQuestion;
+    } else if (currentQuestion?.isMultiSelect && currentQuestion.options.length) {
+      // For multi-select, we can just take the nextQuestion from the first option as a simple rule.
+      // More complex routing could be added here.
+      nextQuestionKey = currentQuestion.options[0]?.nextQuestion;
+    }
+
+    if (!nextQuestionKey) {
+        // Find next question in the main sequence if no branching is defined
+        const currentIndex = questionIds.indexOf(currentQuestionKey);
+        if (currentIndex < questionIds.length -1) {
+            nextQuestionKey = questionIds[currentIndex + 1];
+        } else {
+            nextQuestionKey = 'final-summary'; // End of quiz
+        }
+    }
+    
+    if (nextQuestionKey === 'final-summary' || !quizQuestions[nextQuestionKey]) {
+      await handleSubmit();
+      return;
+    }
+
+    setHistory([...history, currentQuestionKey]);
+    setCurrentQuestionKey(nextQuestionKey);
   };
 
   const handlePrevious = () => {
-    if (currentStep > 0) {
-      setCurrentStep(currentStep - 1);
+    const lastQuestionKey = history[history.length - 1];
+    if (lastQuestionKey) {
+      setHistory(history.slice(0, -1));
+      setCurrentQuestionKey(lastQuestionKey);
     }
   };
+
+  const handleSubmit = async () => {
+    setIsLoading(true);
+    
+    // Consolidate answers
+    const personalityTraits = answers['personality'] || [];
+    const allInterests = [
+        ...(answers['start'] || []),
+        ...(answers['tech-interest'] || []),
+        ...(answers['creative-interest'] || []),
+        ...(answers['science-interest'] || []),
+    ];
+    const allSkills = [
+        ...(answers['tech-focus'] || []),
+        ...(answers['tech-skill'] || []),
+        ...(answers['creative-focus'] || []),
+        ...(answers['creative-skill'] || []),
+        ...(answers['science-focus'] || []),
+        ...(answers['science-skill'] || []),
+    ];
+    const learningStyle = answers['learning-style']?.[0] || 'Visual';
+
+    const roadmapInput: RoadmapInput = {
+      personalityTraits: [...new Set(personalityTraits)].join(', '),
+      interests: [...new Set(allInterests)].join(', '),
+      skills: [...new Set(allSkills)].join(', '),
+      learningStyle: learningStyle,
+    };
+
+    try {
+        const result = await generateRoadmap(roadmapInput);
+        if (result.careerPaths) {
+          const answersToSave = {
+              personalityTraits,
+              interests: [...new Set(allInterests)],
+              skills: [...new Set(allSkills)],
+              learningStyle,
+          };
+          const queryString = new URLSearchParams({
+            results: JSON.stringify(result.careerPaths),
+            answers: JSON.stringify(answersToSave),
+          }).toString();
+          router.push(`/quiz/results?${queryString}`);
+        } else {
+            setError('Failed to generate roadmap. The AI model did not return a result.');
+            setIsLoading(false);
+        }
+    } catch(e) {
+        console.error(e);
+        const errorMessage = e instanceof Error ? e.message : 'An unknown error occurred.';
+        setError(`An unexpected error occurred: ${errorMessage}`);
+        setIsLoading(false);
+    }
+  }
   
   if (isUserLoading || !user) {
     return (
@@ -80,8 +173,30 @@ export default function StartQuizPage() {
     );
   }
 
-  const currentQuestion = quizQuestions[currentStep];
-  const progress = ((currentStep + 1) / (quizQuestions.length + 1)) * 100;
+  if (isLoading) {
+      return (
+        <div className="py-12 md:py-20">
+             <Card className="max-w-3xl mx-auto shadow-lg text-center">
+                <CardHeader>
+                    <CardTitle className="text-2xl font-headline">Generating your personalized roadmap...</CardTitle>
+                    <CardDescription>Our AI is analyzing your answers. This will just take a moment!</CardDescription>
+                </CardHeader>
+                 <CardContent>
+                    <Loader2 className="h-16 w-16 animate-spin text-primary mx-auto" />
+                 </CardContent>
+             </Card>
+        </div>
+      )
+  }
+
+  if (!currentQuestion) {
+      return (
+           <div className="flex items-center justify-center min-h-[calc(100vh-8rem)]">
+              <p>Quiz question not found. Please try again.</p>
+            </div>
+      )
+  }
+  
 
   return (
     <div className="py-12 md:py-20">
@@ -89,8 +204,6 @@ export default function StartQuizPage() {
         <Card className="max-w-3xl mx-auto shadow-lg">
           <CardHeader>
              <Progress value={progress} className="mb-4" />
-            {currentQuestion ? (
-              <>
                 <CardTitle className="text-2xl font-headline">
                   {currentQuestion.question}
                 </CardTitle>
@@ -99,87 +212,63 @@ export default function StartQuizPage() {
                     {currentQuestion.description}
                   </CardDescription>
                 )}
-              </>
-            ) : (
-                 <CardTitle className="text-2xl font-headline">
-                   What's your preferred way of learning?
-                 </CardTitle>
-            )}
           </CardHeader>
-          <form action={formAction}>
+          
             <CardContent className="min-h-[250px]">
-              {formState?.issues && (
+              {error && (
                 <Alert variant="destructive" className="mb-4">
-                  <AlertDescription>
-                    <ul>
-                      {formState.issues.map((issue) => (
-                        <li key={issue}>- {issue}</li>
-                      ))}
-                    </ul>
-                  </AlertDescription>
+                  <AlertDescription>{error}</AlertDescription>
                 </Alert>
               )}
 
-              {currentQuestion ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {currentQuestion.options.map((option) => (
-                    <div
-                      key={option}
-                      className="flex items-center space-x-3 rounded-lg border p-4 has-[:checked]:bg-accent"
-                    >
-                      <Checkbox
-                        id={option}
-                        name={currentQuestion.id}
-                        value={option}
-                      />
-                      <Label
-                        htmlFor={option}
-                        className="font-medium cursor-pointer flex-1"
+              {currentQuestion.isMultiSelect ? (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {currentQuestion.options.map((option) => (
+                      <div
+                        key={option.value}
+                        className="flex items-center space-x-3 rounded-lg border p-4 has-[:checked]:bg-accent"
                       >
-                        {option}
-                      </Label>
-                    </div>
-                  ))}
-                </div>
+                        <Checkbox
+                          id={option.value}
+                          checked={(answers[currentQuestionKey] || []).includes(option.value)}
+                          onCheckedChange={() => handleAnswerChange(currentQuestionKey, option.value, true)}
+                        />
+                        <Label
+                          htmlFor={option.value}
+                          className="font-medium cursor-pointer flex-1"
+                        >
+                          {option.text}
+                        </Label>
+                      </div>
+                    ))}
+                  </div>
               ) : (
-                // Final question for learning style
-                <RadioGroup name="learningStyle" className="space-y-2">
-                   <div className="flex items-center space-x-3 rounded-lg border p-4 has-[:checked]:bg-accent">
-                        <RadioGroupItem value="Visual" id="visual" />
-                        <Label htmlFor="visual" className="cursor-pointer flex-1">Visual (seeing charts, diagrams, videos)</Label>
-                    </div>
-                    <div className="flex items-center space-x-3 rounded-lg border p-4 has-[:checked]:bg-accent">
-                        <RadioGroupItem value="Auditory" id="auditory" />
-                        <Label htmlFor="auditory" className="cursor-pointer flex-1">Auditory (listening to lectures, discussions)</Label>
-                    </div>
-                    <div className="flex items-center space-x-3 rounded-lg border p-4 has-[:checked]:bg-accent">
-                        <RadioGroupItem value="Reading/Writing" id="reading-writing" />
-                        <Label htmlFor="reading-writing" className="cursor-pointer flex-1">Reading/Writing (reading texts, taking notes)</Label>
-                    </div>
-                    <div className="flex items-center space-x-3 rounded-lg border p-4 has-[:checked]:bg-accent">
-                        <RadioGroupItem value="Kinesthetic" id="kinesthetic" />
-                        <Label htmlFor="kinesthetic" className="cursor-pointer flex-1">Kinesthetic (hands-on projects, interactive exercises)</Label>
-                    </div>
+                <RadioGroup 
+                    value={(answers[currentQuestionKey] || [])[0]}
+                    onValueChange={(value) => handleAnswerChange(currentQuestionKey, value, false)}
+                    className="space-y-2"
+                >
+                   {currentQuestion.options.map(option => (
+                        <div key={option.value} className="flex items-center space-x-3 rounded-lg border p-4 has-[:checked]:bg-accent">
+                            <RadioGroupItem value={option.value} id={option.value} />
+                            <Label htmlFor={option.value} className="cursor-pointer flex-1">{option.text}</Label>
+                        </div>
+                   ))}
                 </RadioGroup>
               )}
             </CardContent>
 
             <CardFooter className="flex justify-between">
-              {currentStep > 0 ? (
+              {history.length > 0 ? (
                 <Button type="button" variant="outline" onClick={handlePrevious}>
                   Previous
                 </Button>
               ) : <div></div>}
 
-              {currentStep < quizQuestions.length ? (
-                <Button type="button" onClick={handleNext}>
-                  Next
-                </Button>
-              ) : (
-                <Button type="submit">Discover My Future</Button>
-              )}
+              <Button type="button" onClick={handleNext}>
+                Next
+              </Button>
             </CardFooter>
-          </form>
         </Card>
       </div>
     </div>
