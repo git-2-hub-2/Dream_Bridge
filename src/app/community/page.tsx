@@ -195,29 +195,59 @@ export default function CommunityPage() {
     return collection(firestore, 'users', user.uid, 'personality_quiz_responses');
   }, [user, firestore]);
 
+  const roadmapsQuery = useMemoFirebase(() => {
+    if (!user || !firestore) return null;
+    return collection(firestore, 'users', user.uid, 'career_roadmaps');
+  }, [user, firestore]);
+
   const { data: quizResponses } = useCollection(quizResponsesQuery);
+  const { data: roadmaps } = useCollection(roadmapsQuery);
 
   const recommendedCommunities = useMemo(() => {
-    if (!quizResponses) return allCommunities.filter(c => c.skills.length === 0); // Show general ones if no quiz data
+    const generalCommunities = allCommunities.filter(c => c.skills.length === 0);
+    
+    if (!quizResponses && !roadmaps) return generalCommunities;
 
     const userSkills = new Set(
       quizResponses
-        .filter(r => r.category === 'skill')
-        .map(r => r.response)
+        ?.filter(r => r.category === 'skill')
+        .map(r => r.response) || []
     );
 
-    if (userSkills.size === 0) {
-        return allCommunities.filter(c => c.skills.length === 0); // Still show general if no skills found
+    const careerTitles = new Set(
+        roadmaps
+        ?.flatMap(r => r.roadmapData?.careerPaths?.map((p: any) => p.title) || [])
+        .filter(Boolean) || []
+    );
+
+    if (userSkills.size === 0 && careerTitles.size === 0) {
+        return generalCommunities;
     }
 
-    const recommended = allCommunities.filter(community => 
-        community.skills.length === 0 || // always include general communities
-        community.skills.some(skill => userSkills.has(skill))
-    );
-    
-    return recommended;
+    const recommended = allCommunities.filter(community => {
+        // Always include general communities
+        if (community.skills.length === 0) return true;
 
-  }, [quizResponses]);
+        // Recommend if community skills overlap with user skills
+        if (community.skills.some(skill => userSkills.has(skill))) return true;
+
+        // Recommend if community name is related to a career path
+        for (const title of Array.from(careerTitles)) {
+            if (typeof title === 'string' && title.toLowerCase().includes(community.name.toLowerCase().split(' ')[0])) {
+                return true;
+            }
+             if (typeof title === 'string' && community.skills.some(skill => title.toLowerCase().includes(skill.toLowerCase()))) {
+                return true;
+            }
+        }
+        
+        return false;
+    });
+    
+    // Use a Set to ensure unique communities
+    return [...new Set([...recommended, ...generalCommunities])];
+
+  }, [quizResponses, roadmaps]);
 
   if (chatTarget) {
     return (
@@ -393,3 +423,5 @@ export default function CommunityPage() {
     </div>
   );
 }
+
+    
