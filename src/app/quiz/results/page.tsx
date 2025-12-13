@@ -14,14 +14,20 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Sparkles, Loader2 } from 'lucide-react';
-import { useUser, useFirestore, addDocumentNonBlocking } from '@/firebase';
-import { collection } from 'firebase/firestore';
+import { useUser, useFirestore, addDocumentNonBlocking, setDocumentNonBlocking } from '@/firebase';
+import { collection, doc } from 'firebase/firestore';
 
 type CareerPath = {
   slug: string;
   title: string;
   description: string;
 };
+
+type QuizAnswers = {
+    personalityTraits: string[];
+    interests: string[];
+    skills: string[];
+}
 
 function ResultsDisplay() {
   const searchParams = useSearchParams();
@@ -33,12 +39,12 @@ function ResultsDisplay() {
     const resultsParam = searchParams.get('results');
     const answersParam = searchParams.get('answers');
     let paths: CareerPath[] = [];
-    let answers: Record<string, string[]> = {};
+    let answers: QuizAnswers = { personalityTraits: [], interests: [], skills: [] };
     try {
       if (resultsParam) {
         paths = JSON.parse(resultsParam);
       }
-      if (answersParam) {
+      if(answersParam) {
         answers = JSON.parse(answersParam);
       }
     } catch (error) {
@@ -57,16 +63,21 @@ function ResultsDisplay() {
       });
     }
 
-    if (user && firestore && Object.keys(quizAnswers).length > 0) {
+    if (user && firestore && (quizAnswers.personalityTraits.length > 0 || quizAnswers.interests.length > 0 || quizAnswers.skills.length > 0)) {
         const responsesRef = collection(firestore, 'users', user.uid, 'personality_quiz_responses');
-        Object.entries(quizAnswers).forEach(([questionId, responses]) => {
-            responses.forEach(response => {
-                addDocumentNonBlocking(responsesRef, {
-                    userId: user.uid,
-                    questionId: questionId,
-                    response: response,
-                    createdAt: new Date().toISOString(),
-                });
+        
+        const allResponses = [
+            ...quizAnswers.personalityTraits.map(r => ({ questionId: 'personality', response: r })),
+            ...quizAnswers.interests.map(r => ({ questionId: 'interests', response: r })),
+            ...quizAnswers.skills.map(r => ({ questionId: 'skills', response: r })),
+        ];
+
+        allResponses.forEach(item => {
+             addDocumentNonBlocking(responsesRef, {
+                userId: user.uid,
+                questionId: item.questionId,
+                response: item.response,
+                createdAt: new Date().toISOString(),
             });
         });
     }
@@ -128,5 +139,3 @@ export default function ResultsPage() {
         </Suspense>
     )
 }
-
-    
