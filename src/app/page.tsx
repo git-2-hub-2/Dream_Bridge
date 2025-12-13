@@ -7,7 +7,9 @@ import {
   Puzzle,
   LayoutDashboard,
   Users,
-  CheckCircle,
+  Code,
+  Paintbrush,
+  HeartPulse,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -16,6 +18,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
+  CardDescription,
 } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -190,7 +193,77 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="testimonials" className="w-full py-16 md:py-24 lg:py-32">
+      <section id="featured-careers" className="w-full py-16 md:py-24 lg:py-32">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="flex flex-col items-center justify-center space-y-4 text-center">
+            <div className="space-y-2">
+              <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">
+                Discover Your Future
+              </div>
+              <h2 className="text-3xl font-headline font-bold tracking-tighter sm:text-5xl">
+                Explore Popular Career Paths
+              </h2>
+              <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                Get a sneak peek at some of the exciting careers you can explore with Dream Bridge.
+              </p>
+            </div>
+          </div>
+          <div className="mx-auto grid max-w-5xl items-stretch gap-8 sm:grid-cols-2 md:gap-12 lg:grid-cols-3 mt-12">
+            <Card className="shadow-lg hover:shadow-xl transition-shadow flex flex-col group">
+              <CardHeader>
+                <div className="p-3 bg-primary rounded-full w-fit mb-3">
+                  <Code className="h-6 w-6 text-primary-foreground" />
+                </div>
+                <CardTitle>Software Engineer</CardTitle>
+                <CardDescription>Design, build, and maintain the software that powers our world, from mobile apps to large-scale systems.</CardDescription>
+              </CardHeader>
+              <CardContent className="flex-grow"></CardContent>
+              <CardFooter>
+                 <Button asChild variant="link" className="p-0 h-auto">
+                   <Link href="/careers/software-engineer">Learn More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
+                 </Button>
+              </CardFooter>
+            </Card>
+            <Card className="shadow-lg hover:shadow-xl transition-shadow flex flex-col group">
+              <CardHeader>
+                 <div className="p-3 bg-primary rounded-full w-fit mb-3">
+                  <Paintbrush className="h-6 w-6 text-primary-foreground" />
+                </div>
+                <CardTitle>Graphic Designer</CardTitle>
+                <CardDescription>Use your creativity to make visual concepts that inspire, inform, and captivate audiences across all media.</CardDescription>
+              </CardHeader>
+              <CardContent className="flex-grow"></CardContent>
+              <CardFooter>
+                 <Button asChild variant="link" className="p-0 h-auto">
+                   <Link href="/careers/graphic-designer">Learn More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
+                 </Button>
+              </CardFooter>
+            </Card>
+            <Card className="shadow-lg hover:shadow-xl transition-shadow flex flex-col group">
+              <CardHeader>
+                 <div className="p-3 bg-primary rounded-full w-fit mb-3">
+                  <HeartPulse className="h-6 w-6 text-primary-foreground" />
+                </div>
+                <CardTitle>Doctor</CardTitle>
+                <CardDescription>Dedicate your skills to diagnosing illnesses, treating patients, and improving community health and well-being.</CardDescription>
+              </CardHeader>
+              <CardContent className="flex-grow"></CardContent>
+              <CardFooter>
+                 <Button asChild variant="link" className="p-0 h-auto">
+                   <Link href="/careers/doctor">Learn More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
+                 </Button>
+              </CardFooter>
+            </Card>
+          </div>
+           <div className="text-center mt-12">
+                <Button asChild size="lg" variant="outline">
+                    <Link href="/careers">View All Careers</Link>
+                </Button>
+            </div>
+        </div>
+      </section>
+
+      <section id="testimonials" className="w-full py-16 md:py-24 lg:py-32 bg-card">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center">
             <h2 className="text-3xl font-headline font-bold tracking-tighter sm:text-4xl md:text-5xl">
@@ -201,7 +274,7 @@ export default function Home() {
             </p>
           </div>
           <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 pt-12 sm:grid-cols-2">
-            <Card className="bg-card">
+            <Card className="bg-background">
               <CardContent className="pt-6">
                 <blockquote className="text-lg leading-relaxed">
                   {pageContent.testimonials.reviews[0].quote}
@@ -226,7 +299,7 @@ export default function Home() {
                 </div>
               </CardFooter>
             </Card>
-            <Card className="bg-card">
+            <Card className="bg-background">
               <CardContent className="pt-6">
                 <blockquote className="text-lg leading-relaxed">
                  {pageContent.testimonials.reviews[1].quote}
