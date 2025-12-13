@@ -28,7 +28,7 @@ const quizSections = [
   {
     id: 'personalityTraits',
     title: 'Lets understand your Core Interests',
-    description: 'Which of these sound most like you? (Choose a few)',
+    description: 'What kinds of problems do you enjoy solving, even when they’re challenging?(choose a few)',
     type: 'checkbox',
     options: [
       { id: 'creative', label: 'I like to imagine and create new things.' },
