@@ -20,7 +20,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { generateRoadmap, type RoadmapInput } from '@/ai/flows/personality-based-roadmap-generation';
 import { useUser } from '@/firebase';
 import { Loader2 } from 'lucide-react';
-import { quizQuestions, type QuizQuestion, type QuizOption } from '@/lib/quiz-data';
+import { coreQuestions, domainQuestions, type QuizQuestion, type QuizOption } from '@/lib/quiz-data';
 
 type Answers = {
   [key: string]: {
@@ -30,6 +30,7 @@ type Answers = {
 };
 
 export default function StartQuizPage() {
+  const [questionQueue, setQuestionQueue] = useState<QuizQuestion[]>(coreQuestions);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
   const [isLoading, setIsLoading] = useState(false);
@@ -45,8 +46,7 @@ export default function StartQuizPage() {
     }
   }, [user, isUserLoading, router]);
 
-  const questions = Object.values(quizQuestions);
-  const currentQuestion: QuizQuestion | undefined = questions[currentQuestionIndex];
+  const currentQuestion = questionQueue[currentQuestionIndex];
   
   const handleAnswerChange = (questionId: string, option: QuizOption) => {
     setError(null);
@@ -85,7 +85,20 @@ export default function StartQuizPage() {
     }
     setError(null);
     
-    if (currentQuestionIndex < questions.length - 1) {
+    // If this is the domain selection question, update the queue
+    if (currentQuestion.id === 'core_domains') {
+      const selectedDomains = answers['core_domains']?.values || [];
+      const newQuestionQueue = [...coreQuestions];
+      
+      selectedDomains.forEach(domain => {
+        if (domainQuestions[domain]) {
+          newQuestionQueue.push(...domainQuestions[domain]);
+        }
+      });
+      setQuestionQueue(newQuestionQueue);
+    }
+    
+    if (currentQuestionIndex < questionQueue.length - 1) {
       setCurrentQuestionIndex(prev => prev + 1);
     } else {
       handleSubmit();
@@ -95,6 +108,10 @@ export default function StartQuizPage() {
   const handlePrevious = () => {
     setError(null);
     if (currentQuestionIndex > 0) {
+      // If we go back past the domain selection, reset the queue
+      if (currentQuestionIndex === coreQuestions.length) {
+         setQuestionQueue(coreQuestions);
+      }
       setCurrentQuestionIndex(prev => prev - 1);
     }
   };
@@ -195,7 +212,7 @@ export default function StartQuizPage() {
       <div className="container mx-auto px-4 md:px-6">
         <Card className="max-w-3xl mx-auto shadow-lg">
           <CardHeader>
-             <Progress value={((currentQuestionIndex + 1) / questions.length) * 100} className="mb-4" />
+             <Progress value={((currentQuestionIndex + 1) / questionQueue.length) * 100} className="mb-4" />
                 <CardTitle className="text-2xl font-headline">
                   {currentQuestion.question}
                 </CardTitle>
@@ -261,7 +278,7 @@ export default function StartQuizPage() {
               ) : <div></div>}
 
               <Button type="button" onClick={handleNext}>
-                {currentQuestionIndex === questions.length - 1 ? 'Finish & See Results' : 'Next'}
+                {currentQuestionIndex === questionQueue.length - 1 ? 'Finish & See Results' : 'Next'}
               </Button>
             </CardFooter>
         </Card>
