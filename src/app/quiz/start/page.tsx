@@ -27,7 +27,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 const quizSections = [
   {
     id: 'personalityTraits',
-    title: 'About You',
+    title: 'Lets understand your Core Interests',
     description: 'Which of these sound most like you? (Choose a few)',
     type: 'checkbox',
     options: [
