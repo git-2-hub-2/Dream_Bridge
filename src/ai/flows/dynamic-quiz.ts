@@ -4,8 +4,8 @@
  * @fileOverview A dynamic, conversational quiz for career path discovery.
  *
  * This file contains two main flows:
- * - `dynamicQuizFlow`: Generates the next question in a conversational quiz, adapting to the user's previous answers.
- * - `summarizeQuizAndGenerateRoadmapFlow`: Takes the complete conversation history from the quiz, synthesizes the user's profile, and then calls the roadmap generation flow.
+ * - `getNextQuizQuestion`: Generates the next question in a conversational quiz, adapting to the user's previous answers.
+ * - `summarizeAndGenerate`: Takes the complete conversation history from the quiz, synthesizes the user's profile, and then calls the roadmap generation flow.
  */
 
 import { ai } from '@/ai/genkit';
@@ -70,7 +70,7 @@ Current Question Number: ${questionCount + 1}`;
       },
     });
 
-    return llmResponse.output || { question: "An error occurred.", isFinalQuestion: true };
+    return llmResponse.output || { question: "An error occurred.", isFinalQuestion: true, options: [] };
   }
 );
 
