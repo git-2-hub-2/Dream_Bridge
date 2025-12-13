@@ -220,9 +220,14 @@ export default function DashboardPage() {
                                  <ChartTooltip
                                     cursor={false}
                                     content={<ChartTooltipContent
-                                      nameKey="name"
                                       hideIndicator
-                                      label="Your Skills"
+                                      labelFormatter={(value, payload) => {
+                                        // The payload for RadialBarChart gives us the item directly
+                                        if (payload && payload.length) {
+                                          return payload[0]?.payload?.name;
+                                        }
+                                        return value;
+                                      }}
                                     />}
                                 />
                             </RadialBarChart>
