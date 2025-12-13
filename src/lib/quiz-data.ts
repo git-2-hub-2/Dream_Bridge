@@ -113,7 +113,7 @@ export const quizQuestions: QuizQuestion[] = [
     options: [
       { text: 'How can we cure diseases?', value: 'Medicine', category: 'interest' },
       { text: 'What are the fundamental laws of the universe?', value: 'Physics', category: 'interest' },
-      { text: 'How can we protect our planet\'s ecosystems?', value: 'Environmental Science', category:semprebuono 'interest' },
+      { text: 'How can we protect our planet\'s ecosystems?', value: 'Environmental Science', category: 'interest' },
       { text: 'What is out there in deep space?', value: 'Astronomy', category: 'interest' },
     ],
   },
@@ -208,7 +208,7 @@ export const quizQuestions: QuizQuestion[] = [
       { text: 'Like to plan everything out in detail before starting', value: 'Planner', category: 'personality' },
       { text: 'Prefer to jump in and figure things out as you go', value: 'Improviser', category: 'personality' },
       { text: 'Get energized by the deadline and do your best work under pressure', value: 'Pressure-Driven', category: 'personality' },
-      { text: 'Collaborate with others to divide the work', value: 'Collaborator', category:personality' },
+      { text: 'Collaborate with others to divide the work', value: 'Collaborator', category: 'personality' },
     ],
   },
   {
