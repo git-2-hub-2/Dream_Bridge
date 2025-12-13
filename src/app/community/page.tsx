@@ -1,7 +1,7 @@
+
 'use client';
 
-import { useState } from 'react';
-import Image from 'next/image';
+import { useState, useMemo } from 'react';
 import {
   Card,
   CardContent,
@@ -32,12 +32,14 @@ import {
   Book,
   Briefcase,
   Stethoscope,
-  Users,
   PlusCircle,
+  Users,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Label } from '@/components/ui/label';
+import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { collection } from 'firebase/firestore';
 
 const mentors = [
   {
@@ -91,17 +93,19 @@ const peers = [
   },
 ];
 
-const communities = [
-  { name: 'Class 12th', icon: GraduationCap, avatar: '/icons/class12.svg' },
-  { name: 'Engineering', icon: HardHat, avatar: '/icons/engineering.svg' },
-  { name: 'Class 10th', icon: Book, avatar: '/icons/class10.svg' },
-  { name: 'MBA', icon: Briefcase, avatar: '/icons/mba.svg' },
-  { name: 'MBBS', icon: Stethoscope, avatar: '/icons/mbbs.svg' },
+const allCommunities = [
+  { name: 'Engineering', icon: HardHat, skills: ['Problem-Solving', 'Java/Python', 'Data Structures', 'Robotics', 'Back-end', 'Front-end', 'Cloud'] },
+  { name: 'Medicine & Healthcare', icon: Stethoscope, skills: ['Biology', 'Chemistry', 'Anatomy', 'Clinical Work'] },
+  { name: 'Business & MBA', icon: Briefcase, skills: ['Leadership', 'Finance', 'Marketing', 'Negotiation', 'Public Speaking', 'Project Management'] },
+  { name: 'Creative Arts', icon: Users, skills: ['Digital Art', 'Storytelling', 'Graphic Design', 'Animation/VFX'] },
+  { name: 'Higher Secondary (12th)', icon: GraduationCap, skills: [] }, // General
+  { name: 'Secondary (10th)', icon: Book, skills: [] }, // General
 ];
 
 type ChatTarget = {
   name: string;
-  avatar: string;
+  avatar?: string;
+  icon?: React.ElementType;
 };
 
 function ChatWindow({
@@ -118,17 +122,28 @@ function ChatWindow({
           <ArrowLeft className="h-5 w-5" />
         </Button>
         <Avatar>
-          <AvatarImage src={chatTarget.avatar} alt={chatTarget.name} />
+          {chatTarget.avatar ? (
+            <AvatarImage src={chatTarget.avatar} alt={chatTarget.name} />
+          ) : chatTarget.icon ? (
+            <AvatarFallback className="bg-primary text-primary-foreground"><chatTarget.icon/></AvatarFallback>
+          ) : null}
           <AvatarFallback>{chatTarget.name.charAt(0)}</AvatarFallback>
         </Avatar>
         <h3 className="font-semibold">{chatTarget.name}</h3>
+        <div className="ml-auto">
+            <Button><UserPlus className="mr-2 h-4 w-4" /> Join</Button>
+        </div>
       </CardHeader>
       <CardContent className="flex-1 p-0">
         <ScrollArea className="h-full p-6">
           <div className="space-y-4">
             <div className="flex items-end gap-2">
               <Avatar className="h-8 w-8">
-                <AvatarImage src={chatTarget.avatar} />
+                 {chatTarget.avatar ? (
+                    <AvatarImage src={chatTarget.avatar} />
+                 ) : chatTarget.icon ? (
+                    <AvatarFallback className="bg-primary text-primary-foreground"><chatTarget.icon/></AvatarFallback>
+                 ) : null}
                 <AvatarFallback>{chatTarget.name.charAt(0)}</AvatarFallback>
               </Avatar>
               <div className="rounded-lg bg-muted p-3 max-w-xs">
@@ -172,6 +187,37 @@ function ChatWindow({
 
 export default function CommunityPage() {
   const [chatTarget, setChatTarget] = useState<ChatTarget | null>(null);
+  const { user } = useUser();
+  const firestore = useFirestore();
+
+  const quizResponsesQuery = useMemoFirebase(() => {
+    if (!user || !firestore) return null;
+    return collection(firestore, 'users', user.uid, 'personality_quiz_responses');
+  }, [user, firestore]);
+
+  const { data: quizResponses } = useCollection(quizResponsesQuery);
+
+  const recommendedCommunities = useMemo(() => {
+    if (!quizResponses) return allCommunities.filter(c => c.skills.length === 0); // Show general ones if no quiz data
+
+    const userSkills = new Set(
+      quizResponses
+        .filter(r => r.category === 'skill')
+        .map(r => r.response)
+    );
+
+    if (userSkills.size === 0) {
+        return allCommunities.filter(c => c.skills.length === 0); // Still show general if no skills found
+    }
+
+    const recommended = allCommunities.filter(community => 
+        community.skills.length === 0 || // always include general communities
+        community.skills.some(skill => userSkills.has(skill))
+    );
+    
+    return recommended;
+
+  }, [quizResponses]);
 
   if (chatTarget) {
     return (
@@ -209,10 +255,10 @@ export default function CommunityPage() {
       {/* Communities Section */}
       <section className="mb-16">
         <h2 className="text-3xl font-headline font-bold mb-6">
-          Join a Community
+          Recommended Communities for You
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-          {communities.map((community) => (
+          {recommendedCommunities.map((community) => (
             <Card
               key={community.name}
               className="flex flex-col items-center justify-center text-center p-6 hover:shadow-lg transition-shadow cursor-pointer"
