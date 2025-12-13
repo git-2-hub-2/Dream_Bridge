@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef, useEffect } from 'react';
 import {
   Card,
   CardContent,
@@ -34,12 +34,13 @@ import {
   Stethoscope,
   PlusCircle,
   Users,
+  Loader2,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Label } from '@/components/ui/label';
-import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection } from 'firebase/firestore';
+import { useUser, useFirestore, useCollection, useMemoFirebase, addDocumentNonBlocking } from '@/firebase';
+import { collection, query, orderBy, serverTimestamp } from 'firebase/firestore';
 
 const mentors = [
   {
@@ -103,10 +104,20 @@ const allCommunities = [
 ];
 
 type ChatTarget = {
+  id: string;
   name: string;
   avatar?: string;
   icon?: React.ElementType;
 };
+
+type ChatMessage = {
+  id: string;
+  content: string;
+  senderId: string;
+  senderName: string;
+  senderAvatar?: string | null;
+  createdAt: any; // Can be Date or Firestore Timestamp
+}
 
 function ChatWindow({
   chatTarget,
@@ -115,6 +126,46 @@ function ChatWindow({
   chatTarget: ChatTarget;
   onBack: () => void;
 }) {
+  const { user } = useUser();
+  const firestore = useFirestore();
+  const [input, setInput] = useState('');
+  const [isSending, setIsSending] = useState(false);
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+
+  const messagesQuery = useMemoFirebase(() => {
+    if (!firestore || !chatTarget) return null;
+    const messagesRef = collection(firestore, 'community_messages', chatTarget.id, 'messages');
+    return query(messagesRef, orderBy('createdAt', 'asc'));
+  }, [firestore, chatTarget]);
+
+  const { data: messages, isLoading } = useCollection<ChatMessage>(messagesQuery);
+
+  useEffect(() => {
+    if (scrollAreaRef.current) {
+      scrollAreaRef.current.scrollTop = scrollAreaRef.current.scrollHeight;
+    }
+  }, [messages]);
+
+  const handleSend = async () => {
+    if (!input.trim() || !user || !firestore || !chatTarget) return;
+
+    setIsSending(true);
+
+    const messagesRef = collection(firestore, 'community_messages', chatTarget.id, 'messages');
+    
+    await addDocumentNonBlocking(messagesRef, {
+      content: input.trim(),
+      senderId: user.uid,
+      senderName: user.displayName || 'Anonymous User',
+      senderAvatar: user.photoURL || null,
+      createdAt: serverTimestamp(),
+    });
+
+    setInput('');
+    setIsSending(false);
+  };
+
+
   return (
     <Card className="flex flex-col h-[600px]">
       <CardHeader className="flex flex-row items-center gap-4 border-b">
@@ -135,51 +186,63 @@ function ChatWindow({
         </div>
       </CardHeader>
       <CardContent className="flex-1 p-0">
-        <ScrollArea className="h-full p-6">
+        <ScrollArea className="h-full p-6" viewportRef={scrollAreaRef}>
           <div className="space-y-4">
-            <div className="flex items-end gap-2">
-              <Avatar className="h-8 w-8">
-                 {chatTarget.avatar ? (
-                    <AvatarImage src={chatTarget.avatar} />
-                 ) : chatTarget.icon ? (
-                    <AvatarFallback className="bg-primary text-primary-foreground"><chatTarget.icon/></AvatarFallback>
-                 ) : null}
-                <AvatarFallback>{chatTarget.name.charAt(0)}</AvatarFallback>
-              </Avatar>
-              <div className="rounded-lg bg-muted p-3 max-w-xs">
-                <p className="text-sm">
-                  Welcome to the {chatTarget.name} community! Feel free to ask
-                  questions and share resources.
-                </p>
+             {isLoading && <div className="flex justify-center"><Loader2 className="h-8 w-8 animate-spin" /></div>}
+            
+            {!isLoading && messages && messages.length === 0 && (
+                <div className="text-center text-muted-foreground pt-8">
+                    <p>No messages yet.</p>
+                    <p>Be the first to say something!</p>
+                </div>
+            )}
+            
+            {messages?.map(message => (
+              <div key={message.id} className={`flex items-end gap-2 ${message.senderId === user?.uid ? 'justify-end' : ''}`}>
+                 {message.senderId !== user?.uid && (
+                    <Avatar className="h-8 w-8">
+                        <AvatarImage src={message.senderAvatar || undefined} />
+                        <AvatarFallback>{message.senderName.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                 )}
+                 <div className={`rounded-lg p-3 max-w-xs ${message.senderId === user?.uid ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
+                    <p className="text-sm font-bold mb-1">{message.senderName}</p>
+                    <p className="text-sm">{message.content}</p>
+                 </div>
+                 {message.senderId === user?.uid && (
+                    <Avatar className="h-8 w-8">
+                        <AvatarImage src={user.photoURL || undefined} />
+                        <AvatarFallback>{user.displayName?.charAt(0) || 'U'}</AvatarFallback>
+                    </Avatar>
+                 )}
               </div>
-            </div>
-            <div className="flex items-end gap-2 justify-end">
-              <div className="rounded-lg bg-primary text-primary-foreground p-3 max-w-xs">
-                <p className="text-sm">
-                  Hi everyone! I'm new here and excited to connect.
-                </p>
-              </div>
-              <Avatar className="h-8 w-8">
-                <AvatarFallback>U</AvatarFallback>
-              </Avatar>
-            </div>
-            <p className="text-center text-xs text-muted-foreground">
-              This is a prototype. Chat functionality is not live.
-            </p>
+            ))}
           </div>
         </ScrollArea>
       </CardContent>
       <CardFooter className="border-t pt-6">
-        <div className="relative w-full">
-          <Input placeholder="Type a message..." className="pr-12" />
+        <form
+            onSubmit={(e) => {
+                e.preventDefault();
+                handleSend();
+            }}
+            className="relative w-full flex gap-2"
+        >
+          <Input 
+            placeholder="Type a message..." 
+            className="flex-1" 
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            disabled={isSending || !user}
+          />
           <Button
+            type="submit"
             size="icon"
-            variant="ghost"
-            className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8"
+            disabled={isSending || !input.trim() || !user}
           >
-            <Send className="h-5 w-5" />
+            {isSending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
           </Button>
-        </div>
+        </form>
       </CardFooter>
     </Card>
   );
@@ -225,13 +288,9 @@ export default function CommunityPage() {
     }
 
     const recommended = allCommunities.filter(community => {
-        // Always include general communities
         if (community.skills.length === 0) return true;
-
-        // Recommend if community skills overlap with user skills
         if (community.skills.some(skill => userSkills.has(skill))) return true;
 
-        // Recommend if community name is related to a career path
         for (const title of Array.from(careerTitles)) {
             if (typeof title === 'string' && title.toLowerCase().includes(community.name.toLowerCase().split(' ')[0])) {
                 return true;
@@ -244,7 +303,6 @@ export default function CommunityPage() {
         return false;
     });
     
-    // Use a Set to ensure unique communities
     return [...new Set([...recommended, ...generalCommunities])];
 
   }, [quizResponses, roadmaps]);
@@ -282,7 +340,6 @@ export default function CommunityPage() {
         </div>
       </div>
 
-      {/* Communities Section */}
       <section className="mb-16">
         <h2 className="text-3xl font-headline font-bold mb-6">
           Recommended Communities for You
@@ -292,7 +349,7 @@ export default function CommunityPage() {
             <Card
               key={community.name}
               className="flex flex-col items-center justify-center text-center p-6 hover:shadow-lg transition-shadow cursor-pointer"
-              onClick={() => setChatTarget(community)}
+              onClick={() => setChatTarget({id: community.name.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-'), ...community})}
             >
               <div className="p-4 bg-primary rounded-full mb-4">
                 <community.icon className="h-8 w-8 text-primary-foreground" />
@@ -347,7 +404,6 @@ export default function CommunityPage() {
         </div>
       </section>
 
-      {/* Mentors Section */}
       <section>
         <h2 className="text-3xl font-headline font-bold mb-6">
           Find a Mentor
@@ -372,7 +428,7 @@ export default function CommunityPage() {
               <CardFooter>
                 <Button
                   className="w-full"
-                  onClick={() => setChatTarget(mentor)}
+                  onClick={() => setChatTarget({id: mentor.name.toLowerCase().replace(/ /g, '-'), ...mentor})}
                 >
                   <MessageSquare className="mr-2" /> Chat
                 </Button>
@@ -382,7 +438,6 @@ export default function CommunityPage() {
         </div>
       </section>
 
-      {/* Peers Section */}
       <section className="mt-16">
         <h2 className="text-3xl font-headline font-bold mb-6">
           Connect with Peers
@@ -411,7 +466,7 @@ export default function CommunityPage() {
                 <Button
                   variant="outline"
                   className="w-full"
-                  onClick={() => setChatTarget(peer)}
+                  onClick={() => setChatTarget({id: peer.name.toLowerCase().replace(/ /g, '-'), ...peer})}
                 >
                   <UserPlus className="mr-2" /> Connect
                 </Button>
@@ -423,5 +478,3 @@ export default function CommunityPage() {
     </div>
   );
 }
-
-    
