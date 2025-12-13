@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useUser, useFirestore, useCollection, useDoc, useMemoFirebase } from '@/firebase';
 import { collection, doc } from 'firebase/firestore';
-import { Loader2, User, BookOpen, Globe, Map, Sparkles, ArrowRight, BrainCircuit, Briefcase } from 'lucide-react';
+import { Loader2, User, BookOpen, Globe, Map, Sparkles, ArrowRight, BrainCircuit, Briefcase, Star } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -90,7 +90,7 @@ export default function DashboardPage() {
         return acc;
     }, {} as ChartConfig);
 
-    const coloredChartData = chartData.map((item, index) => ({
+    const coloredChartData = chartData.map((item) => ({
         ...item,
         fill: `var(--color-${item.name.toLowerCase().replace(/[^a-z0-9]/g, '')})`,
     }));
@@ -142,6 +142,19 @@ export default function DashboardPage() {
               <p className="text-sm text-muted-foreground">{user.email}</p>
             </CardContent>
           </Card>
+
+          {userSkillsCount > 0 && (
+            <Card>
+                <CardHeader>
+                    <CardTitle className="text-lg flex items-center gap-2"><Star className="text-primary"/> Your Top Skills</CardTitle>
+                </CardHeader>
+                <CardContent className="flex flex-wrap gap-2">
+                    {userSkillsList.map(skill => (
+                        <Badge key={skill} variant="secondary">{skill}</Badge>
+                    ))}
+                </CardContent>
+            </Card>
+          )}
           
           <Card>
             <CardHeader>
@@ -186,7 +199,7 @@ export default function DashboardPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2"><BrainCircuit className="h-6 w-6 text-primary"/> Your Skills Analysis</CardTitle>
               <CardDescription>
-                {userSkillsCount > 0 ? `A visual representation of your strengths identified from the quiz. The skills shown are: ${userSkillsList.join(", ")}.` : `Take the quiz to discover your top skills!`}
+                {userSkillsCount > 0 ? `A visual representation of your strengths identified from the quiz. Hover over a section to see the skill.` : `Take the quiz to discover your top skills!`}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -265,6 +278,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    
-    
