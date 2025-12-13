@@ -20,7 +20,7 @@ import {
   RadioGroupItem,
 } from '@/components/ui/radio-group';
 import { Progress } from '@/components/ui/progress';
-import { Loader2, Sparkles } from 'lucide-react';
+import { Loader2, Sparkles, ArrowLeft } from 'lucide-react';
 import { useUser } from '@/firebase';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
@@ -119,6 +119,12 @@ export default function StartQuizPage() {
     }
   };
 
+  const handlePrevious = () => {
+    if (currentStep > 0) {
+      setCurrentStep(currentStep - 1);
+    }
+  };
+
   const handleSubmit = async () => {
     setIsLoading(true);
     setError(null);
@@ -207,17 +213,27 @@ export default function StartQuizPage() {
               )}
             </fieldset>
           </CardContent>
-          <CardFooter>
-            {currentStep < quizSections.length - 1 ? (
-              <Button onClick={handleNext} className="w-full">Next</Button>
-            ) : (
-              <Button onClick={handleSubmit} className="w-full" disabled={isLoading}>
-                <Sparkles className="mr-2 h-4 w-4" /> {isLoading ? 'Generating...' : 'Discover My Future'}
-              </Button>
+          <CardFooter className="flex justify-between gap-4">
+             {currentStep > 0 && (
+                <Button onClick={handlePrevious} variant="outline">
+                    <ArrowLeft className="mr-2 h-4 w-4" />
+                    Previous
+                </Button>
             )}
+            <div className="flex-grow">
+                {currentStep < quizSections.length - 1 ? (
+                <Button onClick={handleNext} className="w-full">Next</Button>
+                ) : (
+                <Button onClick={handleSubmit} className="w-full" disabled={isLoading}>
+                    <Sparkles className="mr-2 h-4 w-4" /> {isLoading ? 'Generating...' : 'Discover My Future'}
+                </Button>
+                )}
+            </div>
           </CardFooter>
         </Card>
       </div>
     </div>
   );
 }
+
+    
