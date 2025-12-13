@@ -31,12 +31,10 @@ const quizSections = [
     description: 'What kinds of problems do you enjoy solving, even when they’re challenging?(choose a few)',
     type: 'checkbox',
     options: [
-      { id: 'creative', label: 'I like to imagine and create new things.' },
-      { id: 'analytical', label: 'I enjoy solving puzzles and thinking logically.' },
-      { id: 'collaborative', label: 'I have the most fun working in a team.' },
-      { id: 'independent', label: 'I prefer to work on my own projects.' },
-      { id: 'leader', label: 'I like being in charge and guiding others.' },
-      { id: 'detail-oriented', label: 'I pay close attention to the small details.' },
+      { id: 'technical', label: 'Technical puzzles (coding bugs, algorithms, system optimization)' },
+      { id: 'creative', label: 'Creative challenges (designing visuals, storytelling, content creation)' },
+      { id: 'strategic', label: 'Strategic planning (business models, market strategies, resource allocation)' },
+      { id: 'social', label: 'People-centered issues (community problems, emotional conflicts, social challenges)' },
     ],
   },
   {
@@ -197,7 +195,7 @@ export default function StartQuizPage() {
                     value={answers[currentSection.id]?.[0]}
                     className="grid grid-cols-1 sm:grid-cols-2 gap-4"
                 >
-                  {currentSection.options.map((option) => (
+                  {current.options.map((option) => (
                     <div key={option.id} className="flex items-center space-x-3 rounded-lg border p-4 hover:bg-accent has-[:checked]:bg-accent">
                        <RadioGroupItem value={option.label} id={`${currentSection.id}-${option.id}`} />
                       <Label htmlFor={`${currentSection.id}-${option.id}`} className="cursor-pointer flex-1">{option.label}</Label>
