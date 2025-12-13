@@ -20,16 +20,18 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { generateRoadmap, type RoadmapInput } from '@/ai/flows/personality-based-roadmap-generation';
 import { useUser } from '@/firebase';
 import { Loader2 } from 'lucide-react';
-import { quizQuestions, type QuizQuestion } from '@/lib/quiz-data';
+import { quizQuestions, type QuizQuestion, type QuizOption } from '@/lib/quiz-data';
 
 type Answers = {
-  [key: string]: string[];
+  [key: string]: {
+    values: string[];
+    category: QuizOption['category'];
+  };
 };
 
 export default function StartQuizPage() {
-  const [currentQuestionKey, setCurrentQuestionKey] = useState<string>('start');
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
-  const [history, setHistory] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -43,108 +45,87 @@ export default function StartQuizPage() {
     }
   }, [user, isUserLoading, router]);
 
-  const currentQuestion: QuizQuestion | undefined = quizQuestions[currentQuestionKey];
-  const questionIds = Object.keys(quizQuestions);
-  const currentStep = history.length;
-  // Estimate total steps. This is not perfect in a branching quiz but gives a good idea.
-  const totalSteps = 5; 
-  const progress = ((currentStep + 1) / totalSteps) * 100;
+  const currentQuestion: QuizQuestion | undefined = quizQuestions[currentQuestionIndex];
+  const totalSteps = quizQuestions.length;
+  const progress = ((currentQuestionIndex + 1) / totalSteps) * 100;
   
-  const handleAnswerChange = (questionId: string, value: string, isMultiSelect: boolean) => {
+  const handleAnswerChange = (questionId: string, option: QuizOption) => {
     setAnswers((prev) => {
-      const existingAnswers = prev[questionId] || [];
+      const existingAnswers = prev[questionId]?.values || [];
+      const isMultiSelect = currentQuestion?.isMultiSelect || false;
+      let newValues: string[];
+
       if (isMultiSelect) {
-        if (existingAnswers.includes(value)) {
-          return { ...prev, [questionId]: existingAnswers.filter((v) => v !== value) };
+        if (existingAnswers.includes(option.value)) {
+          newValues = existingAnswers.filter((v) => v !== option.value);
         } else {
-          return { ...prev, [questionId]: [...existingAnswers, value] };
+          newValues = [...existingAnswers, option.value];
         }
       } else {
-        return { ...prev, [questionId]: [value] };
+        newValues = [option.value];
       }
+
+      return { 
+        ...prev, 
+        [questionId]: {
+          values: newValues,
+          category: option.category
+        }
+      };
     });
   };
 
-  const handleNext = async () => {
-    const currentAnswers = answers[currentQuestionKey] || [];
+  const handleNext = () => {
+    const currentAnswers = answers[currentQuestion.id]?.values || [];
     if (currentAnswers.length === 0) {
       setError('Please select at least one option.');
       return;
     }
     setError(null);
     
-    // Determine the next question
-    let nextQuestionKey: string | undefined;
-    if (currentQuestion?.options.length) {
-        if (currentQuestion.isMultiSelect) {
-            // For multi-select, we can just take the nextQuestion from the first option as a simple rule.
-            nextQuestionKey = currentQuestion.options[0]?.nextQuestion;
-        } else {
-            // For single-select (radio), find the selected option to determine the next question
-            const selectedOption = currentQuestion.options.find(opt => opt.value === currentAnswers[0]);
-            nextQuestionKey = selectedOption?.nextQuestion;
-        }
+    if (currentQuestionIndex < quizQuestions.length - 1) {
+      setCurrentQuestionIndex(currentQuestionIndex + 1);
+    } else {
+      handleSubmit();
     }
-
-
-    if (!nextQuestionKey) {
-        // Find next question in the main sequence if no branching is defined
-        const currentIndex = questionIds.indexOf(currentQuestionKey);
-        if (currentIndex < questionIds.length -1) {
-            nextQuestionKey = questionIds[currentIndex + 1];
-        } else {
-            nextQuestionKey = 'final-summary'; // End of quiz
-        }
-    }
-    
-    if (nextQuestionKey === 'final-summary' || !quizQuestions[nextQuestionKey]) {
-      await handleSubmit();
-      return;
-    }
-
-    setHistory([...history, currentQuestionKey]);
-    setCurrentQuestionKey(nextQuestionKey);
   };
 
   const handlePrevious = () => {
-    const lastQuestionKey = history[history.length - 1];
-    if (lastQuestionKey) {
-      setHistory(history.slice(0, -1));
-      setCurrentQuestionKey(lastQuestionKey);
+    if (currentQuestionIndex > 0) {
+      setCurrentQuestionIndex(currentQuestionIndex - 1);
     }
   };
 
   const handleSubmit = async () => {
     setIsLoading(true);
     
-    // Consolidate answers from all possible branches
-    const personalityTraits = answers['personality'] || [];
-    const allInterests = [
-        ...(answers['start'] || []),
-        ...(answers['tech-interest'] || []),
-        ...(answers['creative-interest'] || []),
-        ...(answers['science-interest'] || []),
-        ...(answers['business-interest'] || []),
-        ...(answers['community-interest'] || []),
-    ];
-    const allSkills = [
-        ...(answers['tech-focus'] || []),
-        ...(answers['tech-skill'] || []),
-        ...(answers['creative-focus'] || []),
-        ...(answers['creative-skill'] || []),
-        ...(answers['science-focus'] || []),
-        ...(answers['science-skill'] || []),
-        ...(answers['business-focus'] || []),
-        ...(answers['business-skill'] || []),
-        ...(answers['community-focus'] || []),
-        ...(answers['community-skill'] || []),
-    ];
-    const learningStyle = answers['learning-style']?.[0] || 'Visual';
+    const interests: string[] = [];
+    const skills: string[] = [];
+    const personalityTraits: string[] = [];
+    let learningStyle = 'Visual'; // Default
+
+    for (const questionId in answers) {
+        const answer = answers[questionId];
+        switch (answer.category) {
+            case 'interest':
+                interests.push(...answer.values);
+                break;
+            case 'skill':
+                skills.push(...answer.values);
+                break;
+            case 'personality':
+                personalityTraits.push(...answer.values);
+                break;
+            case 'learningStyle':
+                learningStyle = answer.values[0] || learningStyle;
+                break;
+        }
+    }
 
     const roadmapInput: RoadmapInput = {
       personalityTraits: [...new Set(personalityTraits)].join(', '),
-      interests: [...new Set(allInterests)].join(', '),
-      skills: [...new Set(allSkills)].join(', '),
+      interests: [...new Set(interests)].join(', '),
+      skills: [...new Set(skills)].join(', '),
       learningStyle: learningStyle,
     };
 
@@ -152,10 +133,9 @@ export default function StartQuizPage() {
         const result = await generateRoadmap(roadmapInput);
         if (result.careerPaths) {
           const answersToSave = {
-              personalityTraits,
-              interests: [...new Set(allInterests)],
-              skills: [...new Set(allSkills)],
-              learningStyle,
+              personalityTraits: [...new Set(personalityTraits)],
+              interests: [...new Set(interests)],
+              skills: [...new Set(skills)],
           };
           const queryString = new URLSearchParams({
             results: JSON.stringify(result.careerPaths),
@@ -201,12 +181,11 @@ export default function StartQuizPage() {
   if (!currentQuestion) {
       return (
            <div className="flex items-center justify-center min-h-[calc(100vh-8rem)]">
-              <p>Quiz question not found. Please try again.</p>
+              <p>Quiz finished or question not found. Please try again.</p>
             </div>
       )
   }
   
-
   return (
     <div className="py-12 md:py-20">
       <div className="container mx-auto px-4 md:px-6">
@@ -214,7 +193,7 @@ export default function StartQuizPage() {
           <CardHeader>
              <Progress value={progress} className="mb-4" />
                 <CardTitle className="text-2xl font-headline">
-                  {currentQuestion.question}
+                  {`Question ${currentQuestionIndex + 1}/${totalSteps}: ${currentQuestion.question}`}
                 </CardTitle>
                 {currentQuestion.description && (
                   <CardDescription>
@@ -239,8 +218,8 @@ export default function StartQuizPage() {
                       >
                         <Checkbox
                           id={option.value}
-                          checked={(answers[currentQuestionKey] || []).includes(option.value)}
-                          onCheckedChange={() => handleAnswerChange(currentQuestionKey, option.value, true)}
+                          checked={(answers[currentQuestion.id]?.values || []).includes(option.value)}
+                          onCheckedChange={() => handleAnswerChange(currentQuestion.id, option)}
                         />
                         <Label
                           htmlFor={option.value}
@@ -253,8 +232,11 @@ export default function StartQuizPage() {
                   </div>
               ) : (
                 <RadioGroup 
-                    value={(answers[currentQuestionKey] || [])[0]}
-                    onValueChange={(value) => handleAnswerChange(currentQuestionKey, value, false)}
+                    value={(answers[currentQuestion.id]?.values || [])[0]}
+                    onValueChange={(value) => {
+                      const selectedOption = currentQuestion.options.find(o => o.value === value);
+                      if(selectedOption) handleAnswerChange(currentQuestion.id, selectedOption);
+                    }}
                     className="space-y-2"
                 >
                    {currentQuestion.options.map(option => (
@@ -268,14 +250,14 @@ export default function StartQuizPage() {
             </CardContent>
 
             <CardFooter className="flex justify-between">
-              {history.length > 0 ? (
+              {currentQuestionIndex > 0 ? (
                 <Button type="button" variant="outline" onClick={handlePrevious}>
                   Previous
                 </Button>
               ) : <div></div>}
 
               <Button type="button" onClick={handleNext}>
-                Next
+                {currentQuestionIndex === quizQuestions.length - 1 ? 'Finish & See Results' : 'Next'}
               </Button>
             </CardFooter>
         </Card>
@@ -283,5 +265,3 @@ export default function StartQuizPage() {
     </div>
   );
 }
-
-    

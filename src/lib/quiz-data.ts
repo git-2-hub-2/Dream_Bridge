@@ -1,288 +1,234 @@
 
 export type QuizOption = {
   text: string;
-  nextQuestion?: string; // The key of the next question to jump to
-  value: string; // The value to be stored for this answer
+  value: string;
+  category: 'interest' | 'skill' | 'personality' | 'learningStyle';
 };
 
 export type QuizQuestion = {
-  id: string; // Unique identifier for the question (e.g., 'interests', 'tech-sub')
+  id: string;
   question: string;
   description?: string;
   options: QuizOption[];
-  isMultiSelect?: boolean; // To allow checkbox behavior
+  isMultiSelect?: boolean;
 };
 
-export type QuizData = {
-  [key: string]: QuizQuestion;
-};
-
-export const quizQuestions: QuizData = {
-  // --- STARTING POINT ---
-  start: {
-    id: 'start',
-    question: 'What kind of activities do you enjoy the most?',
-    description: 'Choose the area that sparks your curiosity the most. This will help us tailor the next set of questions.',
-    options: [
-      { text: 'Technology & Building Things', nextQuestion: 'tech-interest', value: 'Technology' },
-      { text: 'Creative & Artistic Expression', nextQuestion: 'creative-interest', value: 'Creative' },
-      { text: 'Science & Discovery', nextQuestion: 'science-interest', value: 'Science' },
-      { text: 'Business & Leadership', nextQuestion: 'business-interest', value: 'Business' },
-      { text: 'Helping People & Community', nextQuestion: 'community-interest', value: 'Community' },
-      { text: 'Sports & Fitness', nextQuestion: 'sports-interest', value: 'Sports' },
-    ],
-  },
-  
-  // --- TECHNOLOGY BRANCH ---
-  'tech-interest': {
-    id: 'tech-interest',
-    question: 'Within technology, what excites you?',
-    description: 'Select all that apply.',
+// A new linear array of 20 questions
+export const quizQuestions: QuizQuestion[] = [
+  // --- Broad Interests (4 Questions) ---
+  {
+    id: 'q1-activities',
+    question: 'Which of these activities sounds most appealing for a weekend project?',
     isMultiSelect: true,
     options: [
-      { text: 'Writing code and building software', nextQuestion: 'tech-focus', value: 'Software Development' },
-      { text: 'Designing beautiful and easy-to-use websites/apps', nextQuestion: 'tech-focus', value: 'UX/UI Design' },
-      { text: 'Analyzing data to find patterns and insights', nextQuestion: 'tech-focus', value: 'Data Science' },
-      { text: 'Building physical things with electronics or robots', nextQuestion: 'tech-focus', value: 'Robotics/Hardware' },
-      { text: 'Managing tech projects and teams', nextQuestion: 'tech-focus', value: 'Project Management' },
+      { text: 'Building a simple website or app', value: 'Coding', category: 'interest' },
+      { text: 'Writing a short story or creating a piece of digital art', value: 'Creative Arts', category: 'interest' },
+      { text: 'Doing a science experiment from a kit', value: 'Experimenting', category: 'interest' },
+      { text: 'Creating a budget for a fictional small business', value: 'Business Planning', category: 'interest' },
+      { text: 'Organizing a small charity drive in your neighborhood', value: 'Community Organizing', category: 'interest' },
+      { text: 'Training for a local 5k run or sports competition', value: 'Sports', category: 'interest' },
     ],
   },
-  'tech-focus': {
-    id: 'tech-focus',
-    question: 'When solving a technical problem, what is your approach?',
-    options: [
-        { text: 'Dive deep into the code to find the root cause', nextQuestion: 'tech-skill', value: 'Debugging' },
-        { text: 'Think about the overall system architecture', nextQuestion: 'tech-skill', value: 'Systems Thinking' },
-        { text: 'Focus on the end-user experience', nextQuestion: 'tech-skill', value: 'User-Centric' },
-        { text: 'Experiment with new tools and technologies', nextQuestion: 'tech-skill', value: 'Experimental' },
-    ],
-  },
-  'tech-skill': {
-    id: 'tech-skill',
-    question: 'What kind of tech skill would you like to learn most?',
+  {
+    id: 'q2-school-subjects',
+    question: 'Which school subjects do you find most engaging?',
+    description: 'Select up to three.',
     isMultiSelect: true,
     options: [
-        { text: 'Artificial Intelligence (AI)', nextQuestion: 'learning-style', value: 'AI' },
-        { text: 'Cybersecurity', nextQuestion: 'learning-style', value: 'Cybersecurity' },
-        { text: 'Mobile App Development', nextQuestion: 'learning-style', value: 'Mobile Development' },
-        { text: 'Game Development', nextQuestion: 'learning-style', value: 'Game Development' },
-        { text: 'Cloud Computing', nextQuestion: 'learning-style', value: 'Cloud Computing' },
+      { text: 'Math or Computer Science', value: 'STEM', category: 'interest' },
+      { text: 'Art, Music, or Literature', value: 'Arts', category: 'interest' },
+      { text: 'Biology or Chemistry', value: 'Life Sciences', category: 'interest' },
+      { text: 'Economics or Business Studies', value: 'Business', category: 'interest' },
+      { text: 'History or Social Studies', value: 'Social Sciences', category: 'interest' },
+      { text: 'Physical Education', value: 'Physical Education', category: 'interest' },
     ],
   },
-
-  // --- CREATIVE BRANCH ---
-  'creative-interest': {
-    id: 'creative-interest',
-    question: 'What form of creative expression do you prefer?',
-    description: 'Select all that apply.',
-    isMultiSelect: true,
+  {
+    id: 'q3-problem-type',
+    question: 'What kind of problem would you rather solve?',
     options: [
-      { text: 'Visual Arts (drawing, painting, digital art)', nextQuestion: 'creative-focus', value: 'Visual Arts' },
-      { text: 'Writing (stories, poems, articles)', nextQuestion: 'creative-focus', value: 'Writing' },
-      { text: 'Music (playing an instrument, singing, composing)', nextQuestion: 'creative-focus', value: 'Music' },
-      { text: 'Performance (acting, dancing)', nextQuestion: 'creative-focus', value: 'Performance' },
-      { text: 'Design (fashion, interior, graphic)', nextQuestion: 'creative-focus', value: 'Design' },
+      { text: 'A technical bug in a piece of software.', value: 'Technical Problem-Solving', category: 'skill' },
+      { text: 'How to visually communicate a complex idea.', value: 'Visual Communication', category: 'skill' },
+      { text: 'A riddle that requires logical deduction.', value: 'Logical Reasoning', category: 'skill' },
+      { text: 'How to motivate a team to achieve a goal.', value: 'Leadership', category: 'skill' },
     ],
   },
-  'creative-focus': {
-      id: 'creative-focus',
-      question: 'When you have a creative idea, what do you do first?',
-      options: [
-          { text: 'Start sketching or creating immediately', nextQuestion: 'creative-skill', value: 'Action-oriented' },
-          { text: 'Research and gather inspiration', nextQuestion: 'creative-skill', value: 'Research-oriented' },
-          { text: 'Plan out the entire project from start to finish', nextQuestion: 'creative-skill', value: 'Planning-oriented' },
-          { text: 'Collaborate with others to brainstorm', nextQuestion: 'creative-skill', value: 'Collaboration-oriented' },
-      ],
-  },
-  'creative-skill': {
-      id: 'creative-skill',
-      question: 'Which creative tool would you most like to master?',
-      isMultiSelect: true,
-      options: [
-          { text: 'Adobe Photoshop / Illustrator', nextQuestion: 'learning-style', value: 'Adobe Suite' },
-          { text: 'A musical instrument', nextQuestion: 'learning-style', value: 'Musical Instrument' },
-          { text: 'A video editing software (e.g., Final Cut, Premiere)', nextQuestion: 'learning-style', value: 'Video Editing' },
-          { text: 'A 3D modeling software (e.g., Blender)', nextQuestion: 'learning-style', value: '3D Modeling' },
-          { text: 'A writing or screenwriting software', nextQuestion: 'learning-style', value: 'Writing Software' },
-      ],
-  },
-  
-  // --- SCIENCE BRANCH ---
-  'science-interest': {
-      id: 'science-interest',
-      question: 'Which area of science fascinates you the most?',
-      isMultiSelect: true,
-      options: [
-          { text: 'Biology and the natural world', nextQuestion: 'science-focus', value: 'Biology' },
-          { text: 'Chemistry and how substances interact', nextQuestion: 'science-focus', value: 'Chemistry' },
-          { text: 'Physics and the laws of the universe', nextQuestion: 'science-focus', value: 'Physics' },
-          { text: 'Space and astronomy', nextQuestion: 'science-focus', value: 'Astronomy' },
-          { text: 'Environmental science and sustainability', nextQuestion: 'science-focus', value: 'Environmental Science' },
-      ],
-  },
-  'science-focus': {
-      id: 'science-focus',
-      question: 'What part of the scientific process do you enjoy most?',
-      options: [
-          { text: 'Coming up with a hypothesis or a question', nextQuestion: 'science-skill', value: 'Hypothesizing' },
-          { text: 'Conducting experiments and collecting data', nextQuestion: 'science-skill', value: 'Experimenting' },
-          { text: 'Analyzing data and drawing conclusions', nextQuestion: 'science-skill', value: 'Analyzing' },
-          { text: 'Communicating findings to others', nextQuestion: 'science-skill', value: 'Communicating Science' },
-      ],
-  },
-  'science-skill': {
-      id: 'science-skill',
-      question: 'What scientific skill is most interesting to you?',
-      isMultiSelect: true,
-      options: [
-          { text: 'Genetic Engineering', nextQuestion: 'learning-style', value: 'Genetic Engineering' },
-          { text: 'Field Research', nextQuestion: 'learning-style', value: 'Field Research' },
-          { text: 'Laboratory Work', nextQuestion: 'learning-style', value: 'Lab Work' },
-          { text: 'Mathematical Modeling', nextQuestion: 'learning-style', value: 'Modeling' },
-          { text: 'Data Visualization', nextQuestion: 'learning-style', value: 'Data Visualization' },
-      ],
-  },
-
-  // --- BUSINESS BRANCH ---
-  'business-interest': {
-    id: 'business-interest',
-    question: 'In the world of business, what catches your attention?',
-    isMultiSelect: true,
+  {
+    id: 'q4-work-environment',
+    question: 'Which work environment sounds best to you?',
     options: [
-        { text: 'Starting a new company from scratch', nextQuestion: 'business-focus', value: 'Entrepreneurship' },
-        { text: 'Managing money and investments', nextQuestion: 'business-focus', value: 'Finance' },
-        { text: 'Creating ads and promoting products', nextQuestion: 'business-focus', value: 'Marketing' },
-        { text: 'Leading teams and organizing projects', nextQuestion: 'business-focus', value: 'Management' },
-        { text: 'Analyzing market trends and strategy', nextQuestion: 'business-focus', value: 'Strategy' },
+      { text: 'A quiet, focused space where you can work alone.', value: 'Independent Work', category: 'personality' },
+      { text: 'A collaborative, open office with lots of team interaction.', value: 'Team Collaboration', category: 'personality' },
+      { text: 'Outdoors or in a non-traditional setting (lab, field, gym).', value: 'Active Environment', category: 'personality' },
+      { text: 'A dynamic, fast-paced environment like a startup or newsroom.', value: 'Fast-Paced', category: 'personality' },
     ],
   },
-  'business-focus': {
-      id: 'business-focus',
-      question: 'If you were leading a project, what would be your priority?',
-      options: [
-          { text: 'Ensuring the project is profitable', nextQuestion: 'business-skill', value: 'Profitability' },
-          { text: 'Building a strong and happy team', nextQuestion: 'business-skill', value: 'Team Building' },
-          { text: 'Creating an innovative and unique product', nextQuestion: 'business-skill', value: 'Innovation' },
-          { text: 'Making sure the customer is satisfied', nextQuestion: 'business-skill', value: 'Customer Satisfaction' },
-      ],
-  },
-  'business-skill': {
-      id: 'business-skill',
-      question: 'Which business-related skill are you most eager to develop?',
-      isMultiSelect: true,
-      options: [
-          { text: 'Public Speaking and Presenting', nextQuestion: 'learning-style', value: 'Public Speaking' },
-          { text: 'Negotiation and Deal-Making', nextQuestion: 'learning-style', value: 'Negotiation' },
-          { text: 'Financial Literacy', nextQuestion: 'learning-style', value: 'Financial Literacy' },
-          { text: 'Digital Marketing', nextQuestion: 'learning-style', value: 'Digital Marketing' },
-          { text: 'Leadership', nextQuestion: 'learning-style', value: 'Leadership' },
-      ],
-  },
-
-  // --- COMMUNITY BRANCH ---
-  'community-interest': {
-    id: 'community-interest',
-    question: 'When it comes to helping others, what are you drawn to?',
-    isMultiSelect: true,
+  // --- Domain Specific Questions (2 questions per domain = 12 Qs) ---
+  // Technology
+  {
+    id: 'q5-tech-interest',
+    question: 'In technology, what sparks your curiosity?',
     options: [
-        { text: 'Teaching or mentoring others', nextQuestion: 'community-focus', value: 'Education' },
-        { text: 'Healthcare and wellness', nextQuestion: 'community-focus', value: 'Healthcare' },
-        { text: 'Advocating for social or environmental causes', nextQuestion: 'community-focus', value: 'Advocacy' },
-        { text: 'Working in government or public service', nextQuestion: 'community-focus', value: 'Public Service' },
-        { text: 'Organizing community events or groups', nextQuestion: 'community-focus', value: 'Community Organizing' },
+      { text: 'How AI like ChatGPT works', value: 'AI/Machine Learning', category: 'interest' },
+      { text: 'How video games are made', value: 'Game Development', category: 'interest' },
+      { text: 'How websites are built and designed', value: 'Web Development', category: 'interest' },
+      { text: 'How to protect systems from hackers', value: 'Cybersecurity', category: 'interest' },
     ],
   },
-  'community-focus': {
-      id: 'community-focus',
-      question: 'What is the most important aspect of a healthy community for you?',
-      options: [
-          { text: 'Good schools and access to education', nextQuestion: 'community-skill', value: 'Education Access' },
-          { text: 'Safety and fair laws', nextQuestion: 'community-skill', value: 'Justice/Safety' },
-          { text: 'A clean and sustainable environment', nextQuestion: 'community-skill', value: 'Sustainability' },
-          { text: 'Strong social support systems', nextQuestion: 'community-skill', value: 'Social Support' },
-      ],
-  },
-  'community-skill': {
-      id: 'community-skill',
-      question: 'Which skill for making a social impact would you like to build?',
-      isMultiSelect: true,
-      options: [
-          { text: 'Counseling or therapy techniques', nextQuestion: 'learning-style', value: 'Counseling' },
-          { text: 'Policy making and analysis', nextQuestion: 'learning-style', value: 'Policy Analysis' },
-          { text: 'Fundraising for a cause', nextQuestion: 'learning-style', value: 'Fundraising' },
-          { text: 'Volunteering and hands-on help', nextQuestion: 'learning-style', value: 'Volunteering' },
-          { text: 'Public health awareness', nextQuestion: 'learning-style', value: 'Public Health' },
-      ],
-  },
-
-  // --- SPORTS & FITNESS BRANCH ---
-  'sports-interest': {
-    id: 'sports-interest',
-    question: 'What about sports and fitness excites you the most?',
-    isMultiSelect: true,
+  {
+    id: 'q6-tech-skill',
+    question: 'If you were building an app, what role would you take?',
     options: [
-        { text: 'Playing sports and competing', nextQuestion: 'sports-focus', value: 'Competition' },
-        { text: 'Coaching and strategy', nextQuestion: 'sports-focus', value: 'Coaching' },
-        { text: 'The science of performance and health', nextQuestion: 'sports-focus', value: 'Sports Science' },
-        { text: 'The business side of sports (management, marketing)', nextQuestion: 'sports-focus', value: 'Sports Management' },
-        { text: 'Reporting on and analyzing games (journalism)', nextQuestion: 'sports-focus', value: 'Sports Journalism' },
+      { text: 'The Coder, writing the actual features', value: 'Coding', category: 'skill' },
+      { text: 'The Designer, making it look good and easy to use', value: 'UX/UI Design', category: 'skill' },
+      { text: 'The Project Manager, organizing tasks and deadlines', value: 'Project Management', category: 'skill' },
+      { text: 'The Tester, trying to find and break things', value: 'Quality Assurance', category: 'skill' },
     ],
   },
-  'sports-focus': {
-      id: 'sports-focus',
-      question: 'What role do you see yourself in?',
-      options: [
-          { text: 'On the field, as a player or coach', nextQuestion: 'sports-skill', value: 'On-Field' },
-          { text: 'Behind the scenes, supporting the team', nextQuestion: 'sports-skill', value: 'Behind the Scenes' },
-          { text: 'In the office, managing the organization', nextQuestion: 'sports-skill', value: 'Management' },
-          { text: 'In the lab, studying performance', nextQuestion: 'sports-skill', value: 'Research' },
-      ],
-  },
-  'sports-skill': {
-      id: 'sports-skill',
-      question: 'Which specific skill in this area would you like to develop?',
-      isMultiSelect: true,
-      options: [
-          { text: 'Physical Training and Conditioning', nextQuestion: 'learning-style', value: 'Training' },
-          { text: 'Sports Psychology', nextQuestion: 'learning-style', value: 'Psychology' },
-          { text: 'Data Analytics for sports', nextQuestion: 'learning-style', value: 'Sports Analytics' },
-          { text: 'Sports Medicine / Physical Therapy', nextQuestion: 'learning-style', value: 'Sports Medicine' },
-          { text: 'Team Leadership and Motivation', nextQuestion: 'learning-style', value: 'Leadership' },
-      ],
-  },
-
-
-  // --- SHARED ENDING QUESTIONS ---
-  'learning-style': {
-    id: 'learning-style',
-    question: "What's your preferred way of learning?",
+  // Creative
+  {
+    id: 'q7-creative-interest',
+    question: 'Which creative medium do you feel most drawn to?',
     options: [
-      { text: 'Visual (seeing charts, diagrams, videos)', nextQuestion: 'personality', value: 'Visual' },
-      { text: 'Auditory (listening to lectures, discussions)', nextQuestion: 'personality', value: 'Auditory' },
-      { text: 'Reading/Writing (reading texts, taking notes)', nextQuestion: 'personality', value: 'Reading/Writing' },
-      { text: 'Kinesthetic (hands-on projects, interactive exercises)', nextQuestion: 'personality', value: 'Kinesthetic' },
+      { text: 'Visuals (drawing, photography, video)', value: 'Visual Arts', category: 'interest' },
+      { text: 'Words (writing, storytelling, poetry)', value: 'Writing', category: 'interest' },
+      { text: 'Sound (music, podcasting)', value: 'Audio Arts', category: 'interest' },
+      { text: 'Performance (acting, dance, public speaking)', value: 'Performing Arts', category: 'interest' },
     ],
   },
-  'personality': {
-    id: 'personality',
-    question: 'Which of these best describes you?',
-    description: 'Select up to 3 traits that resonate with you.',
-    isMultiSelect: true,
+  {
+    id: 'q8-creative-skill',
+    question: 'When you create something, what is most important to you?',
     options: [
-      { text: 'Creative & Imaginative', value: 'Creative', nextQuestion: 'final-summary' },
-      { text: 'Analytical & Logical', value: 'Analytical', nextQuestion: 'final-summary' },
-      { text: 'Organized & Detail-Oriented', value: 'Organized', nextQuestion: 'final-summary' },
-      { text: 'Sociable & Outgoing', value: 'Sociable', nextQuestion: 'final-summary' },
-      { text: 'Empathetic & Caring', value: 'Empathetic', nextQuestion: 'final-summary' },
-      { text: 'Adventurous & Risk-Taking', value: 'Adventurous', nextQuestion: 'final-summary' },
+      { text: 'Originality and expressing a unique vision', value: 'Originality', category: 'skill' },
+      { text: 'Technical skill and craftsmanship', value: 'Craftsmanship', category: 'skill' },
+      { text: 'The emotional impact it has on the audience', value: 'Emotional Impact', category: 'skill' },
+      { text: 'Clarity and how well it communicates a message', value: 'Clarity', category: 'skill' },
     ],
   },
-  // Dummy question to signify the end
-  'final-summary': {
-      id: 'final-summary',
-      question: 'Thank you! We are generating your roadmap.',
-      options: [],
-  }
-};
-
-    
+  // Science
+  {
+    id: 'q9-science-interest',
+    question: 'Which scientific question is most fascinating?',
+    options: [
+      { text: 'How can we cure diseases?', value: 'Medicine', category: 'interest' },
+      { text: 'What are the fundamental laws of the universe?', value: 'Physics', category: 'interest' },
+      { text: 'How can we protect our planet\'s ecosystems?', value: 'Environmental Science', category:semprebuono 'interest' },
+      { text: 'What is out there in deep space?', value: 'Astronomy', category: 'interest' },
+    ],
+  },
+  {
+    id: 'q10-science-skill',
+    question: 'In a science lab, what would you most enjoy?',
+    options: [
+      { text: 'Carefully conducting experiments', value: 'Experimentation', category: 'skill' },
+      { text: 'Analyzing the data and finding patterns', value: 'Data Analysis', category: 'skill' },
+      { text: 'Researching previous studies and literature', value: 'Research', category: 'skill' },
+      { text: 'Building a model to test a hypothesis', value: 'Modeling', category: 'skill' },
+    ],
+  },
+  // Business
+  {
+    id: 'q11-business-interest',
+    question: 'Which business idea sounds most exciting?',
+    options: [
+      { text: 'Starting your own company', value: 'Entrepreneurship', category: 'interest' },
+      { text: 'Managing a large team or company', value: 'Management', category: 'interest' },
+      { text: 'Investing in the stock market', value: 'Finance', category: 'interest' },
+      { text: 'Creating a clever advertising campaign', value: 'Marketing', category: 'interest' },
+    ],
+  },
+  {
+    id: 'q12-business-skill',
+    question: 'What is the most important skill for a business leader?',
+    options: [
+      { text: 'Making bold decisions and taking risks', value: 'Decision Making', category: 'skill' },
+      { text: 'Negotiating and making deals', value: 'Negotiation', category: 'skill' },
+      { text: 'Communicating a vision and inspiring others', value: 'Leadership', category: 'skill' },
+      { text: 'Careful planning and organization', value: 'Strategic Planning', category: 'skill' },
+    ],
+  },
+  // Community / Government
+  {
+    id: 'q13-community-interest',
+    question: 'How would you prefer to make a positive impact on your community?',
+    options: [
+      { text: 'By teaching and sharing knowledge', value: 'Education', category: 'interest' },
+      { text: 'By helping people with their personal problems', value: 'Counseling', category: 'interest' },
+      { text: 'By working to improve laws and public services', value: 'Public Service', category: 'interest' },
+      { text: 'By providing healthcare and wellness support', value: 'Healthcare', category: 'interest' },
+    ],
+  },
+  {
+    id: 'q14-community-skill',
+    question: 'When working on a group project, what role do you naturally take?',
+    options: [
+      { text: 'The leader, organizing the group', value: 'Leadership', category: 'skill' },
+      { text: 'The mediator, helping everyone get along', value: 'Mediation', category: 'skill' },
+      { text: 'The worker, focusing on getting your part done well', value: 'Execution', category: 'skill' },
+      { text: 'The planner, thinking about the steps ahead', value: 'Planning', category: 'skill' },
+    ],
+  },
+  // Sports/Fitness
+  {
+    id: 'q15-sports-interest',
+    question: 'What aspect of sports and fitness is most interesting to you?',
+    options: [
+      { text: 'The thrill of competition as an athlete', value: 'Athletic Competition', category: 'interest' },
+      { text: 'The strategy and tactics behind the game', value: 'Coaching/Strategy', category: 'interest' },
+      { text: 'The science of human performance and nutrition', value: 'Sports Science', category: 'interest' },
+      { text: 'The business of sports teams and leagues', value: 'Sports Management', category: 'interest' },
+    ],
+  },
+  {
+    id: 'q16-sports-skill',
+    question: 'If you were on a team, what would be your biggest contribution?',
+    options: [
+      { text: 'My physical talent and skill', value: 'Physical Prowess', category: 'skill' },
+      { text: 'My leadership and ability to motivate others', value: 'Motivation', category: 'skill' },
+      { text: 'My understanding of the game\'s strategy', value: 'Tactical Mind', category: 'skill' },
+      { text: 'My ability to stay calm under pressure', value: 'Composure', category: 'skill' },
+    ],
+  },
+  // --- Personality and Work Style (4 Questions) ---
+  {
+    id: 'q17-personality-1',
+    question: 'Are you more of...',
+    options: [
+      { text: 'An Analyst, who focuses on data and logic', value: 'Analytical', category: 'personality' },
+      { text: 'A Diplomat, who focuses on people and harmony', value: 'Empathetic', category: 'personality' },
+      { text: 'An Explorer, who loves trying new things', value: 'Adventurous', category: 'personality' },
+      { text: 'A Sentinel, who values order and security', value: 'Organized', category: 'personality' },
+    ],
+  },
+  {
+    id: 'q18-personality-2',
+    question: 'When faced with a big project, you...',
+    options: [
+      { text: 'Like to plan everything out in detail before starting', value: 'Planner', category: 'personality' },
+      { text: 'Prefer to jump in and figure things out as you go', value: 'Improviser', category: 'personality' },
+      { text: 'Get energized by the deadline and do your best work under pressure', value: 'Pressure-Driven', category: 'personality' },
+      { text: 'Collaborate with others to divide the work', value: 'Collaborator', category:personality' },
+    ],
+  },
+  {
+    id: 'q19-learning-style',
+    question: 'How do you learn best?',
+    options: [
+      { text: 'By watching videos or seeing diagrams (Visual)', value: 'Visual', category: 'learningStyle' },
+      { text: 'By listening to lectures or podcasts (Auditory)', value: 'Auditory', category: 'learningStyle' },
+      { text: 'By doing it yourself with hands-on projects (Kinesthetic)', value: 'Kinesthetic', category: 'learningStyle' },
+      { text: 'By reading books and articles (Reading/Writing)', value: 'Reading/Writing', category: 'learningStyle' },
+    ],
+  },
+  {
+    id: 'q20-final-trait',
+    question: 'Finally, which trait is most important to you in a future career?',
+    options: [
+      { text: 'Creativity: The ability to innovate and create new things', value: 'Creative', category: 'personality' },
+      { text: 'Stability: Having a secure and predictable job', value: 'Stability-Seeking', category: 'personality' },
+      { text: 'Impact: Making a tangible difference in the world', value: 'Impact-Oriented', category: 'personality' },
+      { text: 'Growth: Constantly learning new things and being challenged', value: 'Growth-Minded', category: 'personality' },
+    ],
+  },
+];
