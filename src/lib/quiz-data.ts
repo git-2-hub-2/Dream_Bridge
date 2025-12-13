@@ -29,6 +29,7 @@ export const quizQuestions: QuizData = {
       { text: 'Science & Discovery', nextQuestion: 'science-interest', value: 'Science' },
       { text: 'Business & Leadership', nextQuestion: 'business-interest', value: 'Business' },
       { text: 'Helping People & Community', nextQuestion: 'community-interest', value: 'Community' },
+      { text: 'Sports & Fitness', nextQuestion: 'sports-interest', value: 'Sports' },
     ],
   },
   
@@ -211,6 +212,42 @@ export const quizQuestions: QuizData = {
           { text: 'Fundraising for a cause', nextQuestion: 'learning-style', value: 'Fundraising' },
           { text: 'Volunteering and hands-on help', nextQuestion: 'learning-style', value: 'Volunteering' },
           { text: 'Public health awareness', nextQuestion: 'learning-style', value: 'Public Health' },
+      ],
+  },
+
+  // --- SPORTS & FITNESS BRANCH ---
+  'sports-interest': {
+    id: 'sports-interest',
+    question: 'What about sports and fitness excites you the most?',
+    isMultiSelect: true,
+    options: [
+        { text: 'Playing sports and competing', nextQuestion: 'sports-focus', value: 'Competition' },
+        { text: 'Coaching and strategy', nextQuestion: 'sports-focus', value: 'Coaching' },
+        { text: 'The science of performance and health', nextQuestion: 'sports-focus', value: 'Sports Science' },
+        { text: 'The business side of sports (management, marketing)', nextQuestion: 'sports-focus', value: 'Sports Management' },
+        { text: 'Reporting on and analyzing games (journalism)', nextQuestion: 'sports-focus', value: 'Sports Journalism' },
+    ],
+  },
+  'sports-focus': {
+      id: 'sports-focus',
+      question: 'What role do you see yourself in?',
+      options: [
+          { text: 'On the field, as a player or coach', nextQuestion: 'sports-skill', value: 'On-Field' },
+          { text: 'Behind the scenes, supporting the team', nextQuestion: 'sports-skill', value: 'Behind the Scenes' },
+          { text: 'In the office, managing the organization', nextQuestion: 'sports-skill', value: 'Management' },
+          { text: 'In the lab, studying performance', nextQuestion: 'sports-skill', value: 'Research' },
+      ],
+  },
+  'sports-skill': {
+      id: 'sports-skill',
+      question: 'Which specific skill in this area would you like to develop?',
+      isMultiSelect: true,
+      options: [
+          { text: 'Physical Training and Conditioning', nextQuestion: 'learning-style', value: 'Training' },
+          { text: 'Sports Psychology', nextQuestion: 'learning-style', value: 'Psychology' },
+          { text: 'Data Analytics for sports', nextQuestion: 'learning-style', value: 'Sports Analytics' },
+          { text: 'Sports Medicine / Physical Therapy', nextQuestion: 'learning-style', value: 'Sports Medicine' },
+          { text: 'Team Leadership and Motivation', nextQuestion: 'learning-style', value: 'Leadership' },
       ],
   },
 
