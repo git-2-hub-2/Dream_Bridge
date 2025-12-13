@@ -58,7 +58,7 @@ export default function DashboardPage() {
     return roadmaps.sort((a, b) => new Date(b.generationDate).getTime() - new Date(a.generationDate).getTime())[0];
   }, [roadmaps]);
   
-   const { userSkillsChartData, userSkillsCount, chartConfig } = useMemo(() => {
+   const { userSkillsChartData, userSkillsList, userSkillsCount, chartConfig } = useMemo(() => {
     const defaultChartConfig = {
       skills: {
         label: 'Skills',
@@ -67,10 +67,10 @@ export default function DashboardPage() {
     } satisfies ChartConfig;
 
     if (!quizResponses || quizResponses.length === 0) {
-      return { userSkillsChartData: [], userSkillsCount: 0, chartConfig: defaultChartConfig };
+      return { userSkillsChartData: [], userSkillsList: [], userSkillsCount: 0, chartConfig: defaultChartConfig };
     }
 
-    const skillResponses = quizResponses.filter(r => r.questionId === 'skills');
+    const skillResponses = quizResponses.filter(r => r.questionId === 'skills' || r.category === 'skill');
     const skills = [...new Set(skillResponses.map(r => r.response))]; // Ensure unique skills
     
     // Assign a consistent value for the radial chart and a color
@@ -82,15 +82,18 @@ export default function DashboardPage() {
 
     const dynamicConfig: ChartConfig = skills.reduce((acc, skill, index) => {
         const formattedSkillId = skill.toLowerCase().replace(/[^a-z0-9]/g, '');
-        acc[formattedSkillId] = {
-            label: skill,
-            color: `hsl(var(--chart-${(index % 5) + 1}))`
-        };
+        if (formattedSkillId) {
+            acc[formattedSkillId] = {
+                label: skill,
+                color: `hsl(var(--chart-${(index % 5) + 1}))`
+            };
+        }
         return acc;
     }, {} as ChartConfig);
     
     return { 
         userSkillsChartData: chartData, 
+        userSkillsList: skills,
         userSkillsCount: skills.length,
         chartConfig: dynamicConfig
     };
@@ -183,26 +186,38 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent>
                 {userSkillsCount > 0 ? (
-                    <ChartContainer config={chartConfig} className="mx-auto aspect-square max-h-[300px]">
-                        <RadialBarChart
-                            data={userSkillsChartData}
-                            startAngle={90}
-                            endAngle={-270}
-                            innerRadius="30%"
-                            outerRadius="80%"
-                        >
-                            <PolarGrid gridType="circle" />
-                            <PolarAngleAxis type="number" domain={[0, 100]} dataKey="value" tick={false} />
-                            <RadialBar dataKey="value" background cornerRadius={5} />
-                             <ChartTooltip
-                                cursor={false}
-                                content={<ChartTooltipContent
-                                  formatter={(value, name, payload) => payload.payload.name}
-                                  hideIndicator
-                                />}
-                            />
-                        </RadialBarChart>
-                    </ChartContainer>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                        <ChartContainer config={chartConfig} className="mx-auto aspect-square max-h-[250px]">
+                            <RadialBarChart
+                                data={userSkillsChartData}
+                                startAngle={90}
+                                endAngle={-270}
+                                innerRadius="30%"
+                                outerRadius="80%"
+                            >
+                                <PolarGrid gridType="circle" />
+                                <PolarAngleAxis type="number" domain={[0, 100]} dataKey="value" tick={false} />
+                                <RadialBar dataKey="value" background cornerRadius={5} />
+                                 <ChartTooltip
+                                    cursor={false}
+                                    content={<ChartTooltipContent
+                                      formatter={(value, name, payload) => payload.payload.name}
+                                      hideIndicator
+                                    />}
+                                />
+                            </RadialBarChart>
+                        </ChartContainer>
+                        <div>
+                            <ul className="space-y-2 text-sm">
+                                {userSkillsList.map((skill, index) => (
+                                    <li key={skill} className="flex items-center gap-2">
+                                        <span className="h-3 w-3 rounded-full" style={{ backgroundColor: `hsl(var(--chart-${(index % 5) + 1}))` }} />
+                                        <span className="font-medium">{skill}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    </div>
                 ) : (
                      <div className="text-center py-8">
                         <p className="text-muted-foreground mb-4">You haven't taken the quiz yet. Discover your skills!</p>
