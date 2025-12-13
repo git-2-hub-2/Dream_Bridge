@@ -17,6 +17,7 @@ import {
 } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { PolarGrid, PolarAngleAxis, RadialBar, RadialBarChart } from 'recharts';
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from '@/components/ui/chart';
 
@@ -73,11 +74,9 @@ export default function DashboardPage() {
     const skillResponses = quizResponses.filter(r => r.questionId === 'skills' || r.category === 'skill');
     const skills = [...new Set(skillResponses.map(r => r.response))]; // Ensure unique skills
     
-    // Assign a consistent value for the radial chart and a color
-    const chartData = skills.map((skill, index) => ({
+    const chartData = skills.map((skill) => ({
       name: skill,
       value: 100, // Use a consistent value for a clean radial look
-      fill: `hsl(var(--chart-${(index % 5) + 1}))` // Cycle through 5 chart colors
     }));
 
     const dynamicConfig: ChartConfig = skills.reduce((acc, skill, index) => {
@@ -90,12 +89,17 @@ export default function DashboardPage() {
         }
         return acc;
     }, {} as ChartConfig);
+
+    const coloredChartData = chartData.map((item, index) => ({
+        ...item,
+        fill: `var(--color-${item.name.toLowerCase().replace(/[^a-z0-9]/g, '')})`,
+    }));
     
     return { 
-        userSkillsChartData: chartData, 
+        userSkillsChartData: coloredChartData, 
         userSkillsList: skills,
         userSkillsCount: skills.length,
-        chartConfig: dynamicConfig
+        chartConfig: { ...defaultChartConfig, ...dynamicConfig }
     };
   }, [quizResponses]);
 
@@ -138,6 +142,22 @@ export default function DashboardPage() {
               <p className="text-sm text-muted-foreground">{user.email}</p>
             </CardContent>
           </Card>
+          
+           {userSkillsCount > 0 && (
+             <Card>
+              <CardHeader>
+                <CardTitle className="text-lg flex items-center gap-2"><BrainCircuit className="h-5 w-5 text-primary"/> Your Top Skills</CardTitle>
+              </CardHeader>
+              <CardContent className="flex flex-wrap gap-2">
+                {userSkillsList.map((skill) => (
+                  <Badge key={skill} variant="secondary" className="text-sm">
+                    {skill}
+                  </Badge>
+                ))}
+              </CardContent>
+             </Card>
+           )}
+
           <Card>
             <CardHeader>
                 <CardTitle className="text-lg">Details</CardTitle>
@@ -179,44 +199,36 @@ export default function DashboardPage() {
         <div className="md:col-span-2 space-y-8">
            <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2"><BrainCircuit className="h-6 w-6 text-primary"/> Your {userSkillsCount > 0 ? `${userSkillsCount} ` : ''}Top Skills</CardTitle>
+              <CardTitle className="flex items-center gap-2"><BrainCircuit className="h-6 w-6 text-primary"/> Your Skills Analysis</CardTitle>
               <CardDescription>
-                {userSkillsCount > 0 ? `These are your strengths identified from the quiz.` : `Take the quiz to discover your top skills!`}
+                {userSkillsCount > 0 ? `A visual representation of your strengths identified from the quiz.` : `Take the quiz to discover your top skills!`}
               </CardDescription>
             </CardHeader>
             <CardContent>
                 {userSkillsCount > 0 ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-                        <ChartContainer config={chartConfig} className="mx-auto aspect-square max-h-[250px]">
+                    <div className="w-full h-[250px]">
+                        <ChartContainer config={chartConfig} className="mx-auto aspect-square h-full">
                             <RadialBarChart
                                 data={userSkillsChartData}
-                                startAngle={90}
-                                endAngle={-270}
+                                startAngle={0}
+                                endAngle={360}
                                 innerRadius="30%"
-                                outerRadius="80%"
+                                outerRadius="90%"
+                                barSize={20}
                             >
                                 <PolarGrid gridType="circle" />
                                 <PolarAngleAxis type="number" domain={[0, 100]} dataKey="value" tick={false} />
-                                <RadialBar dataKey="value" background cornerRadius={5} />
+                                <RadialBar dataKey="value" background cornerRadius={10} />
                                  <ChartTooltip
                                     cursor={false}
                                     content={<ChartTooltipContent
-                                      formatter={(value, name, payload) => payload.payload.name}
+                                      nameKey="name"
                                       hideIndicator
+                                      label="Your Skills"
                                     />}
                                 />
                             </RadialBarChart>
                         </ChartContainer>
-                        <div>
-                            <ul className="space-y-2 text-sm">
-                                {userSkillsList.map((skill, index) => (
-                                    <li key={skill} className="flex items-center gap-2">
-                                        <span className="h-3 w-3 rounded-full" style={{ backgroundColor: `hsl(var(--chart-${(index % 5) + 1}))` }} />
-                                        <span className="font-medium">{skill}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
                     </div>
                 ) : (
                      <div className="text-center py-8">
@@ -268,3 +280,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    
