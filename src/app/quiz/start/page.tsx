@@ -35,6 +35,8 @@ const quizSections = [
       { id: 'creative', label: 'Creative challenges (designing visuals, storytelling, content creation)' },
       { id: 'strategic', label: 'Strategic planning (business models, market strategies, resource allocation)' },
       { id: 'social', label: 'People-centered issues (community problems, emotional conflicts, social challenges)' },
+      { id: 'scientific', label: 'Scientific inquiry (forming hypotheses, running experiments, data analysis)' },
+      { id: 'hands-on', label: 'Hands-on, physical tasks (building something, fixing machinery, working with tools)' },
     ],
   },
   {
@@ -195,7 +197,7 @@ export default function StartQuizPage() {
                     value={answers[currentSection.id]?.[0]}
                     className="grid grid-cols-1 sm:grid-cols-2 gap-4"
                 >
-                  {current.options.map((option) => (
+                  {currentSection.options.map((option) => (
                     <div key={option.id} className="flex items-center space-x-3 rounded-lg border p-4 hover:bg-accent has-[:checked]:bg-accent">
                        <RadioGroupItem value={option.label} id={`${currentSection.id}-${option.id}`} />
                       <Label htmlFor={`${currentSection.id}-${option.id}`} className="cursor-pointer flex-1">{option.label}</Label>
