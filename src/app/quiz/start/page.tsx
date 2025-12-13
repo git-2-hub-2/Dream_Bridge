@@ -29,9 +29,9 @@ type Answer = {
 };
 
 export default function StartQuizPage() {
-  const [currentQuestionId, setCurrentQuestionId] = useState<string>('start');
+  const [currentQuestionId, setCurrentQuestionId] = useState<string>('q1');
   const [answers, setAnswers] = useState<Answer[]>([]);
-  const [path, setPath] = useState<string[]>(['start']); // To track the user's path for 'previous' functionality
+  const [path, setPath] = useState<string[]>(['q1']); // To track the user's path for 'previous' functionality
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -188,10 +188,7 @@ export default function StartQuizPage() {
       )
   }
 
-  // To provide a sense of progress, we'll estimate total questions.
-  // A typical path is around 8-10 questions. We'll use 10 as an estimate.
-  const estimatedTotalQuestions = 8;
-  const progressPercentage = Math.min(((path.length) / estimatedTotalQuestions) * 100, 100);
+  const progressPercentage = Math.min(((path.length) / 20) * 100, 100);
   
   return (
     <div className="py-12 md:py-20">
@@ -200,7 +197,7 @@ export default function StartQuizPage() {
           <CardHeader>
              <Progress value={progressPercentage} className="mb-4" />
                 <CardTitle className="text-2xl font-headline">
-                  {currentQuestion.question}
+                  {`Question ${path.length}/20: ${currentQuestion.question}`}
                 </CardTitle>
                 {currentQuestion.description && (
                   <CardDescription>
