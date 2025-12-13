@@ -3,6 +3,7 @@ export type QuizOption = {
   text: string;
   value: string;
   category: 'interest' | 'skill' | 'personality' | 'learningStyle';
+  nextQuestionId?: string; // Points to the next question
 };
 
 export type QuizQuestion = {
@@ -10,216 +11,369 @@ export type QuizQuestion = {
   question: string;
   description?: string;
   options: QuizOption[];
-  isMultiSelect?: boolean;
+  isMultiSelect?: boolean; // Note: Multi-select makes direct branching complex. Use primarily for gathering traits.
 };
 
-export const quizQuestions: QuizQuestion[] = [
-  // --- Broad Interest & Field Questions (First 5) ---
-  {
-    id: 'q1_core_field',
-    question: 'Which of these fields sounds most exciting to you?',
-    description: 'This will help us understand your primary area of interest.',
+// Main branching structure for the quiz.
+// Each key is a question ID.
+export const quizQuestions: Record<string, QuizQuestion> = {
+  // --- STARTING POINT ---
+  start: {
+    id: 'start',
+    question: 'Which of these broad areas sparks your curiosity the most?',
+    description: 'Your answer here will guide the first major branch of your journey.',
     options: [
-      { text: 'Technology & Engineering', value: 'Technology', category: 'interest' },
-      { text: 'Arts, Music & Design', value: 'Creative', category: 'interest' },
-      { text: 'Science & Medicine', value: 'Science', category: 'interest' },
-      { text: 'Business & Entrepreneurship', value: 'Business', category: 'interest' },
-      { text: 'Helping People & Community', value: 'Community', category: 'interest' },
-      { text: 'Sports & Fitness', value: 'Sports', category: 'interest' },
+      { text: 'Building things & solving puzzles (Tech/Engineering)', value: 'Technology', category: 'interest', nextQuestionId: 'tech_1' },
+      { text: 'Creating art, music, or stories (Creative Arts)', value: 'Creative', category: 'interest', nextQuestionId: 'creative_1' },
+      { text: 'Understanding the natural world (Science/Medicine)', value: 'Science', category: 'interest', nextQuestionId: 'science_1' },
+      { text: 'Leading teams & making deals (Business/Leadership)', value: 'Business', category: 'interest', nextQuestionId: 'business_1' },
+      { text: 'Helping people & improving society (Community/Social)', value: 'Community', category: 'interest', nextQuestionId: 'community_1' },
+      { text: 'Physical activity & performance (Sports/Fitness)', value: 'Sports', category: 'interest', nextQuestionId: 'sports_1' },
     ],
   },
-  {
-    id: 'q2_activity_preference',
-    question: 'What kind of activity would you prefer for an afternoon project?',
+  
+  // --- BRANCH 1: TECHNOLOGY ---
+  tech_1: {
+    id: 'tech_1',
+    question: 'Within tech, what excites you more?',
     options: [
-      { text: 'Building a simple website or app.', value: 'Coding', category: 'interest' },
-      { text: 'Designing a logo or writing a short story.', value: 'Creative Project', category: 'interest' },
-      { text: 'Doing a science experiment.', value: 'Experimentation', category: 'interest' },
-      { text: 'Creating a business plan for a lemonade stand.', value: 'Business Planning', category: 'interest' },
+      { text: 'Writing code and building software.', value: 'Software', category: 'interest', nextQuestionId: 'tech_2_software' },
+      { text: 'Working with physical hardware and electronics.', value: 'Hardware', category: 'interest', nextQuestionId: 'tech_2_hardware' },
     ],
   },
-  {
-    id: 'q3_problem_solving_preference',
-    question: 'What kind of problem would you rather solve?',
+  tech_2_software: {
+    id: 'tech_2_software',
+    question: 'What kind of software project sounds coolest?',
     options: [
-      { text: 'A technical bug in a piece of software.', value: 'Technical Problem', category: 'skill' },
-      { text: 'A design challenge, like making a poster look better.', value: 'Design Problem', category: 'skill' },
-      { text: 'A scientific mystery, like why a plant isn\'t growing.', value: 'Scientific Problem', category: 'skill' },
-      { text: 'A social problem, like how to improve your community.', value: 'Social Problem', category: 'skill' },
+      { text: 'Creating a fun mobile game.', value: 'Game Development', category: 'interest', nextQuestionId: 'tech_3_gamedev' },
+      { text: 'Building an AI that can learn.', value: 'AI/ML', category: 'interest', nextQuestionId: 'tech_3_ai' },
+      { text: 'Designing a beautiful and easy-to-use website.', value: 'Web Development', category: 'interest', nextQuestionId: 'tech_3_webdev' },
     ],
   },
-   {
-    id: 'q4_subject_preference',
-    question: 'Which school subject area do you enjoy the most?',
-    isMultiSelect: true,
-    description: 'Select all that apply.',
+  tech_3_gamedev: {
+    id: 'tech_3_gamedev',
+    question: 'In game development, would you rather be the...',
     options: [
-        { text: 'Math or Computer Science', value: 'STEM', category: 'interest' },
-        { text: 'Art, Music, or Drama', value: 'Arts', category: 'interest' },
-        { text: 'History or Social Studies', value: 'Humanities', category: 'interest' },
-        { text: 'Biology or Chemistry', value: 'Life Sciences', category: 'interest' },
-        { text: 'English or Language Arts', value: 'Language', category: 'interest' },
-        { text: 'Physical Education or Health', value: 'Health/PE', category: 'interest' },
+        { text: 'Programmer, writing the game\'s logic.', value: 'Game Programmer', category: 'skill', nextQuestionId: 'personality_1' },
+        { text: 'Artist, creating the characters and worlds.', value: 'Game Artist', category: 'skill', nextQuestionId: 'personality_1' },
+    ]
+  },
+  tech_3_ai: {
+    id: 'tech_3_ai',
+    question: 'What application of AI interests you most?',
+    options: [
+        { text: 'Using data to make predictions.', value: 'Data Science', category: 'skill', nextQuestionId: 'personality_1' },
+        { text: 'Building intelligent robots.', value: 'Robotics', category: 'skill', nextQuestionId: 'personality_1' },
+    ]
+  },
+  tech_3_webdev: {
+    id: 'tech_3_webdev',
+    question: 'For a website, what\'s more important to you?',
+    options: [
+        { text: 'How it looks and feels (Front-End).', value: 'Front-End', category: 'skill', nextQuestionId: 'personality_1' },
+        { text: 'How it works behind the scenes (Back-End).', value: 'Back-End', category: 'skill', nextQuestionId: 'personality_1' },
+    ]
+  },
+  tech_2_hardware: {
+    id: 'tech_2_hardware',
+    question: 'In hardware, what sounds more interesting?',
+    options: [
+      { text: 'Designing the next generation of computer chips.', value: 'Processor Design', category: 'interest', nextQuestionId: 'tech_3_chips' },
+      { text: 'Building and programming robots.', value: 'Robotics', category: 'interest', nextQuestionId: 'tech_3_robotics' },
     ],
   },
-   {
-    id: 'q5_ideal_task_type',
-    question: 'Which of these sounds like the most satisfying task to you?',
+   tech_3_chips: {
+    id: 'tech_3_chips',
+    question: 'Would you prefer working on...',
     options: [
-      { text: 'Building something tangible with your hands.', value: 'Building', category: 'skill' },
-      { text: 'Organizing complex information into a simple format.', value: 'Organizing', category: 'skill' },
-      { text: 'Persuading someone to see your point of view.', value: 'Persuasion', category: 'skill' },
-      { text: 'Caring for a person or animal.', value: 'Care-giving', category: 'skill' },
+        { text: 'The intricate design of circuits.', value: 'Circuit Design', category: 'skill', nextQuestionId: 'personality_1' },
+        { text: 'The overall architecture of the system.', value: 'System Architecture', category: 'skill', nextQuestionId: 'personality_1' },
+    ]
+  },
+   tech_3_robotics: {
+    id: 'tech_3_robotics',
+    question: 'What kind of robot would you build?',
+    options: [
+        { text: 'One that helps with manufacturing.', value: 'Industrial Robotics', category: 'interest', nextQuestionId: 'personality_1' },
+        { text: 'One that can explore other planets.', value: 'Aerospace Robotics', category: 'interest', nextQuestionId: 'personality_1' },
+    ]
+  },
+
+  // --- BRANCH 2: CREATIVE ARTS ---
+  creative_1: {
+    id: 'creative_1',
+    question: 'How do you prefer to express your creativity?',
+    options: [
+      { text: 'Visually (drawing, painting, design).', value: 'Visual', category: 'interest', nextQuestionId: 'creative_2_visual' },
+      { text: 'Through words (writing, storytelling).', value: 'Written', category: 'interest', nextQuestionId: 'creative_2_written' },
+      { text: 'Through performance (music, acting).', value: 'Performance', category: 'interest', nextQuestionId: 'creative_2_performance' },
     ],
   },
-  // --- Personality & Work Style Questions (Next 10) ---
-  {
-    id: 'q6_work_preference',
-    question: 'When working on a project, you prefer to...',
+   creative_2_visual: {
+    id: 'creative_2_visual',
+    question: 'What kind of visual art do you prefer?',
     options: [
-      { text: 'Work alone to focus deeply.', value: 'Independent', category: 'personality' },
-      { text: 'Collaborate closely with a team.', value: 'Collaborative', category: 'personality' },
-      { text: 'Lead the project and delegate tasks.', value: 'Leadership', category: 'personality' },
-      { text: 'A mix of solo work and team collaboration.', value: 'Flexible', category: 'personality' },
+        { text: 'Digital art and animation.', value: 'Digital Art', category: 'interest', nextQuestionId: 'creative_3_digital' },
+        { text: 'Traditional art like painting or sculpture.', value: 'Traditional Art', category: 'interest', nextQuestionId: 'creative_3_traditional' },
+    ]
+  },
+   creative_3_digital: {
+    id: 'creative_3_digital',
+    question: 'In digital art, would you rather...',
+    options: [
+        { text: 'Design user interfaces for apps.', value: 'UI/UX Design', category: 'skill', nextQuestionId: 'personality_1' },
+        { text: 'Create characters for animated movies.', value: 'Character Animation', category: 'skill', nextQuestionId: 'personality_1' },
+    ]
+  },
+    creative_3_traditional: {
+    id: 'creative_3_traditional',
+    question: 'With traditional art, would you prefer...',
+    options: [
+        { text: 'Working on your own pieces for a gallery.', value: 'Fine Artist', category: 'interest', nextQuestionId: 'personality_1' },
+        { text: 'Teaching art to others.', value: 'Art Teacher', category: 'interest', nextQuestionId: 'personality_1' },
+    ]
+  },
+   creative_2_written: {
+    id: 'creative_2_written',
+    question: 'What kind of writing do you enjoy most?',
+    options: [
+        { text: 'Creating fictional worlds and characters.', value: 'Fiction Writing', category: 'interest', nextQuestionId: 'personality_1' },
+        { text: 'Reporting on real events and facts.', value: 'Journalism', category: 'interest', nextQuestionId: 'personality_1' },
+    ]
+  },
+  creative_2_performance: {
+    id: 'creative_2_performance',
+    question: 'In performance, are you more drawn to...',
+    options: [
+        { text: 'Music (playing an instrument, singing).', value: 'Music', category: 'interest', nextQuestionId: 'personality_1' },
+        { text: 'Acting (stage or screen).', value: 'Acting', category: 'interest', nextQuestionId: 'personality_1' },
+    ]
+  },
+
+  // --- BRANCH 3: SCIENCE ---
+  science_1: {
+    id: 'science_1',
+    question: 'Which scientific field fascinates you most?',
+    options: [
+      { text: 'The human body and medicine.', value: 'Biology', category: 'interest', nextQuestionId: 'science_2_biology' },
+      { text: 'The planet, stars, and the universe.', value: 'Physical Sciences', category: 'interest', nextQuestionId: 'science_2_physical' },
     ],
   },
-  {
-    id: 'q7_problem_solving_style',
-    question: 'When faced with a difficult problem, you tend to...',
+  science_2_biology: {
+    id: 'science_2_biology',
+    question: 'In medicine, are you more interested in...',
     options: [
-      { text: 'Rely on data and logical steps.', value: 'Analytical', category: 'personality' },
-      { text: 'Brainstorm creative and unconventional solutions.', value: 'Creative Thinker', category: 'personality' },
-      { text: 'Follow a trusted, step-by-step plan.', value: 'Methodical', category: 'personality' },
-      { text: 'Take action and learn by trial and error.', value: 'Hands-on', category: 'personality' },
+        { text: 'Directly treating patients.', value: 'Clinical Care', category: 'interest', nextQuestionId: 'science_3_clinical' },
+        { text: 'Doing research to find new cures.', value: 'Medical Research', category 'interest', nextQuestionId: 'science_3_research' },
+    ]
+  },
+   science_3_clinical: {
+    id: 'science_3_clinical',
+    question: 'Would you rather be...',
+    options: [
+        { text: 'A doctor diagnosing illnesses.', value: 'Doctor', category: 'interest', nextQuestionId: 'personality_1' },
+        { text: 'A nurse providing ongoing care.', value: 'Nurse', category: 'interest', nextQuestionId: 'personality_1' },
+    ]
+  },
+  science_3_research: {
+    id: 'science_3_research',
+    question: 'Would you prefer researching...',
+    options: [
+        { text: 'How genes affect our health.', value: 'Genetics', category: 'interest', nextQuestionId: 'personality_1' },
+        { text: 'How new medicines can be developed.', value: 'Pharmacology', category: 'interest', nextQuestionId: 'personality_1' },
+    ]
+  },
+  science_2_physical: {
+    id: 'science_2_physical',
+    question: 'What scale interests you more?',
+    options: [
+        { text: 'Our planet and its environment.', value: 'Earth Science', category: 'interest', nextQuestionId: 'science_3_earth' },
+        { text: 'The vastness of space.', value: 'Space Science', category: 'interest', nextQuestionId: 'science_3_space' },
+    ]
+  },
+  science_3_earth: {
+    id: 'science_3_earth',
+    question: 'In Earth science, would you rather...',
+    options: [
+        { text: 'Study oceans and marine life.', value: 'Oceanography', category: 'interest', nextQuestionId: 'personality_1' },
+        { text: 'Study weather and climate.', value: 'Meteorology', category: 'interest', nextQuestionId: 'personality_1' },
+    ]
+  },
+   science_3_space: {
+    id: 'science_3_space',
+    question: 'In space, would you rather...',
+    options: [
+        { text: 'Study distant stars and galaxies (Astrophysics).', value: 'Astrophysics', category: 'interest', nextQuestionId: 'personality_1' },
+        { text: 'Design rockets and spacecraft (Aerospace).', value: 'Aerospace Engineering', category: 'interest', nextQuestionId: 'personality_1' },
+    ]
+  },
+
+  // --- BRANCH 4: BUSINESS ---
+  business_1: {
+    id: 'business_1',
+    question: 'What part of business seems most interesting?',
+    options: [
+      { text: 'Coming up with a new idea and starting a company.', value: 'Entrepreneurship', category: 'interest', nextQuestionId: 'business_2_entrepreneur' },
+      { text: 'Managing money and investments.', value: 'Finance', category: 'interest', nextQuestionId: 'business_2_finance' },
+      { text: 'Persuading people to buy a product.', value: 'Marketing', category: 'interest', nextQuestionId: 'business_2_marketing' },
     ],
   },
-  {
-    id: 'q8_environment_preference',
+  business_2_entrepreneur: {
+    id: 'business_2_entrepreneur',
+    question: 'As an entrepreneur, what would be your focus?',
+    options: [
+        { text: 'Developing an innovative tech product.', value: 'Tech Startup', category: 'interest', nextQuestionId: 'personality_1' },
+        { text: 'Building a brand that people love.', value: 'Brand Building', category: 'interest', nextQuestionId: 'personality_1' },
+    ]
+  },
+  business_2_finance: {
+    id: 'business_2_finance',
+    question: 'In finance, are you more interested in...',
+    options: [
+        { text: 'Helping individuals manage their money.', value: 'Personal Finance', category: 'interest', nextQuestionId: 'personality_1' },
+        { text: 'Analyzing the stock market.', value: 'Investment Banking', category: 'interest', nextQuestionId: 'personality_1' },
+    ]
+  },
+  business_2_marketing: {
+    id: 'business_2_marketing',
+    question: 'What kind of marketing would you do?',
+    options: [
+        { text: 'Creating viral social media campaigns.', value: 'Social Media Marketing', category: 'interest', nextQuestionId: 'personality_1' },
+        { text: 'Using data to understand customer behavior.', value: 'Data-Driven Marketing', category: 'interest', nextQuestionId: 'personality_1' },
+    ]
+  },
+
+  // --- BRANCH 5: COMMUNITY ---
+  community_1: {
+    id: 'community_1',
+    question: 'How would you like to help your community?',
+    options: [
+      { text: 'By teaching and sharing knowledge.', value: 'Education', category: 'interest', nextQuestionId: 'community_2_education' },
+      { text: 'By caring for people\'s health and well-being.', value: 'Healthcare', category: 'interest', nextQuestionId: 'community_2_healthcare' },
+      { text: 'By working to improve laws and society.', value: 'Public Service', category: 'interest', nextQuestionId: 'community_2_publicservice' },
+    ],
+  },
+  community_2_education: {
+    id: 'community_2_education',
+    question: 'Who would you prefer to teach?',
+    options: [
+        { text: 'Young children in elementary school.', value: 'Early Education', category: 'interest', nextQuestionId: 'personality_1' },
+        { text: 'Teenagers in high school.', value: 'Secondary Education', category: 'interest', nextQuestionId: 'personality_1' },
+    ]
+  },
+  community_2_healthcare: {
+    id: 'community_2_healthcare',
+    question: 'In a non-doctor/nurse role, would you rather...',
+    options: [
+        { text: 'Help people with their mental health.', value: 'Therapist/Counselor', category: 'interest', nextQuestionId: 'personality_1' },
+        { text: 'Help people improve their diet.', value: 'Nutritionist', category: 'interest', nextQuestionId: 'personality_1' },
+    ]
+  },
+   community_2_publicservice: {
+    id: 'community_2_publicservice',
+    question: 'In public service, would you rather...',
+    options: [
+        { text: 'Work for a non-profit organization on a cause you love.', value: 'Non-Profit Work', category: 'interest', nextQuestionId: 'personality_1' },
+        { text: 'Work in government to create better policies.', value: 'Government/Policy', category: 'interest', nextQuestionId: 'personality_1' },
+    ]
+  },
+
+  // --- BRANCH 6: SPORTS ---
+  sports_1: {
+    id: 'sports_1',
+    question: 'What role in the world of sports excites you most?',
+    options: [
+      { text: 'Being on the field as an athlete.', value: 'Athlete', category: 'interest', nextQuestionId: 'sports_2_athlete' },
+      { text: 'Developing strategy as a coach.', value: 'Coaching', category: 'interest', nextQuestionId: 'sports_2_coach' },
+      { text: 'The business and management side of a team.', value: 'Sports Management', category: 'interest', nextQuestionId: 'sports_2_management' },
+    ],
+  },
+  sports_2_athlete: {
+    id: 'sports_2_athlete',
+    question: 'As an athlete, what is more important to you?',
+    options: [
+        { text: 'Individual performance and breaking records.', value: 'Individual Sport', category: 'interest', nextQuestionId: 'personality_1' },
+        { text: 'Team success and collaboration.', value: 'Team Sport', category: 'interest', nextQuestionId: 'personality_1' },
+    ]
+  },
+  sports_2_coach: {
+    id: 'sports_2_coach',
+    question: 'As a coach, would you rather...',
+    options: [
+        { text: 'Develop young talent in a school team.', value: 'Youth Coaching', category: 'interest', nextQuestionId: 'personality_1' },
+        { text: 'Compete at the highest professional level.', value: 'Professional Coaching', category: 'interest', nextQuestionId: 'personality_1' },
+    ]
+  },
+  sports_2_management: {
+    id: 'sports_2_management',
+    question: 'In sports management, would you prefer...',
+    options: [
+        { text: 'Working as an agent for players.', value: 'Sports Agent', category: 'interest', nextQuestionId: 'personality_1' },
+        { text: 'Marketing the team to fans.', value: 'Sports Marketing', category: 'interest', nextQuestionId: 'personality_1' },
+    ]
+  },
+
+  // --- PERSONALITY & WORK STYLE (Shared Questions) ---
+  // These can be chained after the main branches conclude.
+  // The 'nextQuestionId' will chain them together.
+  personality_1: {
+    id: 'personality_1',
+    question: 'When you work on a project, do you prefer to work alone or with a team?',
+    options: [
+      { text: 'Alone, I focus better by myself.', value: 'Independent', category: 'personality', nextQuestionId: 'personality_2' },
+      { text: 'With a team, I love collaborating.', value: 'Collaborative', category: 'personality', nextQuestionId: 'personality_2' },
+      { text: 'A little bit of both.', value: 'Flexible', category: 'personality', nextQuestionId: 'personality_2' },
+    ],
+  },
+  personality_2: {
+    id: 'personality_2',
     question: 'Which work environment sounds best to you?',
     options: [
-      { text: 'A structured, predictable office setting.', value: 'Structured', category: 'personality' },
-      { text: 'A fast-paced, dynamic, and ever-changing environment.', value: 'Dynamic', category: 'personality' },
-      { text: 'Working outdoors or in the field.', value: 'Outdoors', category: 'personality' },
-      { text: 'Working from home or remotely.', value: 'Remote', category: 'personality' },
+      { text: 'A predictable and structured office.', value: 'Structured', category: 'personality', nextQuestionId: 'personality_3' },
+      { text: 'A fast-paced, dynamic, and ever-changing environment.', value: 'Dynamic', category: 'personality', nextQuestionId: 'personality_3' },
+      { text: 'Working outdoors or in the field.', value: 'Outdoors', category: 'personality', nextQuestionId: 'personality_3' },
+      { text: 'Working from home or remotely.', value: 'Remote', category: 'personality', nextQuestionId: 'personality_3' },
     ],
   },
-  {
-    id: 'q9_motivation',
-    question: 'What is your biggest motivator in a future career?',
-    isMultiSelect: true,
-    description: 'Select up to two.',
+  personality_3: {
+    id: 'personality_3',
+    question: 'When making a decision, are you more likely to...',
     options: [
-      { text: 'Making a positive impact on the world.', value: 'Impact-driven', category: 'personality' },
-      { text: 'Achieving financial success and stability.', value: 'Financial-driven', category: 'personality' },
-      { text: 'Solving complex and challenging problems.', value: 'Challenge-driven', category: 'personality' },
-      { text: 'Having a good work-life balance.', value: 'Balance-driven', category: 'personality' },
-      { text: 'The opportunity for creative expression.', value: 'Creativity-driven', category: 'personality' },
+      { text: 'Trust your gut and intuition.', value: 'Intuitive', category: 'personality', nextQuestionId: 'skills_1' },
+      { text: 'Rely on data and logical analysis.', value: 'Analytical', category: 'personality', nextQuestionId: 'skills_1' },
     ],
   },
-  {
-    id: 'q10_learning_style',
+  
+  // --- SKILLS & LEARNING STYLE (Shared Questions) ---
+  skills_1: {
+    id: 'skills_1',
+    question: 'Are you more of a big-picture thinker or detail-oriented?',
+    options: [
+      { text: 'Big-picture, I focus on the overall vision.', value: 'Big-Picture Thinker', category: 'skill', nextQuestionId: 'skills_2' },
+      { text: 'Detail-oriented, I focus on getting the small things right.', value: 'Detail-Oriented', category: 'skill', nextQuestionId: 'skills_2' },
+    ],
+  },
+  skills_2: {
+    id: 'skills_2',
     question: 'How do you prefer to learn new things?',
     options: [
-      { text: 'By reading books and manuals.', value: 'Reading/Writing', category: 'learningStyle' },
-      { text: 'Through visual aids like videos and diagrams.', value: 'Visual', category: 'learningStyle' },
-      { text: 'By listening to podcasts or lectures.', value: 'Auditory', category: 'learningStyle' },
-      { text: 'By doing it myself, hands-on.', value: 'Kinesthetic', category: 'learningStyle' },
+      { text: 'By reading books and articles.', value: 'Reading/Writing', category: 'learningStyle', nextQuestionId: 'final_1' },
+      { text: 'Through videos, charts, and diagrams.', value: 'Visual', category: 'learningStyle', nextQuestionId: 'final_1' },
+      { text: 'By listening to lectures or podcasts.', value: 'Auditory', category: 'learningStyle', nextQuestionId: 'final_1' },
+      { text: 'By doing it myself (hands-on).', value: 'Kinesthetic', category: 'learningStyle', nextQuestionId: 'final_1' },
     ],
   },
-  {
-    id: 'q11_leadership_style',
-    question: 'If you were leading a team, what would be your focus?',
+  
+  // --- FINAL QUESTION (End of all branches) ---
+  final_1: {
+    id: 'final_1',
+    question: 'Finally, what is most important to you in a future career?',
     options: [
-      { text: 'Ensuring the team meets its goals efficiently.', value: 'Results-Oriented Leader', category: 'personality' },
-      { text: 'Making sure everyone feels happy and supported.', value: 'Supportive Leader', category: 'personality' },
-      { text: 'Driving innovation and new ideas.', value: 'Visionary Leader', category: 'personality' },
-      { text: 'I prefer not to be in a leadership role.', value: 'Prefers Not to Lead', category: 'personality' },
+      { text: 'Making a positive impact on the world.', value: 'Impact-driven', category: 'personality' },
+      { text: 'Financial success and stability.', value: 'Financial-driven', category: 'personality' },
+      { text: 'Solving complex and challenging problems.', value: 'Challenge-driven', category: 'personality' },
+      { text: 'Expressing my creativity.', value: 'Creativity-driven', category: 'personality' },
+      // The last question has no nextQuestionId
     ],
   },
-  {
-    id: 'q12_risk_tolerance',
-    question: 'When making a choice, are you more likely to...',
-    options: [
-      { text: 'Take a calculated risk for a big reward.', value: 'Risk-Taker', category: 'personality' },
-      { text: 'Choose the safe, reliable option.', value: 'Risk-Averse', category: 'personality' },
-    ],
-  },
-  {
-    id: 'q13_attention_to_detail',
-    question: 'When you complete a project, are you more focused on...',
-    options: [
-      { text: 'The big picture and overall concept.', value: 'Big-Picture Thinker', category: 'skill' },
-      { text: 'The small details and making sure everything is perfect.', value: 'Detail-Oriented', category: 'skill' },
-    ],
-  },
-  {
-    id: 'q14_people_vs_things',
-    question: 'Would you rather spend your day working with...',
-    options: [
-      { text: 'People (customers, patients, students).', value: 'People-Oriented', category: 'skill' },
-      { text: 'Things (data, machines, code, objects).', value: 'Task-Oriented', category: 'skill' },
-    ],
-  },
-  {
-    id: 'q15_structure_vs_flexibility',
-    question: 'You work best when you have...',
-    options: [
-      { text: 'A clear plan and set deadlines.', value: 'Structured-Worker', category: 'personality' },
-      { text: 'The freedom to be flexible and improvise.', value: 'Flexible-Worker', category: 'personality' },
-    ],
-  },
-  // --- Deeper Skill & Specific Field Questions (Last 5) ---
-  {
-    id: 'q16_communication_skill',
-    question: 'Which of these communication tasks do you feel most comfortable with?',
-    options: [
-      { text: 'Writing a detailed report or essay.', value: 'Written Communication', category: 'skill' },
-      { text: 'Giving a presentation to a group.', value: 'Public Speaking', category: 'skill' },
-      { text: 'Explaining a complex topic one-on-one.', value: 'Interpersonal Communication', category: 'skill' },
-      { text: 'Creating a visual presentation (slides, graphics).', value: 'Visual Communication', category: 'skill' },
-    ],
-  },
-  {
-    id: 'q17_tech_comfort',
-    question: 'Are you the person friends or family ask for tech help?',
-    options: [
-      { text: 'Yes, I\'m the go-to tech wizard.', value: 'Tech Savvy', category: 'skill' },
-      { text: 'Sometimes, for basic problems.', value: 'Tech Competent', category: 'skill' },
-      { text: 'No, I usually ask for help myself.', value: 'Tech Novice', category: 'skill' },
-    ],
-  },
-  {
-    id: 'q18_creative_outlet',
-    question: 'If you had to choose one creative outlet, which would it be?',
-    isMultiSelect: true,
-    description: 'Select all that apply.',
-    options: [
-      { text: 'Visual Arts (Drawing, Painting, Digital Art)', value: 'Visual Arts', category: 'interest' },
-      { text: 'Writing (Stories, Poems, Articles)', value: 'Writing', category: 'interest' },
-      { text: 'Music (Playing, Composing, Singing)', value: 'Music', category: 'interest' },
-      { text: 'Design (Fashion, Interior, Graphic)', value: 'Design', category: 'interest' },
-      { text: 'Performance (Acting, Dancing)', value: 'Performance', category: 'interest' },
-    ],
-  },
-  {
-    id: 'q19_sports_role',
-    question: 'Which role in the world of sports seems most interesting?',
-    options: [
-        { text: 'Playing on the field as an athlete.', value: 'Athlete', category: 'interest' },
-        { text: 'Coaching a team and creating strategies.', value: 'Coaching', category: 'interest' },
-        { text: 'Analyzing player performance with data.', value: 'Sports Analytics', category: 'interest' },
-        { text: 'Managing the team\'s business and marketing.', value: 'Sports Management', category: 'interest' },
-        { text: 'Helping athletes with health and fitness.', value: 'Sports Medicine', category: 'interest' },
-    ],
-  },
-  {
-    id: 'q20_final_preference',
-    question: 'Finally, which statement best describes your ideal career?',
-    options: [
-        { text: 'I want to invent something new.', value: 'Inventor', category: 'personality' },
-        { text: 'I want to help improve people\'s lives.', value: 'Helper', category: 'personality' },
-        { text: 'I want to express my creativity.', value: 'Artist', category: 'personality' },
-        { text: 'I want to build a successful company.', value: 'Entrepreneur', category: 'personality' },
-    ],
-  },
-];
+};
