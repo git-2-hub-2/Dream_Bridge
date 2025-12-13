@@ -32,7 +32,7 @@ export const quizQuestions: QuizData = {
     ],
   },
   
-  // --- TECHNOLOGY BRANCH (5 Questions) ---
+  // --- TECHNOLOGY BRANCH ---
   'tech-interest': {
     id: 'tech-interest',
     question: 'Within technology, what excites you?',
@@ -69,7 +69,7 @@ export const quizQuestions: QuizData = {
     ],
   },
 
-  // --- CREATIVE BRANCH (5 Questions) ---
+  // --- CREATIVE BRANCH ---
   'creative-interest': {
     id: 'creative-interest',
     question: 'What form of creative expression do you prefer?',
@@ -106,7 +106,7 @@ export const quizQuestions: QuizData = {
       ],
   },
   
-  // --- SCIENCE BRANCH (5 Questions) ---
+  // --- SCIENCE BRANCH ---
   'science-interest': {
       id: 'science-interest',
       question: 'Which area of science fascinates you the most?',
@@ -142,15 +142,88 @@ export const quizQuestions: QuizData = {
       ],
   },
 
+  // --- BUSINESS BRANCH ---
+  'business-interest': {
+    id: 'business-interest',
+    question: 'In the world of business, what catches your attention?',
+    isMultiSelect: true,
+    options: [
+        { text: 'Starting a new company from scratch', nextQuestion: 'business-focus', value: 'Entrepreneurship' },
+        { text: 'Managing money and investments', nextQuestion: 'business-focus', value: 'Finance' },
+        { text: 'Creating ads and promoting products', nextQuestion: 'business-focus', value: 'Marketing' },
+        { text: 'Leading teams and organizing projects', nextQuestion: 'business-focus', value: 'Management' },
+        { text: 'Analyzing market trends and strategy', nextQuestion: 'business-focus', value: 'Strategy' },
+    ],
+  },
+  'business-focus': {
+      id: 'business-focus',
+      question: 'If you were leading a project, what would be your priority?',
+      options: [
+          { text: 'Ensuring the project is profitable', nextQuestion: 'business-skill', value: 'Profitability' },
+          { text: 'Building a strong and happy team', nextQuestion: 'business-skill', value: 'Team Building' },
+          { text: 'Creating an innovative and unique product', nextQuestion: 'business-skill', value: 'Innovation' },
+          { text: 'Making sure the customer is satisfied', nextQuestion: 'business-skill', value: 'Customer Satisfaction' },
+      ],
+  },
+  'business-skill': {
+      id: 'business-skill',
+      question: 'Which business-related skill are you most eager to develop?',
+      isMultiSelect: true,
+      options: [
+          { text: 'Public Speaking and Presenting', nextQuestion: 'learning-style', value: 'Public Speaking' },
+          { text: 'Negotiation and Deal-Making', nextQuestion: 'learning-style', value: 'Negotiation' },
+          { text: 'Financial Literacy', nextQuestion: 'learning-style', value: 'Financial Literacy' },
+          { text: 'Digital Marketing', nextQuestion: 'learning-style', value: 'Digital Marketing' },
+          { text: 'Leadership', nextQuestion: 'learning-style', value: 'Leadership' },
+      ],
+  },
+
+  // --- COMMUNITY BRANCH ---
+  'community-interest': {
+    id: 'community-interest',
+    question: 'When it comes to helping others, what are you drawn to?',
+    isMultiSelect: true,
+    options: [
+        { text: 'Teaching or mentoring others', nextQuestion: 'community-focus', value: 'Education' },
+        { text: 'Healthcare and wellness', nextQuestion: 'community-focus', value: 'Healthcare' },
+        { text: 'Advocating for social or environmental causes', nextQuestion: 'community-focus', value: 'Advocacy' },
+        { text: 'Working in government or public service', nextQuestion: 'community-focus', value: 'Public Service' },
+        { text: 'Organizing community events or groups', nextQuestion: 'community-focus', value: 'Community Organizing' },
+    ],
+  },
+  'community-focus': {
+      id: 'community-focus',
+      question: 'What is the most important aspect of a healthy community for you?',
+      options: [
+          { text: 'Good schools and access to education', nextQuestion: 'community-skill', value: 'Education Access' },
+          { text: 'Safety and fair laws', nextQuestion: 'community-skill', value: 'Justice/Safety' },
+          { text: 'A clean and sustainable environment', nextQuestion: 'community-skill', value: 'Sustainability' },
+          { text: 'Strong social support systems', nextQuestion: 'community-skill', value: 'Social Support' },
+      ],
+  },
+  'community-skill': {
+      id: 'community-skill',
+      question: 'Which skill for making a social impact would you like to build?',
+      isMultiSelect: true,
+      options: [
+          { text: 'Counseling or therapy techniques', nextQuestion: 'learning-style', value: 'Counseling' },
+          { text: 'Policy making and analysis', nextQuestion: 'learning-style', value: 'Policy Analysis' },
+          { text: 'Fundraising for a cause', nextQuestion: 'learning-style', value: 'Fundraising' },
+          { text: 'Volunteering and hands-on help', nextQuestion: 'learning-style', value: 'Volunteering' },
+          { text: 'Public health awareness', nextQuestion: 'learning-style', value: 'Public Health' },
+      ],
+  },
+
+
   // --- SHARED ENDING QUESTIONS ---
   'learning-style': {
     id: 'learning-style',
     question: "What's your preferred way of learning?",
     options: [
-      { text: 'Visual (seeing charts, diagrams, videos)', value: 'Visual' },
-      { text: 'Auditory (listening to lectures, discussions)', value: 'Auditory' },
-      { text: 'Reading/Writing (reading texts, taking notes)', value: 'Reading/Writing' },
-      { text: 'Kinesthetic (hands-on projects, interactive exercises)', value: 'Kinesthetic' },
+      { text: 'Visual (seeing charts, diagrams, videos)', nextQuestion: 'personality', value: 'Visual' },
+      { text: 'Auditory (listening to lectures, discussions)', nextQuestion: 'personality', value: 'Auditory' },
+      { text: 'Reading/Writing (reading texts, taking notes)', nextQuestion: 'personality', value: 'Reading/Writing' },
+      { text: 'Kinesthetic (hands-on projects, interactive exercises)', nextQuestion: 'personality', value: 'Kinesthetic' },
     ],
   },
   'personality': {
@@ -174,3 +247,5 @@ export const quizQuestions: QuizData = {
       options: [],
   }
 };
+
+    

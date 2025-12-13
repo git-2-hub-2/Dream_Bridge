@@ -47,7 +47,7 @@ export default function StartQuizPage() {
   const questionIds = Object.keys(quizQuestions);
   const currentStep = history.length;
   // Estimate total steps. This is not perfect in a branching quiz but gives a good idea.
-  const totalSteps = 6; 
+  const totalSteps = 5; 
   const progress = ((currentStep + 1) / totalSteps) * 100;
   
   const handleAnswerChange = (questionId: string, value: string, isMultiSelect: boolean) => {
@@ -75,14 +75,17 @@ export default function StartQuizPage() {
     
     // Determine the next question
     let nextQuestionKey: string | undefined;
-    if (!currentQuestion?.isMultiSelect && currentQuestion?.options.length) {
-       const selectedOption = currentQuestion.options.find(opt => opt.value === currentAnswers[0]);
-       nextQuestionKey = selectedOption?.nextQuestion;
-    } else if (currentQuestion?.isMultiSelect && currentQuestion.options.length) {
-      // For multi-select, we can just take the nextQuestion from the first option as a simple rule.
-      // More complex routing could be added here.
-      nextQuestionKey = currentQuestion.options[0]?.nextQuestion;
+    if (currentQuestion?.options.length) {
+        if (currentQuestion.isMultiSelect) {
+            // For multi-select, we can just take the nextQuestion from the first option as a simple rule.
+            nextQuestionKey = currentQuestion.options[0]?.nextQuestion;
+        } else {
+            // For single-select (radio), find the selected option to determine the next question
+            const selectedOption = currentQuestion.options.find(opt => opt.value === currentAnswers[0]);
+            nextQuestionKey = selectedOption?.nextQuestion;
+        }
     }
+
 
     if (!nextQuestionKey) {
         // Find next question in the main sequence if no branching is defined
@@ -114,13 +117,15 @@ export default function StartQuizPage() {
   const handleSubmit = async () => {
     setIsLoading(true);
     
-    // Consolidate answers
+    // Consolidate answers from all possible branches
     const personalityTraits = answers['personality'] || [];
     const allInterests = [
         ...(answers['start'] || []),
         ...(answers['tech-interest'] || []),
         ...(answers['creative-interest'] || []),
         ...(answers['science-interest'] || []),
+        ...(answers['business-interest'] || []),
+        ...(answers['community-interest'] || []),
     ];
     const allSkills = [
         ...(answers['tech-focus'] || []),
@@ -129,6 +134,10 @@ export default function StartQuizPage() {
         ...(answers['creative-skill'] || []),
         ...(answers['science-focus'] || []),
         ...(answers['science-skill'] || []),
+        ...(answers['business-focus'] || []),
+        ...(answers['business-skill'] || []),
+        ...(answers['community-focus'] || []),
+        ...(answers['community-skill'] || []),
     ];
     const learningStyle = answers['learning-style']?.[0] || 'Visual';
 
@@ -274,3 +283,5 @@ export default function StartQuizPage() {
     </div>
   );
 }
+
+    
