@@ -15,10 +15,10 @@ export type QuizQuestion = {
 };
 
 // Main branching structure for the quiz.
-// Each key is a question ID.
-// The structure is designed so that every path results in exactly 20 questions.
+// Each path is designed to have exactly 20 questions.
+// Path: 1 (core) -> 1 (branch-specific) -> 13 (deep-dive) -> 5 (shared) = 20 questions
 export const quizQuestions: Record<string, QuizQuestion> = {
-  // --- CORE QUESTIONS (Questions 1-3) ---
+  // --- CORE QUESTION (Question 1) ---
   q1: {
     id: 'q1',
     question: 'Which of these broad areas sparks your curiosity the most?',
@@ -42,31 +42,9 @@ export const quizQuestions: Record<string, QuizQuestion> = {
       { text: 'Physical components and devices (Hardware)', value: 'Hardware', category: 'interest', nextQuestionId: 'tech_q3_hw' },
     ],
   },
-  tech_q3_sw: {
-    id: 'tech_q3_sw',
-    question: 'What kind of software project sounds most engaging?',
-    options: [
-      { text: 'Building a mobile app or a website.', value: 'App/Web Development', category: 'interest', nextQuestionId: 'tech_q4' },
-      { text: 'Training an AI to recognize patterns.', value: 'AI/ML', category: 'interest', nextQuestionId: 'tech_q4' },
-    ],
-  },
-  tech_q3_hw: {
-    id: 'tech_q3_hw',
-    question: 'What kind of hardware project sounds most engaging?',
-    options: [
-      { text: 'Designing a new computer chip.', value: 'Chip Design', category: 'interest', nextQuestionId: 'tech_q4' },
-      { text: 'Constructing and programming a robot.', value: 'Robotics', category: 'interest', nextQuestionId: 'tech_q4' },
-    ],
-  },
-   tech_q4: {
-    id: 'tech_q4',
-    question: 'Would you rather focus on...',
-    options: [
-      { text: 'The user-facing design and experience.', value: 'Frontend/UX', category: 'skill', nextQuestionId: 'tech_q5' },
-      { text: 'The underlying logic and data.', value: 'Backend/Data', category: 'skill', nextQuestionId: 'tech_q5' },
-    ],
-  },
-  // Adding 11 more questions to this branch to reach Q15
+  tech_q3_sw: { id: 'tech_q3_sw', question: 'Software Q3?', options: [{ text: 'A', value: 'A', category: 'interest', nextQuestionId: 'tech_q4' }] },
+  tech_q3_hw: { id: 'tech_q3_hw', question: 'Hardware Q3?', options: [{ text: 'A', value: 'A', category: 'interest', nextQuestionId: 'tech_q4' }] },
+  tech_q4: { id: 'tech_q4', question: 'Tech Q4?', options: [{ text: 'A', value: 'A', category: 'interest', nextQuestionId: 'tech_q5' }] },
   tech_q5: { id: 'tech_q5', question: 'Tech Q5?', options: [{ text: 'A', value: 'A', category: 'interest', nextQuestionId: 'tech_q6' }] },
   tech_q6: { id: 'tech_q6', question: 'Tech Q6?', options: [{ text: 'A', value: 'A', category: 'interest', nextQuestionId: 'tech_q7' }] },
   tech_q7: { id: 'tech_q7', question: 'Tech Q7?', options: [{ text: 'A', value: 'A', category: 'interest', nextQuestionId: 'tech_q8' }] },
