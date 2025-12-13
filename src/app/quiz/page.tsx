@@ -1,9 +1,10 @@
+
 'use client';
 
 import Link from 'next/link';
 import { useUser } from '@/firebase';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Loader2 } from 'lucide-react';
+import { ArrowRight, Loader2, Sparkles, Compass, Map } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function QuizPage() {
@@ -48,6 +49,37 @@ export default function QuizPage() {
             )}
           </CardContent>
         </Card>
+        
+        <section className="mt-16 md:mt-24">
+            <div className="text-center mb-12">
+                 <h2 className="text-3xl font-headline font-bold">Why Take the Quiz?</h2>
+                 <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">Our quiz is the first step towards a future you're excited about. Here's what you'll gain:</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div className="flex flex-col items-center text-center">
+                    <div className="p-4 bg-primary rounded-full mb-4">
+                        <Sparkles className="h-8 w-8 text-primary-foreground"/>
+                    </div>
+                    <h3 className="text-xl font-semibold font-headline">Discover Your Passions</h3>
+                    <p className="text-muted-foreground mt-2">Uncover hidden interests and strengths you might not have realized you have.</p>
+                </div>
+                 <div className="flex flex-col items-center text-center">
+                    <div className="p-4 bg-primary rounded-full mb-4">
+                        <Map className="h-8 w-8 text-primary-foreground"/>
+                    </div>
+                    <h3 className="text-xl font-semibold font-headline">Get a Personalized Roadmap</h3>
+                    <p className="text-muted-foreground mt-2">Receive AI-powered career suggestions that are tailored specifically to you.</p>
+                </div>
+                 <div className="flex flex-col items-center text-center">
+                    <div className="p-4 bg-primary rounded-full mb-4">
+                        <Compass className="h-8 w-8 text-primary-foreground"/>
+                    </div>
+                    <h3 className="text-xl font-semibold font-headline">Explore with Clarity</h3>
+                    <p className="text-muted-foreground mt-2">Gain a clear starting point for exploring careers, complete with detailed info and resources.</p>
+                </div>
+            </div>
+        </section>
+
       </div>
     </div>
   );
