@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -11,7 +12,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-export const RoadmapInputSchema = z.object({
+const RoadmapInputSchema = z.object({
   personalityTraits: z
     .string()
     .describe(
@@ -29,7 +30,7 @@ const CareerPathSchema = z.object({
   description: z.string().describe('A short, one-sentence description of the career path.'),
 });
 
-export const RoadmapOutputSchema = z.object({
+const RoadmapOutputSchema = z.object({
   careerPaths: z.array(CareerPathSchema).describe('An array of 3-5 recommended career paths based on the user\'s input.'),
 });
 export type RoadmapOutput = z.infer<typeof RoadmapOutputSchema>;
@@ -54,7 +55,7 @@ const prompt = ai.definePrompt({
   Respond with a JSON object containing a "careerPaths" array.`,
 });
 
-export const generateRoadmapFlow = ai.defineFlow(
+const generateRoadmapFlow = ai.defineFlow(
   {
     name: 'generateRoadmapFlow',
     inputSchema: RoadmapInputSchema,

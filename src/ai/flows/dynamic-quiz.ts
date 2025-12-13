@@ -11,9 +11,9 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import {
-  generateRoadmapFlow,
-  RoadmapInputSchema,
-  RoadmapOutputSchema,
+  generateRoadmap,
+  type RoadmapInput,
+  type RoadmapOutput,
 } from './personality-based-roadmap-generation';
 
 // Schema for a single message in the conversation
@@ -81,6 +81,19 @@ const SummarizeInputSchema = z.object({
   history: z.array(QuizMessageSchema),
 });
 
+// Define the input schema for the roadmap generation flow, which is what the summarizer will produce.
+const RoadmapInputZodSchema = z.object({
+  personalityTraits: z
+    .string()
+    .describe(
+      'A comma separated list of personality traits derived from the personality quiz.'
+    ),
+  interests: z.string().describe('A comma separated list of the student interests.'),
+  skills: z.string().describe('A comma separated list of the student skills.'),
+  learningStyle: z.string().describe('The preferred learning style of the student.'),
+});
+
+
 /**
  * Summarizes the quiz conversation and generates a career roadmap.
  */
@@ -88,7 +101,7 @@ export const summarizeQuizAndGenerateRoadmapFlow = ai.defineFlow(
   {
     name: 'summarizeQuizAndGenerateRoadmapFlow',
     inputSchema: SummarizeInputSchema,
-    outputSchema: RoadmapOutputSchema,
+    outputSchema: z.custom<RoadmapOutput>(),
   },
   async ({ history }) => {
     // Step 1: Summarize the conversation into the format needed by the roadmap generator.
@@ -103,7 +116,7 @@ Based on this conversation, extract the required information. Infer the learning
       prompt: summaryPrompt,
       model: 'googleai/gemini-2.5-flash',
       output: {
-        schema: RoadmapInputSchema,
+        schema: RoadmapInputZodSchema,
       },
     });
 
@@ -113,6 +126,6 @@ Based on this conversation, extract the required information. Infer the learning
     }
     
     // Step 2: Call the original roadmap generation flow with the summarized input.
-    return await generateRoadmapFlow(summarizedInput);
+    return await generateRoadmap(summarizedInput);
   }
 );
