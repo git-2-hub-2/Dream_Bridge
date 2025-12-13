@@ -193,7 +193,7 @@ export default function StartQuizPage() {
           <CardHeader>
              <Progress value={progress} className="mb-4" />
                 <CardTitle className="text-2xl font-headline">
-                  {`Question ${currentQuestionIndex + 1}/${totalSteps}: ${currentQuestion.question}`}
+                  {currentQuestion.question}
                 </CardTitle>
                 {currentQuestion.description && (
                   <CardDescription>
