@@ -70,7 +70,7 @@ Current Question Number: ${questionCount + 1}`;
       },
     });
 
-    return llmResponse.output() || { question: "An error occurred.", isFinalQuestion: true };
+    return llmResponse.output || { question: "An error occurred.", isFinalQuestion: true };
   }
 );
 
@@ -124,7 +124,7 @@ Based on this conversation, extract the required information. Infer the learning
       },
     });
 
-    const summarizedInput = summaryResponse.output();
+    const summarizedInput = summaryResponse.output;
     if (!summarizedInput) {
         throw new Error("Failed to summarize quiz answers.");
     }
