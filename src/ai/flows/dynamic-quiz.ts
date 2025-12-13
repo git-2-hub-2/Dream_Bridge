@@ -12,7 +12,6 @@ import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import {
   generateRoadmap,
-  type RoadmapInput,
   type RoadmapOutput,
 } from './personality-based-roadmap-generation';
 
@@ -41,7 +40,7 @@ export type QuizQuestion = z.infer<typeof QuizQuestionSchema>;
 /**
  * Generates the next question in a dynamic, conversational quiz.
  */
-export const dynamicQuizFlow = ai.defineFlow(
+const dynamicQuizFlow = ai.defineFlow(
   {
     name: 'dynamicQuizFlow',
     inputSchema: DynamicQuizInputSchema,
@@ -75,11 +74,16 @@ Current Question Number: ${questionCount + 1}`;
   }
 );
 
+export async function getNextQuizQuestion(input: DynamicQuizInput): Promise<QuizQuestion> {
+    return dynamicQuizFlow(input);
+}
+
 
 // Defines the input for the summarization flow
 const SummarizeInputSchema = z.object({
   history: z.array(QuizMessageSchema),
 });
+export type SummarizeInput = z.infer<typeof SummarizeInputSchema>;
 
 // Define the input schema for the roadmap generation flow, which is what the summarizer will produce.
 const RoadmapInputZodSchema = z.object({
@@ -97,7 +101,7 @@ const RoadmapInputZodSchema = z.object({
 /**
  * Summarizes the quiz conversation and generates a career roadmap.
  */
-export const summarizeQuizAndGenerateRoadmapFlow = ai.defineFlow(
+const summarizeQuizAndGenerateRoadmapFlow = ai.defineFlow(
   {
     name: 'summarizeQuizAndGenerateRoadmapFlow',
     inputSchema: SummarizeInputSchema,
@@ -129,3 +133,7 @@ Based on this conversation, extract the required information. Infer the learning
     return await generateRoadmap(summarizedInput);
   }
 );
+
+export async function summarizeAndGenerate(input: SummarizeInput): Promise<RoadmapOutput> {
+    return summarizeQuizAndGenerateRoadmapFlow(input);
+}

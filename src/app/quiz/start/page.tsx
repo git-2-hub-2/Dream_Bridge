@@ -4,9 +4,11 @@
 import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import {
-  dynamicQuizFlow,
-  summarizeQuizAndGenerateRoadmapFlow,
+  getNextQuizQuestion,
+  summarizeAndGenerate,
   type QuizQuestion,
+  type DynamicQuizInput,
+  type SummarizeInput,
 } from '@/ai/flows/dynamic-quiz';
 import {
   Card,
@@ -66,7 +68,7 @@ export default function StartQuizPage() {
     const fetchInitialQuestion = async () => {
       setIsLoading(true);
       try {
-        const initialQuestion = await dynamicQuizFlow({ history: [], questionCount: 0 });
+        const initialQuestion = await getNextQuizQuestion({ history: [], questionCount: 0 });
         setConversation([{ ...initialQuestion, role: 'model' }]);
       } catch (e: any) {
         setError(e.message || 'Failed to start the quiz. Please try again.');
@@ -106,7 +108,7 @@ export default function StartQuizPage() {
         if ((conversation[conversation.length-1] as DisplayableQuestion).isFinalQuestion) {
             // End of quiz, generate roadmap
             setIsSubmitting(true);
-            const roadmapResult = await summarizeQuizAndGenerateRoadmapFlow({ history });
+            const roadmapResult = await summarizeAndGenerate({ history });
 
             if (!roadmapResult || !roadmapResult.careerPaths || roadmapResult.careerPaths.length === 0) {
                 throw new Error("The AI model didn't return any career paths. Please try again.");
@@ -121,7 +123,7 @@ export default function StartQuizPage() {
 
         } else {
             // Fetch next question
-            const nextQuestion = await dynamicQuizFlow({ history, questionCount });
+            const nextQuestion = await getNextQuizQuestion({ history, questionCount });
             setConversation(prev => [...prev, { ...nextQuestion, role: 'model' }]);
         }
 
