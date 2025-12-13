@@ -76,12 +76,12 @@ export const quizQuestions: Record<string, QuizQuestion> = {
   },
    'q6': {
     id: 'q6',
-    question: 'Which scientific mystery would you rather solve?',
+    question: 'Which scientific subject excites you the most?',
     options: [
-      { text: 'How to cure a common disease', value: 'Medicine', category: 'interest' },
-      { text: 'The origins of the universe', value: 'Physics', category: 'interest' },
-      { text: 'How to reverse climate change', value: 'Environmental Science', category: 'interest' },
-      { text: 'Discovering a new species in the deep ocean', value: 'Biology', category: 'interest' },
+      { text: 'Understanding the human body and diseases.', value: 'Medicine', category: 'interest' },
+      { text: 'Exploring the fundamental laws of the universe.', value: 'Physics', category: 'interest' },
+      { text: 'Studying ecosystems and environmental impact.', value: 'Environmental Science', category: 'interest' },
+      { text: 'Investigating how living organisms work.', value: 'Biology', category: 'interest' },
     ],
   },
    'q7': {
@@ -128,12 +128,15 @@ export const quizQuestions: Record<string, QuizQuestion> = {
   },
   'q11': {
     id: 'q11',
-    question: 'What kind of story do you find most compelling?',
+    question: 'Which task sounds most appealing?',
+    description: 'Select up to two options.',
+    isMultiSelect: true,
     options: [
-      { text: 'A thrilling mystery with lots of clues', value: 'Problem-Solving', category: 'skill' },
-      { text: 'A deeply emotional human drama', value: 'Empathy', category: 'skill' },
-      { text: 'An epic fantasy with complex world-building', value: 'Creativity', category: 'skill' },
-      { text: 'A non-fiction account of a historical event', value: 'Research', category: 'skill' },
+      { text: 'Crafting a persuasive argument in a debate.', value: 'Persuasion', category: 'skill' },
+      { text: 'Carefully editing a document for errors.', value: 'Attention to Detail', category: 'skill' },
+      { text: 'Designing an eye-catching poster.', value: 'Visual Design', category: 'skill' },
+      { text: 'Writing a fictional story.', value: 'Creative Writing', category: 'skill' },
+      { text: 'Calculating a budget for an event.', value: 'Budgeting', category: 'skill' },
     ],
   },
    'q12': {
@@ -160,12 +163,13 @@ export const quizQuestions: Record<string, QuizQuestion> = {
   },
   'q14': {
     id: 'q14',
-    question: 'What role do you play in a team sport or group activity?',
+    question: 'Which school subject are you strongest in?',
     options: [
-      { text: 'The Captain: leading the strategy', value: 'Leadership', category: 'skill' },
-      { text: 'The Star Player: excelling at my specific role', value: 'Specialist', category: 'skill' },
-      { text: 'The Coach: motivating and training others', value: 'Coaching', category: 'interest' },
-      { text: 'The Analyst: studying the opponent\'s weaknesses', value: 'Strategy', category: 'skill' },
+      { text: 'Math or Physics', value: 'STEM', category: 'skill' },
+      { text: 'English or History', value: 'Humanities', category: 'skill' },
+      { text: 'Art or Music', value: 'Arts', category: 'skill' },
+      { text: 'Biology or Chemistry', value: 'Life Sciences', category: 'skill' },
+      { text: 'Physical Education or Health', value: 'Physical Education', category: 'skill' },
     ],
   },
    'q15': {
@@ -225,12 +229,14 @@ export const quizQuestions: Record<string, QuizQuestion> = {
   },
   'q20': {
     id: 'q20',
-    question: 'Finally, if you could have a superpower, which would it be?',
+    question: 'What kind of impact do you want to make?',
     options: [
-      { text: 'The ability to see the future', value: 'Strategic Thinker', category: 'personality' },
-      { text: 'The power to heal others', value: 'Healer', category: 'personality' },
-      { text: 'The ability to build anything you can imagine', value: 'Builder', category: 'personality' },
-      { text: 'The power to understand and speak any language', value: 'Communicator', category: 'personality' },
+      { text: 'Invent something new that changes the world.', value: 'Innovation', category: 'personality' },
+      { text: 'Help people one-on-one with their problems.', value: 'Helping Others', category: 'personality' },
+      { text: 'Create art or media that moves people emotionally.', value: 'Artistic Impact', category: 'personality' },
+      { text: 'Build a successful company and create jobs.', value: 'Economic Impact', category: 'personality' },
     ],
   },
 };
+
+    
