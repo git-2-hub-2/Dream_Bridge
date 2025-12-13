@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview A dynamic, conversational quiz for career path discovery.
@@ -55,6 +56,7 @@ Your task is to generate the *next* question to ask, based on the conversation h
 - The questions should be engaging and easy for a student to answer.
 - Your first question should be broad, like "What subjects in school do you enjoy the most, and which ones do you find challenging?"
 - Based on the user's answer, ask a follow-up question that digs deeper. For example, if they say they like 'Art', you could ask what kind of art they enjoy. If they like 'Science', ask what topics in science are most interesting.
+- **Important**: Ensure your questions explore a wide variety of domains beyond typical academic subjects. Ask about interests in areas like sports, creative arts, hands-on building, community service, government or public sector work, entrepreneurship, and technology.
 - Provide 4-6 multiple-choice options if it makes sense for the question, otherwise, expect a free-form text answer.
 - After you have asked around 5-7 questions and feel you have a good understanding of the user, set "isFinalQuestion" to true. Do not ask more than 7 questions.
 
