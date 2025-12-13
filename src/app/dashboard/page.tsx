@@ -143,21 +143,6 @@ export default function DashboardPage() {
             </CardContent>
           </Card>
           
-           {userSkillsCount > 0 && (
-             <Card>
-              <CardHeader>
-                <CardTitle className="text-lg flex items-center gap-2"><BrainCircuit className="h-5 w-5 text-primary"/> Your Top Skills</CardTitle>
-              </CardHeader>
-              <CardContent className="flex flex-wrap gap-2">
-                {userSkillsList.map((skill) => (
-                  <Badge key={skill} variant="secondary" className="text-sm">
-                    {skill}
-                  </Badge>
-                ))}
-              </CardContent>
-             </Card>
-           )}
-
           <Card>
             <CardHeader>
                 <CardTitle className="text-lg">Details</CardTitle>
@@ -201,7 +186,7 @@ export default function DashboardPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2"><BrainCircuit className="h-6 w-6 text-primary"/> Your Skills Analysis</CardTitle>
               <CardDescription>
-                {userSkillsCount > 0 ? `A visual representation of your strengths identified from the quiz.` : `Take the quiz to discover your top skills!`}
+                {userSkillsCount > 0 ? `A visual representation of your strengths identified from the quiz. The skills shown are: ${userSkillsList.join(", ")}.` : `Take the quiz to discover your top skills!`}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -281,4 +266,5 @@ export default function DashboardPage() {
   );
 }
 
+    
     
