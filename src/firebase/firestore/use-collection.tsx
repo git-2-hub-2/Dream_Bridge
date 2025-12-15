@@ -9,6 +9,7 @@ import {
   FirestoreError,
   QuerySnapshot,
   CollectionReference,
+  where
 } from 'firebase/firestore';
 import { errorEmitter } from '@/firebase/error-emitter';
 import { FirestorePermissionError } from '@/firebase/errors';
@@ -34,7 +35,14 @@ export interface InternalQuery extends Query<DocumentData> {
     path: {
       canonicalString(): string;
       toString(): string;
-    }
+    },
+     filters: {
+      field: {
+        canonicalString(): string;
+      },
+      op: string,
+      value: any
+    }[]
   }
 }
 
@@ -87,10 +95,15 @@ export function useCollection<T = any>(
       },
       (error: FirestoreError) => {
         // This logic extracts the path from either a ref or a query
-        const path: string =
-          memoizedTargetRefOrQuery.type === 'collection'
-            ? (memoizedTargetRefOrQuery as CollectionReference).path
-            : (memoizedTargetRefOrQuery as unknown as InternalQuery)._query.path.canonicalString()
+         const query = (memoizedTargetRefOrQuery as unknown as InternalQuery)._query;
+        let path: string = memoizedTargetRefOrQuery.type === 'collection' ? (memoizedTargetRefOrQuery as CollectionReference).path : query.path.canonicalString();
+        
+        // This is a hacky way to get the where clause to work for the error message
+        // It's not perfect, but it's better than nothing.
+        if (query && query.filters.length > 0) {
+            const filter = query.filters[0];
+            path += `?where=${filter.field.canonicalString()},${filter.op},${filter.value}`
+        }
 
         const contextualError = new FirestorePermissionError({
           operation: 'list',
