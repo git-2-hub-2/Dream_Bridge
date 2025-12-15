@@ -11,6 +11,7 @@ import { careerTreeData } from '@/lib/career-tree-data';
 
 export default function CareerPage() {
   const [searchTerm, setSearchTerm] = useState('');
+  const [showAll, setShowAll] = useState(false);
 
   const filteredData =
     searchTerm.trim() === ''
@@ -34,6 +35,8 @@ export default function CareerPage() {
               category.careers.length > 0 ||
               category.name.toLowerCase().includes(searchTerm.toLowerCase())
           );
+  
+  const domainsToShow = showAll ? filteredData : filteredData.slice(0, 6);
 
   return (
     <div className="container mx-auto py-12 px-4 md:px-6">
@@ -58,9 +61,9 @@ export default function CareerPage() {
         </div>
       </div>
 
-      {filteredData.length > 0 ? (
+      {domainsToShow.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {filteredData.map((category) => (
+          {domainsToShow.map((category) => (
             <Card key={category.name} className="flex flex-col">
               <CardContent className="p-4 flex flex-col items-center text-center">
                 <h2 className="font-semibold text-lg text-primary">{category.name}</h2>
@@ -86,6 +89,14 @@ export default function CareerPage() {
           <p className="text-muted-foreground">
             No domains found matching your search. Try a different term!
           </p>
+        </div>
+      )}
+
+      {!showAll && filteredData.length > 6 && (
+        <div className="text-center mt-12">
+            <Button onClick={() => setShowAll(true)} variant="outline">
+                View All Domains
+            </Button>
         </div>
       )}
     </div>
