@@ -22,11 +22,23 @@ export const careerTreeData = [
     },
     {
       name: 'Healthcare & Medicine',
-      careers: [],
+      careers: [
+        { title: 'Physician', slug: 'physician' },
+        { title: 'Surgeon', slug: 'surgeon' },
+        { title: 'Nurse', slug: 'nurse' },
+        { title: 'Pharmacist', slug: 'pharmacist' },
+        { title: 'Psychologist', slug: 'psychologist' },
+      ],
     },
     {
       name: 'Education & Training',
-      careers: [],
+      careers: [
+        { title: 'School Teacher', slug: 'school-teacher' },
+        { title: 'University Professor', slug: 'university-professor' },
+        { title: 'Corporate Trainer', slug: 'corporate-trainer' },
+        { title: 'Instructional Designer', slug: 'instructional-designer' },
+        { title: 'Education Consultant', slug: 'education-consultant' },
+      ],
     },
     {
       name: 'Arts, Media & Communication',

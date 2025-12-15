@@ -207,6 +207,158 @@ const careerData: Record<string, any> = {
     exams: ['FINRA licenses like the Series 7 and Series 63 are often required.'],
     keySkills: ['Financial Modeling', 'Valuation', 'Negotiation', 'High Stamina'],
   },
+    'physician': {
+    title: 'Physician',
+    heroImageId: 'feature-community',
+    description: 'Physicians diagnose and treat injuries or illnesses. They examine patients; take medical histories; prescribe medications; and order, perform, and interpret diagnostic tests.',
+    stats: [
+      { icon: DollarSign, label: 'Average Salary', value: '$208,000+ / year' },
+      { icon: BarChart, label: 'Job Growth', value: '3% (As fast as average)' },
+    ],
+    groundReality: 'Being a physician is a demanding but rewarding career. It involves long hours, continuous learning, and a deep commitment to patient care. The work can be emotionally challenging but offers the opportunity to make a significant impact on people\'s lives.',
+    resources: [
+      { title: 'American Medical Association (AMA)', link: '#' },
+      { title: 'Khan Academy - MCAT', link: '#' },
+    ],
+    exams: ['MCAT (Medical College Admission Test) is required for medical school. USMLE (United States Medical Licensing Examination) is required for licensure.'],
+    keySkills: ['Empathy', 'Problem-Solving', 'Communication', 'Medical Knowledge'],
+  },
+  'surgeon': {
+    title: 'Surgeon',
+    heroImageId: 'feature-community',
+    description: 'Surgeons treat injuries, diseases, and deformities through operations. Using a variety of instruments, a surgeon corrects physical deformities, repairs bone and tissue after injuries, or performs preventive surgeries on patients.',
+    stats: [
+      { icon: DollarSign, label: 'Average Salary', value: '$208,000+ / year' },
+      { icon: BarChart, label: 'Job Growth', value: '3% (As fast as average)' },
+    ],
+    groundReality: 'The life of a surgeon is high-stakes and requires precision, stamina, and the ability to work well under pressure. It involves long, complex procedures and a commitment to lifelong learning to keep up with new technologies and techniques.',
+    resources: [
+      { title: 'American College of Surgeons', link: '#' },
+    ],
+    exams: ['Requires successful completion of medical school and a multi-year surgical residency program.'],
+    keySkills: ['Manual Dexterity', 'Decision-Making', 'Teamwork', 'Attention to Detail'],
+  },
+  'nurse': {
+    title: 'Nurse',
+    heroImageId: 'feature-community',
+    description: 'Registered nurses (RNs) provide and coordinate patient care, educate patients and the public about various health conditions, and provide advice and emotional support to patients and their families.',
+    stats: [
+      { icon: DollarSign, label: 'Average Salary', value: '$77,600 / year' },
+      { icon: BarChart, label: 'Job Growth', value: '6% (Faster than average)' },
+    ],
+    groundReality: 'Nursing is a fast-paced, challenging, and deeply rewarding profession. Nurses are on the front lines of patient care, often working long shifts and making critical decisions. It requires compassion, resilience, and excellent communication skills.',
+    resources: [
+      { title: 'American Nurses Association', link: '#' },
+    ],
+    exams: ['NCLEX-RN exam is required for licensure as a registered nurse.'],
+    keySkills: ['Compassion', 'Stamina', 'Communication', 'Clinical Skills'],
+  },
+  'pharmacist': {
+    title: 'Pharmacist',
+    heroImageId: 'feature-community',
+    description: 'Pharmacists dispense prescription medications to patients and offer expertise in the safe use of prescriptions. They also may conduct health and wellness screenings, provide immunizations, and oversee the medications given to patients.',
+    stats: [
+      { icon: DollarSign, label: 'Average Salary', value: '$128,710 / year' },
+      { icon: BarChart, label: 'Job Growth', value: '2% (Slower than average)' },
+    ],
+    groundReality: 'Pharmacists play a critical role in healthcare. The job requires meticulous attention to detail to ensure patient safety, as well as strong communication skills to counsel patients on their medications. They work in a variety of settings, from retail pharmacies to hospitals.',
+    resources: [
+      { title: 'American Pharmacists Association', link: '#' },
+    ],
+    exams: ['NAPLEX (North American Pharmacist Licensure Exam) is required for licensure.'],
+    keySkills: ['Attention to Detail', 'Medical Knowledge', 'Communication', 'Integrity'],
+  },
+  'psychologist': {
+    title: 'Psychologist',
+    heroImageId: 'feature-community',
+    description: 'Psychologists study cognitive, emotional, and social processes and behavior by observing, interpreting, and recording how individuals relate to one another and to their environments.',
+    stats: [
+      { icon: DollarSign, label: 'Average Salary', value: '$82,180 / year' },
+      { icon: BarChart, label: 'Job Growth', value: '6% (Faster than average)' },
+    ],
+    groundReality: 'A career in psychology can be emotionally demanding but also incredibly rewarding. It involves deep listening, empathy, and applying scientific principles to help people with their mental health. It typically requires advanced education (a Master\'s or Doctorate).',
+    resources: [
+      { title: 'American Psychological Association', link: '#' },
+    ],
+    exams: ['Graduate Record Examinations (GRE) for graduate school. Examination for Professional Practice in Psychology (EPPP) for licensure.'],
+    keySkills: ['Empathy', 'Listening', 'Analytical Skills', 'Patience'],
+  },
+  'school-teacher': {
+    title: 'School Teacher',
+    heroImageId: 'hero',
+    description: 'Teachers instruct students in a wide variety of academic and non-academic subjects. They prepare lesson plans, grade assignments, and work with students to help them succeed.',
+    stats: [
+      { icon: DollarSign, label: 'Average Salary', value: '$61,000 / year' },
+      { icon: BarChart, label: 'Job Growth', value: '4-5% (As fast as average)' },
+    ],
+    groundReality: 'Teaching is a vocation that requires passion, patience, and a genuine love for learning. It involves much more than just the time spent in the classroom, including lesson planning, grading, and communicating with parents.',
+    resources: [
+      { title: 'National Education Association', link: '#' },
+      { title: 'Edutopia', link: '#' },
+    ],
+    exams: ['State-specific teaching certification exams (e.g., Praxis series) are required.'],
+    keySkills: ['Patience', 'Communication', 'Organization', 'Subject-Matter Expertise'],
+  },
+  'university-professor': {
+    title: 'University Professor',
+    heroImageId: 'hero',
+    description: 'University professors teach academic subjects to undergraduate and graduate students. They also conduct research and publish scholarly papers and books.',
+    stats: [
+      { icon: DollarSign, label: 'Average Salary', value: '$80,000+ / year' },
+      { icon: BarChart, label: 'Job Growth', value: '8% (Faster than average)' },
+    ],
+    groundReality: 'The life of a professor is a balance between teaching, research, and service to their institution. It requires a deep passion for a specific subject and the drive to contribute new knowledge to the field. A PhD is typically required.',
+    resources: [
+      { title: 'The Chronicle of Higher Education', link: '#' },
+    ],
+    exams: ['Graduate Record Examinations (GRE) for PhD programs.'],
+    keySkills: ['Research', 'Public Speaking', 'Writing', 'Mentoring'],
+  },
+  'corporate-trainer': {
+    title: 'Corporate Trainer',
+    heroImageId: 'about-hero',
+    description: 'Corporate trainers are responsible for teaching skills and knowledge to employees. They create training programs, materials, and lead workshops to improve performance and productivity.',
+    stats: [
+      { icon: DollarSign, label: 'Average Salary', value: '$62,000 / year' },
+      { icon: BarChart, label: 'Job Growth', value: '7% (Faster than average)' },
+    ],
+    groundReality: 'This role is about adult education in a business context. It requires excellent presentation and communication skills, as well as the ability to design engaging and effective learning experiences. Trainers often travel and work with diverse groups of people.',
+    resources: [
+      { title: 'Association for Talent Development (ATD)', link: '#' },
+    ],
+    exams: ['Certifications like CPTD (Certified Professional in Talent Development) are valued.'],
+    keySkills: ['Presentation Skills', 'Instructional Design', 'Communication', 'Adaptability'],
+  },
+  'instructional-designer': {
+    title: 'Instructional Designer',
+    heroImageId: 'about-hero',
+    description: 'Instructional designers create learning experiences and materials. They work with subject matter experts to design effective and engaging courses, videos, and other educational content.',
+    stats: [
+      { icon: DollarSign, label: 'Average Salary', value: '$75,000 / year' },
+      { icon: BarChart, label: 'Job Growth', value: '7% (Faster than average)' },
+    ],
+    groundReality: 'This is a creative and analytical role that blends education theory with technology. It involves a lot of project management, writing, and using various software tools to build learning modules. It\'s a key role in both education and corporate training.',
+    resources: [
+      { title: 'eLearning Heroes (Articulate)', link: '#' },
+    ],
+    exams: ['Various certifications in specific eLearning software or instructional design methodologies are common.'],
+    keySkills: ['Instructional Design', 'Project Management', 'Writing', 'Technology'],
+  },
+  'education-consultant': {
+    title: 'Education Consultant',
+    heroImageId: 'about-hero',
+    description: 'Education consultants provide advice and guidance to schools, districts, and other educational organizations to help them improve their performance and educational outcomes.',
+    stats: [
+      { icon: DollarSign, label: 'Average Salary', value: '$70,000+ / year' },
+      { icon: BarChart, label: 'Job Growth', value: 'Varies by specialty' },
+    ],
+    groundReality: 'Consultants are expert problem-solvers. This role often requires significant experience in the education field. It involves analyzing data, identifying challenges, and presenting strategic solutions to school leaders. Travel is often a component of the job.',
+    resources: [
+      { title: 'ASCD (formerly the Association for Supervision and Curriculum Development)', link: '#' },
+    ],
+    exams: ['No single exam; extensive experience and often advanced degrees (Master\'s or Doctorate) are required.'],
+    keySkills: ['Problem-Solving', 'Data Analysis', 'Communication', 'Educational Expertise'],
+  },
 };
 
 const getCareerData = (slug: string) => {

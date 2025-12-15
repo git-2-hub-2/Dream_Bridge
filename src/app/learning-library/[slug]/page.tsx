@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import {
   Card,
@@ -18,7 +19,7 @@ const careerResources: Record<string, any> = {
         type: 'Playlist',
         icon: Video,
         description: 'A comprehensive playlist from freeCodeCamp covering the fundamentals of Python.',
-        link: 'https://www.youtube.com/playlist?list=PLWKjhJtqVAbnqBxcdjVGgT3uVR10CQv7V',
+        link: 'https://www.youtube.com/results?search_query=Python+for+Everybody',
       },
       {
         title: 'Harvard CS50: Introduction to Computer Science',
