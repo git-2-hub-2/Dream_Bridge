@@ -1,3 +1,6 @@
+
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -5,6 +8,8 @@ import { Badge } from '@/components/ui/badge';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ChevronLeft } from 'lucide-react';
 import { format } from 'date-fns';
+import { useEffect, useState } from 'react';
+
 
 const getPostData = (slug: string) => {
   const posts = [
@@ -73,10 +78,20 @@ const getPostData = (slug: string) => {
   return { post, image, authorImage };
 };
 
-const formatDate = (dateString: string) => {
-    // Add a time to the date string to ensure it's parsed in a consistent timezone
-    return format(new Date(dateString), 'MMMM d, yyyy');
-}
+// A component to safely format dates on the client
+const ClientFormattedDate = ({ dateString }: { dateString: string }) => {
+  const [formattedDate, setFormattedDate] = useState('');
+
+  useEffect(() => {
+    // Parsing with a time ensures it's interpreted consistently across timezones
+    const date = new Date(dateString + 'T00:00:00');
+    setFormattedDate(format(date, 'MMMM d, yyyy'));
+  }, [dateString]);
+
+  // Render a placeholder or nothing until the client-side formatting is done
+  return <>{formattedDate || '...'}</>;
+};
+
 
 export default function BlogPostPage({ params }: { params: { slug: string } }) {
   const { post, image, authorImage } = getPostData(params.slug);
@@ -131,7 +146,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             <div>
               <p className="font-semibold">{post.author}</p>
               <p className="text-sm text-muted-foreground">
-                {post.authorRole} &middot; {formatDate(post.date)}
+                {post.authorRole} &middot; <ClientFormattedDate dateString={post.date} />
               </p>
             </div>
           </div>

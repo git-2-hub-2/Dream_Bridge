@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -59,6 +59,20 @@ const blogPosts = [
   },
 ];
 
+// A component to safely format dates on the client
+const ClientFormattedDate = ({ dateString }: { dateString: string }) => {
+  const [formattedDate, setFormattedDate] = useState('');
+
+  useEffect(() => {
+    // Parsing with a time ensures it's interpreted consistently across timezones
+    const date = new Date(dateString + 'T00:00:00');
+    setFormattedDate(format(date, 'MMMM d, yyyy'));
+  }, [dateString]);
+
+  // Render a placeholder or nothing until the client-side formatting is done
+  return <>{formattedDate || '...'}</>;
+};
+
 export default function BlogPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [sortOption, setSortOption] = useState('latest');
@@ -80,11 +94,6 @@ export default function BlogPage() {
       }
     });
   }, [searchTerm, sortOption]);
-
-  const formatDate = (dateString: string) => {
-    // Add a time to the date string to ensure it's parsed in a consistent timezone
-    return format(new Date(dateString), 'MMMM d, yyyy');
-  }
 
   return (
     <div className="container mx-auto py-12 px-4 md:px-6">
@@ -172,7 +181,9 @@ export default function BlogPage() {
                   </Avatar>
                   <div className="text-sm">
                     <p className="font-semibold">{post.author}</p>
-                    <p className="text-muted-foreground">{formatDate(post.date)}</p>
+                    <p className="text-muted-foreground">
+                       <ClientFormattedDate dateString={post.date} />
+                    </p>
                   </div>
                   <Link
                     href={`/blog/${post.slug}`}
