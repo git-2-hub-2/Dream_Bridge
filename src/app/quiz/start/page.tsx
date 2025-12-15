@@ -20,7 +20,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { generateRoadmap, type RoadmapInput } from '@/ai/flows/personality-based-roadmap-generation';
 import { useUser } from '@/firebase';
 import { Loader2 } from 'lucide-react';
-import { quizQuestions, type QuizQuestion, type QuizOption } from '@/lib/quiz-data';
+import { quizQuestions, type QuizQuestion, type QuizOption, totalQuestions } from '@/lib/quiz-data';
 
 type Answer = {
   questionId: string;
@@ -29,9 +29,9 @@ type Answer = {
 };
 
 export default function StartQuizPage() {
-  const [currentQuestionId, setCurrentQuestionId] = useState<string>('q1');
+  const [currentQuestionId, setCurrentQuestionId] = useState<string>('interest_q1');
   const [answers, setAnswers] = useState<Answer[]>([]);
-  const [path, setPath] = useState<string[]>(['q1']); // To track the user's path for 'previous' functionality
+  const [path, setPath] = useState<string[]>(['interest_q1']); // To track the user's path for 'previous' functionality
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -86,7 +86,7 @@ export default function StartQuizPage() {
     const determiningAnswer = currentAnswersForQuestion[0];
     const selectedOption = currentQuestion.options.find(o => o.value === determiningAnswer.value);
     
-    const nextQuestionId = selectedOption?.nextQuestionId;
+    const nextQuestionId = selectedOption?.nextQuestionId || currentQuestion.options[0]?.nextQuestionId;
 
     if (nextQuestionId && quizQuestions[nextQuestionId]) {
         setPath(prev => [...prev, nextQuestionId]);
@@ -111,7 +111,7 @@ export default function StartQuizPage() {
   const handleSubmit = async () => {
     setIsLoading(true);
     
-    const organizedAnswers: Record<QuizOption['category'], string[]> = {
+    const organizedAnswers: Record<string, string[]> = {
         interest: [],
         skill: [],
         personality: [],
@@ -119,7 +119,10 @@ export default function StartQuizPage() {
     };
 
     answers.forEach(answer => {
-        if(organizedAnswers[answer.category]) {
+        if(answer.category) {
+            if(!organizedAnswers[answer.category]) {
+                organizedAnswers[answer.category] = [];
+            }
             organizedAnswers[answer.category].push(answer.value);
         }
     });
@@ -128,7 +131,7 @@ export default function StartQuizPage() {
       personalityTraits: [...new Set(organizedAnswers.personality)].join(', '),
       interests: [...new Set(organizedAnswers.interest)].join(', '),
       skills: [...new Set(organizedAnswers.skill)].join(', '),
-      learningStyle: organizedAnswers.learningStyle[0] || 'Visual',
+      learningStyle: organizedAnswers.learningStyle?.[0] || 'Visual',
     };
 
     try {
@@ -188,7 +191,7 @@ export default function StartQuizPage() {
       )
   }
 
-  const progressPercentage = Math.min(((path.length) / 20) * 100, 100);
+  const progressPercentage = Math.min(((path.length) / totalQuestions) * 100, 100);
   
   return (
     <div className="py-12 md:py-20">
