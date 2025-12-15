@@ -8,6 +8,12 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Search } from 'lucide-react';
 import { careerTreeData } from '@/lib/career-tree-data';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
 
 export default function CareerPage() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -21,9 +27,10 @@ export default function CareerPage() {
             const filteredCareers = category.careers.filter((career) =>
               career.title.toLowerCase().includes(searchTerm.toLowerCase())
             );
-            // Also check if the category name itself matches
-            if (category.name.toLowerCase().includes(searchTerm.toLowerCase())) {
-              return category; // Include the whole category if the name matches
+            if (
+              category.name.toLowerCase().includes(searchTerm.toLowerCase())
+            ) {
+              return category;
             }
             return {
               ...category,
@@ -35,7 +42,7 @@ export default function CareerPage() {
               category.careers.length > 0 ||
               category.name.toLowerCase().includes(searchTerm.toLowerCase())
           );
-  
+
   const domainsToShow = showAll ? filteredData : filteredData.slice(0, 8);
 
   return (
@@ -62,27 +69,33 @@ export default function CareerPage() {
       </div>
 
       {domainsToShow.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {domainsToShow.map((category) => (
-            <Card key={category.name} className="flex flex-col">
-              <CardContent className="p-4 flex flex-col items-center text-center">
-                <h2 className="font-semibold text-lg text-primary">{category.name}</h2>
-                {category.careers.length > 0 ? (
-                  <div className="mt-4 w-full space-y-2">
-                    {category.careers.map((career) => (
-                      <Button asChild variant="link" key={career.slug} className="block w-full">
-                        <Link href={`/careers/${career.slug}`}>
-                          {career.title}
-                        </Link>
-                      </Button>
-                    ))}
-                  </div>
-                ) : (
-                    <p className="text-sm text-muted-foreground mt-2">More careers coming soon.</p>
-                )}
-              </CardContent>
-            </Card>
-          ))}
+        <div className="max-w-4xl mx-auto">
+          <Accordion type="single" collapsible className="w-full">
+            {domainsToShow.map((category) => (
+              <AccordionItem value={category.name} key={category.name}>
+                <AccordionTrigger className="text-xl font-semibold text-primary hover:no-underline">
+                  {category.name}
+                </AccordionTrigger>
+                <AccordionContent>
+                  {category.careers.length > 0 ? (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
+                      {category.careers.map((career) => (
+                         <Button asChild variant="link" key={career.slug} className="justify-start">
+                            <Link href={`/careers/${career.slug}`}>
+                                {career.title}
+                            </Link>
+                         </Button>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-sm text-muted-foreground px-4 py-2">
+                      Careers for this domain will be added soon.
+                    </p>
+                  )}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </div>
       ) : (
         <div className="text-center col-span-full py-12">
@@ -94,9 +107,9 @@ export default function CareerPage() {
 
       {!showAll && filteredData.length > 8 && (
         <div className="text-center mt-12">
-            <Button onClick={() => setShowAll(true)} variant="outline">
-                View All Domains
-            </Button>
+          <Button onClick={() => setShowAll(true)} variant="outline">
+            View All Domains
+          </Button>
         </div>
       )}
     </div>
