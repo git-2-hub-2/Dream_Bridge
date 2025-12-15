@@ -52,5 +52,17 @@ export const careerTreeData = [
       name: 'Social Work & Nonprofit Sector',
       careers: [],
     },
+    {
+        name: 'Transportation & Logistics',
+        careers: []
+    },
+    {
+        name: 'Energy & Utilities',
+        careers: []
+    },
+    {
+        name: 'Fashion & Design',
+        careers: []
+    }
   ];
   

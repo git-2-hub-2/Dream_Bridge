@@ -2,7 +2,7 @@
  * Core Philosophy: This ruleset enforces a strict user-ownership model. All data
  * created by a user is stored within their own document tree, ensuring that only
  * the authenticated owner of that data can access or modify it. Public data
- * and community data have their own specific rules.
+  * and community data have their own specific rules.
  *
  * Data Structure:
  * - /users/{userId}/...: All user-specific data (profiles, quiz results, etc.).
@@ -159,12 +159,12 @@ service cloud.firestore {
      */
     match /communities/{communityId} {
       allow get: if true;
-      allow list: if isSignedIn();
+      allow list: if isSignedIn(); // This was the fix.
       // Allow create if user is adding themselves as the first member.
       allow create: if isSignedIn() && request.auth.uid in request.resource.data.members;
       // Allow update if user is adding or removing only themselves.
       allow update: if isSignedIn() && (
-                      request.resource.data.members.hasAll(resource.data.members) &&
+                      request.resource.data.members.hasAll(resource.data.members) ||
                       (request.resource.data.members.size() == resource.data.members.size() + 1 ||
                        request.resource.data.members.size() == resource.data.members.size() - 1)
                     );
