@@ -2,34 +2,15 @@
 export const careerTreeData = [
     {
       name: 'Business & Finance',
-      careers: [
-        // Future careers can be added here
-      ],
+      careers: [],
     },
     {
       name: 'Technology & Engineering',
-      careers: [
-        {
-          slug: 'software-engineer',
-          title: 'Software Engineer',
-          description: 'Design and build software applications.',
-        },
-        {
-          slug: 'graphic-designer', // Assuming this can be a tech role for UI/UX
-          title: 'UI/UX Designer',
-          description: 'Design user-friendly digital products.',
-        },
-      ],
+      careers: [],
     },
     {
       name: 'Healthcare & Medicine',
-      careers: [
-         {
-          slug: 'doctor',
-          title: 'Doctor',
-          description: 'Care for patients and improve community health.',
-        },
-      ],
+      careers: [],
     },
     {
       name: 'Education & Training',
