@@ -64,7 +64,7 @@ export default function QuizSectionsPage() {
                 <CardDescription>{section.description}</CardDescription>
               </CardContent>
               <CardFooter className="justify-center">
-                <Button asChild>
+                <Button asChild className="shadow-md hover:shadow-lg hover:shadow-primary/50 transition-all duration-300">
                   <Link href={section.href}>
                     Start the quiz{' '}
                     <ArrowRight className="ml-2 h-4 w-4" />
