@@ -9,7 +9,7 @@ import {
   CardFooter
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { DollarSign, BarChart, BookOpen, User, Star } from 'lucide-react';
+import { DollarSign, BarChart, BookOpen, User, Star, Briefcase } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const careerData: Record<string, any> = {
@@ -20,6 +20,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '12,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '22% (Much faster than average)' },
+      { icon: Briefcase, label: 'Job Availability', value: 'High (Est. 50,000+/year)' },
     ],
     groundReality: 'While often seen as a purely technical role, software engineering is highly collaborative, involving teamwork, problem-solving, and constant learning. Days can be spent coding, but also in meetings, planning sessions, and debugging complex issues with a team.',
     resources: [
@@ -37,6 +38,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '12,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '22% (Much faster than average)' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Very High (Est. 80,000+/year)' },
     ],
     groundReality: 'A developer\'s role can vary greatly, from building mobile apps to enterprise software. The core is problem-solving through code, often working in agile teams to deliver features and fix bugs.',
     resources: [
@@ -54,6 +56,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '14,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '36% (Much faster than average)' },
+      { icon: Briefcase, label: 'Job Availability', value: 'High (Est. 20,000+/year)' },
     ],
     groundReality: 'Data scientists spend their time cleaning and manipulating data, building predictive models, and communicating their findings to stakeholders. It requires a blend of technical skill and business acumen.',
     resources: [
@@ -70,6 +73,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '10,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '33% (Much faster than average)' },
+      { icon: Briefcase, label: 'Job Availability', value: 'High (Est. 15,000+/year)' },
     ],
     groundReality: 'This role is about staying one step ahead of attackers. It involves a lot of analysis, monitoring logs, and implementing security measures. The field is constantly evolving, requiring continuous learning.',
     resources: [
@@ -86,6 +90,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '7,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '4% (As fast as average)' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Est. 10,000+/year)' },
     ],
     groundReality: 'Work can range from designing a small component to overseeing the manufacturing of a large machine. It involves a lot of physics, mathematics, and hands-on problem-solving with tools like CAD software.',
     resources: [
@@ -102,6 +107,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '6,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '2% (Slower than average)' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Est. 8,000+/year)' },
     ],
     groundReality: 'Civil engineers often split their time between an office, where they design projects, and the construction site, where they oversee the work. It\'s a role with a tangible impact on the world around us.',
     resources: [
@@ -118,6 +124,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '5,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '3% (Slower than average)' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Est. 7,000+/year)' },
     ],
     groundReality: 'A graphic designer\'s life is a balance of creativity and client feedback. It involves understanding client needs, iterating on designs, and meeting deadlines. It\'s not just about making things look pretty; it\'s about visual problem-solving.',
     resources: [
@@ -135,6 +142,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '8,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '5% (As fast as average)' },
+      { icon: Briefcase, label: 'Job Availability', value: 'High (Est. 12,000+/year)' },
     ],
     groundReality: 'A financial analyst\'s day is filled with data. It involves reading financial statements, analyzing market trends, and building complex models in Excel. Strong analytical skills and attention to detail are crucial.',
     resources: [
@@ -151,6 +159,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '7,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '4% (As fast as average)' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Very High (Est. 60,000+/year)' },
     ],
     groundReality: 'Being an accountant is more than just crunching numbers. It involves understanding complex financial regulations, advising clients on financial strategies, and maintaining a high level of integrity.',
     resources: [
@@ -167,6 +176,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '11,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '11% (Much faster than average)' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Est. 9,000+/year)' },
     ],
     groundReality: 'Life as a consultant is project-based and often involves travel. It requires excellent problem-solving, communication, and presentation skills to effectively convey recommendations to clients.',
     resources: [
@@ -183,6 +193,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '10,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '6% (Faster than average)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Est. 8,000+/year)' },
     ],
     groundReality: 'HR is about people. A typical day involves handling employee relations, managing recruitment processes, and ensuring the company complies with labor laws. Strong interpersonal and conflict-resolution skills are essential.',
     resources: [
@@ -199,6 +210,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '15,00,000+ Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '4% (As fast as average)' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Low (Est. 2,000+/year)' },
     ],
     groundReality: 'Investment banking is known for its demanding, high-pressure environment with long hours. It requires exceptional analytical, quantitative, and sales skills. The work is challenging but can be financially rewarding.',
     resources: [
@@ -215,6 +227,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '18,00,000+ Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '3% (As fast as average)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'High (Est. 25,000+/year)' },
     ],
     groundReality: 'Being a physician is a demanding but rewarding career. It involves long hours, continuous learning, and a deep commitment to patient care. The work can be emotionally challenging but offers the opportunity to make a significant impact on people\'s lives.',
     resources: [
@@ -231,6 +244,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '25,00,000+ Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '3% (As fast as average)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Est. 5,000+/year)' },
     ],
     groundReality: 'The life of a surgeon is high-stakes and requires precision, stamina, and the ability to work well under pressure. It involves long, complex procedures and a commitment to lifelong learning to keep up with new technologies and techniques.',
     resources: [
@@ -246,6 +260,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '4,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '6% (Faster than average)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Very High (Est. 100,000+/year)' },
     ],
     groundReality: 'Nursing is a fast-paced, challenging, and deeply rewarding profession. Nurses are on the front lines of patient care, often working long shifts and making critical decisions. It requires compassion, resilience, and excellent communication skills.',
     resources: [
@@ -261,6 +276,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '4,50,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '2% (Slower than average)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Est. 10,000+/year)' },
     ],
     groundReality: 'Pharmacists play a critical role in healthcare. The job requires meticulous attention to detail to ensure patient safety, as well as strong communication skills to counsel patients on their medications. They work in a variety of settings, from retail pharmacies to hospitals.',
     resources: [
@@ -276,6 +292,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '7,50,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '6% (Faster than average)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Est. 6,000+/year)' },
     ],
     groundReality: 'A career in psychology can be emotionally demanding but also incredibly rewarding. It involves deep listening, empathy, and applying scientific principles to help people with their mental health. It typically requires advanced education (a Master\'s or Doctorate).',
     resources: [
@@ -291,6 +308,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '6,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '4-5% (As fast as average)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Very High (Est. 150,000+/year)' },
     ],
     groundReality: 'Teaching is a vocation that requires passion, patience, and a genuine love for learning. It involves much more than just the time spent in the classroom, including lesson planning, grading, and communicating with parents.',
     resources: [
@@ -307,6 +325,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '9,00,000+ Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '8% (Faster than average)' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Est. 10,000+/year)' },
     ],
     groundReality: 'The life of a professor is a balance between teaching, research, and service to their institution. It requires a deep passion for a specific subject and the drive to contribute new knowledge to the field. A PhD is typically required.',
     resources: [
@@ -322,6 +341,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '6,50,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '7% (Faster than average)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Est. 5,000+/year)' },
     ],
     groundReality: 'This role is about adult education in a business context. It requires excellent presentation and communication skills, as well as the ability to design engaging and effective learning experiences. Trainers often travel and work with diverse groups of people.',
     resources: [
@@ -337,6 +357,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '7,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '7% (Faster than average)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Est. 4,000+/year)' },
     ],
     groundReality: 'This is a creative and analytical role that blends education theory with technology. It involves a lot of project management, writing, and using various software tools to build learning modules. It\'s a key role in both education and corporate training.',
     resources: [
@@ -352,6 +373,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '8,00,000+ Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies by specialty' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Low (Est. 1,000+/year)' },
     ],
     groundReality: 'Consultants are expert problem-solvers. This role often requires significant experience in the education field. It involves analyzing data, identifying challenges, and presenting strategic solutions to school leaders. Travel is often a component of the job.',
     resources: [
@@ -367,6 +389,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '4,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '-9% (Decline)' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Low (Est. 2,000+/year)' },
     ],
     groundReality: 'Journalism is a fast-paced field that requires strong writing skills, curiosity, and a commitment to truth. It can involve tight deadlines and irregular hours.',
     resources: [{ title: 'Society of Professional Journalists', link: '#' }],
@@ -380,6 +403,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: 'Varies Widely' },
       { icon: BarChart, label: 'Job Growth', value: '5% (As fast as average)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Very Low (Project-based)' },
     ],
     groundReality: 'This is a highly competitive field requiring resilience, as rejection is common. It involves auditions, rehearsals, and networking.',
     resources: [{ title: 'Actors\' Equity Association', link: '#' }],
@@ -393,6 +417,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '6,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '10% (Faster than average)' },
+      { icon: Briefcase, label: 'Job Availability', value: 'High (Est. 20,000+/year)' },
     ],
     groundReality: 'This role blends creativity with data analysis to understand customers and market trends. It\'s a dynamic field with many specializations like digital marketing, content marketing, and SEO.',
     resources: [{ title: 'American Marketing Association', link: '#' }],
@@ -406,6 +431,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: 'Varies Widely' },
       { icon: BarChart, label: 'Job Growth', value: 'High Growth' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Very High (Freelance/Gig)' },
     ],
     groundReality: 'Being a successful content creator requires consistency, creativity, and an understanding of your audience. It often involves being a writer, editor, marketer, and community manager all at once.',
     resources: [{ title: 'YouTube Creator Academy', link: '#' }],
@@ -419,6 +445,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '10,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '4% (As fast as average)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Est. 15,000+/year)' },
     ],
     groundReality: 'The legal profession is demanding, requiring long hours of research, writing, and client interaction. It requires strong analytical and communication skills.',
     resources: [{ title: 'American Bar Association', link: '#' }],
@@ -432,6 +459,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '20,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '1% (Little or no change)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Very Low (Requires experience)' },
     ],
     groundReality: 'Becoming a judge is a long-term career path that typically requires extensive experience as a lawyer. It demands impartiality, deep legal knowledge, and strong decision-making skills.',
     resources: [{ title: 'National Center for State Courts', link: '#' }],
@@ -445,6 +473,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '6,50,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '6% (Faster than average)' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Low (Est. 2,000+/year)' },
     ],
     groundReality: 'This role involves a great deal of research, writing, and data analysis. Policy analysts work in government agencies, think tanks, and non-profit organizations.',
     resources: [{ title: 'Association for Public Policy Analysis and Management', link: '#' }],
@@ -458,6 +487,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: 'Varies by country and rank' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Very Low (Highly competitive)' },
     ],
     groundReality: 'A career as a diplomat involves extensive travel, cross-cultural communication, and a deep understanding of international politics. It\'s a highly competitive field.',
     resources: [{ title: 'U.S. Department of State Careers', link: '#' }],
@@ -471,6 +501,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '9,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Varies by dept.)' },
     ],
     groundReality: 'This role requires strong leadership and management skills to navigate the complexities of public service. It involves budgeting, planning, and managing personnel.',
     resources: [{ title: 'American Society for Public Administration', link: '#' }],
@@ -484,6 +515,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '9,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies by field' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Moderate (grant-dependent)' },
     ],
     groundReality: 'This career is driven by curiosity and requires patience, as research can be a long and often frustrating process. It involves writing grant proposals, publishing papers, and collaborating with other scientists.',
     resources: [{ title: 'National Science Foundation', link: '#' }],
@@ -497,6 +529,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '6,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '5% (As fast as average)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Est. 4,000+/year)' },
     ],
     groundReality: 'Work is typically lab-based and involves precise experimental techniques. It\'s a rapidly evolving field with applications in medicine, agriculture, and industry.',
     resources: [{ title: 'Biotechnology Innovation Organization (BIO)', link: '#' }],
@@ -510,6 +543,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '5,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '3% (As fast as average)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Low (Est. 2,000+/year)' },
     ],
     groundReality: 'Chemists work in labs, developing everything from new drugs to advanced materials. The work requires precision, safety consciousness, and strong analytical skills.',
     resources: [{ title: 'American Chemical Society', link: '#' }],
@@ -523,6 +557,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '5,50,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '6% (Faster than average)' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Est. 5,000+/year)' },
     ],
     groundReality: 'This career often involves a mix of fieldwork, lab work, and office work. It requires a passion for the environment and the ability to analyze data and write reports.',
     resources: [{ title: 'National Association of Environmental Professionals', link: '#' }],
@@ -536,6 +571,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '12,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '5% (As fast as average)' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Low (Primarily academic)' },
     ],
     groundReality: 'A career in physics is highly theoretical and mathematical. Most physicists work in research or academia and a Ph.D. is almost always required for advanced positions.',
     resources: [{ title: 'American Institute of Physics', link: '#' }],
@@ -549,6 +585,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '6,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Varies by location)' },
     ],
     groundReality: 'This is a customer-service-oriented role that requires strong leadership and organizational skills. The hours can be long and irregular, including nights and weekends.',
     resources: [{ title: 'American Hotel & Lodging Association', link: '#' }],
@@ -562,6 +599,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '5,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '15% (Much faster than average)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'High (High turnover)' },
     ],
     groundReality: 'Being a chef is a physically demanding job with long hours in a high-pressure environment. It requires creativity, passion for food, and strong leadership skills.',
     resources: [{ title: 'Culinary Institute of America', link: '#' }],
@@ -575,6 +613,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '4,50,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '18% (Much faster than average)' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Many freelance)' },
     ],
     groundReality: 'This job requires excellent organizational skills, attention to detail, and the ability to stay calm under pressure. It often involves irregular hours and working on weekends.',
     resources: [{ title: 'Meeting Professionals International', link: '#' }],
@@ -588,6 +627,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: 'Varies by location and season' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Seasonal / Location-dependent' },
     ],
     groundReality: 'This job is perfect for people who love history, nature, and storytelling. It requires excellent public speaking skills and the ability to engage with diverse groups of people.',
     resources: [{ title: 'National Association of Interpretation', link: '#' }],
@@ -601,6 +641,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '4,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Low (Many online competitors)' },
     ],
     groundReality: 'In the age of online booking, travel consultants must provide expert advice and personalized service. It requires deep knowledge of destinations and strong organizational skills.',
     resources: [{ title: 'American Society of Travel Advisors', link: '#' }],
@@ -614,6 +655,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '3,50,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '7% (Faster than average)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'High (Skilled trade demand)' },
     ],
     groundReality: 'This is a hands-on, problem-solving job that requires a deep understanding of electrical systems and safety procedures. It often involves physical work in various environments.',
     resources: [{ title: 'National Electrical Contractors Association (NECA)', link: '#' }],
@@ -627,6 +669,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '3,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '5% (As fast as average)' },
+      { icon: Briefcase, label: 'Job Availability', value: 'High (Essential service)' },
     ],
     groundReality: 'Plumbing is a critical trade that involves problem-solving and manual dexterity. It can be physically demanding and sometimes involves working in tight or dirty spaces.',
     resources: [{ title: 'Plumbing-Heating-Cooling Contractors Association', link: '#' }],
@@ -640,6 +683,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '3,50,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '2% (Little or no change)' },
+      { icon: Briefcase, label: 'Job Availability', value: 'High (Constant demand)' },
     ],
     groundReality: 'Modern cars are complex machines, so this job requires strong diagnostic and problem-solving skills. The work environment can be noisy and greasy.',
     resources: [{ title: 'National Institute for Automotive Service Excellence (ASE)', link: '#' }],
@@ -653,6 +697,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '4,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '2% (As fast as average)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'High (Construction demand)' },
     ],
     groundReality: 'Carpentry is a skilled trade that combines manual labor with precision and mathematics. The work can be physically demanding and is often outdoors.',
     resources: [{ title: 'United Brotherhood of Carpenters', link: '#' }],
@@ -666,6 +711,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '4,50,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '2% (As fast as average)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Specialized skill)' },
     ],
     groundReality: 'Welding is a highly skilled trade that requires precision and a steady hand. It is essential in manufacturing, construction, and many other industries. Safety is a top priority.',
     resources: [{ title: 'American Welding Society', link: '#' }],
@@ -679,6 +725,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: 'Varies by rank' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Low (Highly Competitive Exams)' },
     ],
     groundReality: 'A career in civil service is about serving the public. It can be a stable and rewarding career path, but often involves navigating bureaucracy.',
     resources: [{ title: 'UPSC (for India)', link: '#' }],
@@ -692,6 +739,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: 'Varies by rank' },
       { icon: BarChart, label: 'Job Growth', value: 'N/A' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Low (Selective recruitment)' },
     ],
     groundReality: 'This is a career of service and sacrifice, requiring discipline, leadership, and the ability to perform under extreme pressure. It involves extensive training and potential deployment to conflict zones.',
     resources: [{ title: 'Indian Army/Navy/Air Force Careers', link: '#' }],
@@ -705,6 +753,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: 'Varies by rank' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Low (Government recruitment)' },
     ],
     groundReality: 'This law enforcement role involves inspecting baggage, cargo, and documents to prevent illegal activities like smuggling and terrorism. It requires attention to detail and a strong sense of integrity.',
     resources: [{ title: 'Central Board of Indirect Taxes and Customs (India)', link: '#' }],
@@ -718,6 +767,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: 'Varies by rank' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Low (Government recruitment)' },
     ],
     groundReality: 'This role requires strong analytical and investigative skills, as well as a deep understanding of accounting and tax law. It can involve both office work and field audits.',
     resources: [{ title: 'Income Tax Department of India Careers', link: '#' }],
@@ -731,6 +781,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '7,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '4% (As fast as average)' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Low (Est. 1,000+/year)' },
     ],
     groundReality: 'This field combines design, data analysis, and public policy to shape the future of our cities. It involves working with community members, developers, and government officials.',
     resources: [{ title: 'American Planning Association', link: '#' }],
@@ -744,6 +795,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '6,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Govt. & private sector)' },
     ],
     groundReality: 'This career can involve lab research, fieldwork, and consulting with farmers. It plays a key role in feeding the world and making agriculture more sustainable.',
     resources: [{ title: 'American Society of Agronomy', link: '#' }],
@@ -757,6 +809,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '5,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Diverse opportunities)' },
     ],
     groundReality: 'This is a hands-on career for people with a green thumb and a love for plants. It can involve working in greenhouses, farms, or botanical gardens.',
     resources: [{ title: 'American Horticultural Society', link: '#' }],
@@ -770,6 +823,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '6,50,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '6% (Faster than average)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Growing field)' },
     ],
     groundReality: 'This role combines scientific knowledge with business acumen. It involves site assessments, data analysis, and report writing to help clients with issues like pollution and waste management.',
     resources: [{ title: 'National Association of Environmental Professionals', link: '#' }],
@@ -783,6 +837,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '6,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '1% (Little or no change)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Low (Highly competitive)' },
     ],
     groundReality: 'This is a passion-driven field for animal and nature lovers. The work can be physically demanding and often takes place in remote locations. Funding can be competitive.',
     resources: [{ title: 'Wildlife Conservation Society', link: '#' }],
@@ -796,6 +851,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '7,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '1% (Little or no change)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Low (Mainly government jobs)' },
     ],
     groundReality: 'This job is perfect for those who love the outdoors and want to manage natural resources. It involves a mix of scientific knowledge and practical, hands-on work.',
     resources: [{ title: 'Society of American Foresters', link: '#' }],
@@ -809,6 +865,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: 'Varies Extremely' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Very Rarely (Extremely competitive)' },
     ],
     groundReality: 'Becoming a professional athlete is incredibly difficult and requires immense talent, dedication, and sacrifice. Careers are often short and the risk of injury is high.',
     resources: [{ title: 'Player associations for specific sports (e.g., NFLPA, NBPA)', link: '#' }],
@@ -822,6 +879,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '5,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '11% (Much faster than average)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Many levels)' },
     ],
     groundReality: 'Coaching is about leadership, strategy, and motivation. It involves long hours, including nights and weekends, and a deep passion for the sport.',
     resources: [{ title: 'National High School Coaches Association', link: '#' }],
@@ -835,6 +893,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '7,50,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: 'High Growth' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Low (Emerging field)' },
     ],
     groundReality: 'This is the intersection of sports and data science. It requires a deep understanding of the sport, as well as strong statistical and programming skills.',
     resources: [{ title: 'Sloan Sports Analytics Conference', link: '#' }],
@@ -848,6 +907,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '4,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '14% (Much faster than average)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'High (Gyms, freelance)' },
     ],
     groundReality: 'This career is about helping people achieve their health and fitness goals. It requires excellent communication and motivational skills, as well as a deep knowledge of exercise science.',
     resources: [{ title: 'American Council on Exercise (ACE)', link: '#' }],
@@ -861,6 +921,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '5,50,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '4% (As fast as average)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'High (In schools)' },
     ],
     groundReality: 'This role is about making fitness fun and accessible for all students. It requires patience, energy, and the ability to manage a classroom in a non-traditional setting.',
     resources: [{ title: 'SHAPE America', link: '#' }],
@@ -874,6 +935,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '4,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '7% (Faster than average)' },
+      { icon: Briefcase, label: 'Job Availability', value: 'High (Govt. and NGOs)' },
     ],
     groundReality: 'This can be an emotionally demanding but incredibly rewarding career. It requires empathy, resilience, and strong problem-solving skills to help vulnerable populations.',
     resources: [{ title: 'National Association of Social Workers', link: '#' }],
@@ -887,6 +949,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '7,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Competitive)' },
     ],
     groundReality: 'This role requires a blend of passion for a cause and strong project management skills. It involves budgeting, staff management, and reporting on program outcomes.',
     resources: [{ title: 'InsideNGO', link: '#' }],
@@ -900,6 +963,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '3,50,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Low (Mainly non-profits)' },
     ],
     groundReality: 'This is grassroots work that requires strong interpersonal skills, a deep commitment to social justice, and the ability to mobilize volunteers. The hours can be long and irregular.',
     resources: [{ title: 'Center for Community Change', link: '#' }],
@@ -913,6 +977,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '5,50,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '9% (Faster than average)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Demand in non-profits)' },
     ],
     groundReality: 'This career is about building relationships and telling compelling stories to inspire giving. It requires strong communication and networking skills.',
     resources: [{ title: 'Association of Fundraising Professionals', link: '#' }],
@@ -926,6 +991,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: 'Varies Widely' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Low (Highly competitive)' },
     ],
     groundReality: 'This is a mission-driven field that can be emotionally challenging. It often requires an advanced degree in law or international relations and may involve working in difficult or dangerous environments.',
     resources: [{ title: 'Human Rights Watch', link: '#' }],
@@ -939,6 +1005,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '15,00,000+ Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '4% (As fast as average)' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Moderate (High training cost)' },
     ],
     groundReality: 'Becoming a pilot requires extensive training and a high level of responsibility. The lifestyle can involve irregular schedules and significant time away from home.',
     resources: [{ title: 'Federal Aviation Administration (FAA)', link: '#' }],
@@ -952,6 +1019,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '12,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+       { icon: Briefcase, label: 'Job Availability', value: 'High (Integral to business)' },
     ],
     groundReality: 'This is a logistics-heavy role that involves planning, procurement, inventory management, and transportation. It requires excellent organizational and problem-solving skills.',
     resources: [{ title: 'Association for Supply Chain Management (ASCM)', link: '#' }],
@@ -965,6 +1033,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '7,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+      { icon: Briefcase, label: 'Job Availability', value: 'High (Data-driven logistics)' },
     ],
     groundReality: 'This is a data-driven role focused on optimizing processes, reducing costs, and improving efficiency within the supply chain.',
     resources: [{ title: 'SOLE - The International Society of Logistics', link: '#' }],
@@ -978,6 +1047,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '8,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Public & private sector)' },
     ],
     groundReality: 'This role is similar to urban planning but with a specific focus on transportation. It involves data analysis, modeling, and public consultation.',
     resources: [{ title: 'Institute of Transportation Engineers', link: '#' }],
@@ -991,6 +1061,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '4,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+       { icon: Briefcase, label: 'Job Availability', value: 'High (Core to commerce)' },
     ],
     groundReality: 'This is a hands-on logistics role that requires strong organizational skills and attention to detail to ensure that shipments are sent and received accurately and on time.',
     resources: [{ title: 'Logistics & Supply Chain Education', link: '#' }],
@@ -1004,6 +1075,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '8,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: 'High Growth' },
+       { icon: Briefcase, label: 'Job Availability', value: 'High (Growing sector)' },
     ],
     groundReality: 'This is a rapidly growing field for engineers passionate about sustainability. It involves a mix of design, research, and project management.',
     resources: [{ title: 'American Solar Energy Society', link: '#' }],
@@ -1017,6 +1089,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '12,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Low (Cyclical industry)' },
     ],
     groundReality: 'This is a highly technical and often lucrative field, but it is also subject to the boom and bust cycles of the energy market. It can involve working in remote locations.',
     resources: [{ title: 'Society of Petroleum Engineers', link: '#' }],
@@ -1030,6 +1103,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '10,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Low (Requires experience)' },
     ],
     groundReality: 'This is a critical management role that ensures essential services are delivered reliably and safely. It requires technical knowledge and strong leadership skills.',
     resources: [{ title: 'American Public Power Association', link: '#' }],
@@ -1043,6 +1117,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '7,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '4% (As fast as average)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Required in many industries)' },
     ],
     groundReality: 'This role is crucial in many industries, especially manufacturing, energy, and construction. It involves inspections, training, and policy development.',
     resources: [{ title: 'Board of Certified Safety Professionals', link: '#' }],
@@ -1056,6 +1131,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '6,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Essential service)' },
     ],
     groundReality: 'This is a highly skilled technical role that requires a deep understanding of mechanical and electrical systems. The work is often done in shifts to ensure 24/7 operation.',
     resources: [{ title: 'Energy.gov', link: '#' }],
@@ -1069,6 +1145,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '6,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '1% (Little or no change)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Low (Highly competitive)' },
     ],
     groundReality: 'This is a highly creative and competitive field. It requires a strong artistic sense, knowledge of fashion history and trends, and technical skills in sewing and pattern-making.',
     resources: [{ title: 'Council of Fashion Designers of America (CFDA)', link: '#' }],
@@ -1082,6 +1159,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '5,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Low (Niche field)' },
     ],
     groundReality: 'This role combines science and creativity. It can involve lab work, testing fabric properties, and working with designers and manufacturers.',
     resources: [{ title: 'American Association of Textile Chemists and Colorists', link: '#' }],
@@ -1095,6 +1173,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '5,50,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '1% (Little or no change)' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Many freelance)' },
     ],
     groundReality: 'This career requires both creativity and technical knowledge. It involves working closely with clients, architects, and contractors to bring a vision to life.',
     resources: [{ title: 'American Society of Interior Designers (ASID)', link: '#' }],
@@ -1108,6 +1187,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '7,00,000 Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Competitive)' },
     ],
     groundReality: 'This field is about problem-solving on a physical level. It involves sketching, 3D modeling, and prototyping to create products that are both functional and aesthetically pleasing.',
     resources: [{ title: 'Industrial Designers Society of America (IDSA)', link: '#' }],
@@ -1121,6 +1201,7 @@ const careerData: Record<string, any> = {
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: 'Varies Widely' },
       { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Low (Network-based)' },
     ],
     groundReality: 'This is a fast-paced, networking-heavy career in the fashion industry. It requires an excellent eye for style, knowledge of trends, and strong interpersonal skills.',
     resources: [{ title: 'Fashionista.com', link: '#' }],
@@ -1170,7 +1251,7 @@ export default function CareerPage({ params }: { params: { slug: string } }) {
 
       <section className="py-16 md:py-24">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-12 lg:max-w-3xl lg:mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
             {data.stats.map((stat: any) => (
               <Card key={stat.label} className="text-center flex flex-col">
                 <CardHeader>
@@ -1180,7 +1261,7 @@ export default function CareerPage({ params }: { params: { slug: string } }) {
                   <CardDescription>{stat.label}</CardDescription>
                   <CardTitle className="text-2xl">{stat.value}</CardTitle>
                 </CardHeader>
-                 {stat.label === 'Average Salary' && (
+                 {(stat.label === 'Average Salary' || stat.label === 'Job Availability') && (
                     <CardFooter className="justify-center pt-0 mt-auto">
                         <p className="text-xs text-muted-foreground">
                         Source: Industry averages (estimate)
