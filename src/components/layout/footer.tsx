@@ -87,6 +87,7 @@ export function Footer() {
 
 
     useEffect(() => {
+        // This code runs only on the client, after hydration
         setYear(new Date().getFullYear());
     }, []);
 
@@ -164,7 +165,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-8 text-center text-sm text-muted-foreground">
-          © {year} Dream Bridge. All rights reserved.
+          © {year || new Date().getFullYear()} Dream Bridge. All rights reserved.
         </div>
       </div>
     </footer>
