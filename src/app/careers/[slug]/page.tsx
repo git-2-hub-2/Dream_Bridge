@@ -1169,8 +1169,8 @@ export default function CareerPage({ params }: { params: { slug: string } }) {
 
       <section className="py-16 md:py-24">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-            {data.stats.map(stat => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-12 lg:max-w-3xl lg:mx-auto">
+            {data.stats.map((stat: any) => (
               <Card key={stat.label} className="text-center">
                 <CardHeader>
                     <div className="p-3 bg-primary rounded-full w-fit mx-auto mb-2">
@@ -1199,7 +1199,7 @@ export default function CareerPage({ params }: { params: { slug: string } }) {
                     </CardHeader>
                     <CardContent>
                         <ul className="space-y-2">
-                            {data.resources.map(res => (
+                            {data.resources.map((res: any) => (
                                 <li key={res.title}>
                                     <a href={res.link} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">{res.title}</a>
                                 </li>
@@ -1214,7 +1214,7 @@ export default function CareerPage({ params }: { params: { slug: string } }) {
                         <CardTitle className="flex items-center gap-2"><Star className="text-primary"/> Key Skills</CardTitle>
                     </CardHeader>
                     <CardContent className="flex flex-wrap gap-2">
-                        {data.keySkills.map(skill => (
+                        {data.keySkills.map((skill: any) => (
                             <Badge key={skill} variant="secondary">{skill}</Badge>
                         ))}
                     </CardContent>
@@ -1225,7 +1225,7 @@ export default function CareerPage({ params }: { params: { slug: string } }) {
                     </CardHeader>
                     <CardContent>
                         <ul className="space-y-2 list-disc list-inside text-muted-foreground">
-                            {data.exams.map((exam, i) => (
+                            {data.exams.map((exam: any, i: number) => (
                                 <li key={i}>{exam}</li>
                             ))}
                         </ul>
