@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -26,7 +27,6 @@ const navLinks = {
   en: [
     { title: 'Quiz', href: '/quiz' },
     { title: 'Careers', href: '/careers' },
-    { title: 'Learning Library', href: '/learning-library' },
     { title: 'Community', href: '/community' },
     { title: 'Blog', href: '/blog' },
     { title: 'About', href: '/about' },
@@ -36,7 +36,6 @@ const navLinks = {
   hi: [
     { title: 'प्रश्नोत्तरी', href: '/quiz' },
     { title: 'करियर', href: '/careers' },
-    { title: 'सीखने की लाइब्रेरी', href: '/learning-library' },
     { title: 'समुदाय', href: '/community' },
     { title: 'ब्लॉग', href: '/blog' },
     { title: 'हमारे बारे में', href: '/about' },
