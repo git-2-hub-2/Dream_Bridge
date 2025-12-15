@@ -1,4 +1,3 @@
-
 {
   "entities": {
     "User": {
@@ -207,6 +206,65 @@
         "question",
         "createdAt"
       ]
+    },
+    "Community": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Community",
+      "type": "object",
+      "description": "Represents a community group that users can join.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the community, often derived from the name (e.g., 'technology-engineering')."
+        },
+        "name": {
+          "type": "string",
+          "description": "The display name of the community (e.g., 'Technology & Engineering')."
+        },
+        "members": {
+          "type": "array",
+          "description": "An array of user UIDs who are members of this community.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": ["id", "name"]
+    },
+    "ChatMessage": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ChatMessage",
+      "type": "object",
+      "description": "Represents a single message within a community chat.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the message."
+        },
+        "content": {
+          "type": "string",
+          "description": "The text content of the message."
+        },
+        "senderId": {
+          "type": "string",
+          "description": "The UID of the user who sent the message."
+        },
+        "senderName": {
+          "type": "string",
+          "description": "The display name of the user who sent the message."
+        },
+        "senderAvatar": {
+          "type": "string",
+          "description": "The URL of the sender's avatar image.",
+          "format": "uri"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp of when the message was sent.",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "content", "senderId", "senderName", "createdAt"]
     }
   },
   "auth": {
@@ -321,6 +379,42 @@
             {
               "name": "questionId",
               "description": "The unique identifier for the user's question."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/communities/{communityId}",
+        "definition": {
+          "entityName": "Community",
+          "schema": {
+            "$ref": "#/backend/entities/Community"
+          },
+          "description": "Stores community metadata, such as name and member list.",
+          "params": [
+            {
+              "name": "communityId",
+              "description": "The unique identifier for the community."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/community_messages/{communityId}/messages/{messageId}",
+        "definition": {
+          "entityName": "ChatMessage",
+          "schema": {
+            "$ref": "#/backend/entities/ChatMessage"
+          },
+          "description": "Stores chat messages for a specific community.",
+          "params": [
+            {
+              "name": "communityId",
+              "description": "The ID of the community the message belongs to."
+            },
+            {
+              "name": "messageId",
+              "description": "The unique ID for the chat message."
             }
           ]
         }
