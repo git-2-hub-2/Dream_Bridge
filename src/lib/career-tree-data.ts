@@ -12,7 +12,13 @@ export const careerTreeData = [
     },
     {
       name: 'Technology & Engineering',
-      careers: [],
+      careers: [
+        { title: 'Software Developer', slug: 'software-developer' },
+        { title: 'Data Scientist', slug: 'data-scientist' },
+        { title: 'Cybersecurity Specialist', slug: 'cybersecurity-specialist' },
+        { title: 'Mechanical Engineer', slug: 'mechanical-engineer' },
+        { title: 'Civil Engineer', slug: 'civil-engineer' },
+      ],
     },
     {
       name: 'Healthcare & Medicine',

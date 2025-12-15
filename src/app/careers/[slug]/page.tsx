@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import {
   Card,
@@ -27,6 +28,87 @@ const careerData: Record<string, any> = {
     ],
     exams: ['No single exam; proficiency is demonstrated through portfolios and technical interviews.'],
     keySkills: ['Problem-Solving', 'Java/Python', 'Data Structures', 'Teamwork'],
+  },
+  'software-developer': {
+    title: 'Software Developer',
+    heroImageId: 'career-software-engineer',
+    description: 'Software developers are the creative minds behind computer programs. They create applications that allow users to do specific tasks on a computer or another device.',
+    stats: [
+      { icon: DollarSign, label: 'Average Salary', value: '$107,000 / year' },
+      { icon: BarChart, label: 'Job Growth', value: '22% (Much faster than average)' },
+    ],
+    groundReality: 'A developer\'s role can vary greatly, from building mobile apps to enterprise software. The core is problem-solving through code, often working in agile teams to deliver features and fix bugs.',
+    resources: [
+      { title: 'HackerRank', link: '#' },
+      { title: 'LeetCode', link: '#' },
+      { title: 'GitHub', link: '#' },
+    ],
+    exams: ['Certifications like AWS Certified Developer can be beneficial.'],
+    keySkills: ['Coding', 'Problem-Solving', 'Git', 'Databases'],
+  },
+  'data-scientist': {
+    title: 'Data Scientist',
+    heroImageId: 'feature-dashboard',
+    description: 'Data scientists use their analytical, statistical, and programming skills to collect, analyze, and interpret large data sets. They use this information to develop data-driven solutions to difficult business challenges.',
+    stats: [
+      { icon: DollarSign, label: 'Average Salary', value: '$122,000 / year' },
+      { icon: BarChart, label: 'Job Growth', value: '36% (Much faster than average)' },
+    ],
+    groundReality: 'Data scientists spend their time cleaning and manipulating data, building predictive models, and communicating their findings to stakeholders. It requires a blend of technical skill and business acumen.',
+    resources: [
+      { title: 'Kaggle', link: '#' },
+      { title: 'DataCamp', link: '#' },
+    ],
+    exams: ['Certifications from Google or IBM in Data Science are popular.'],
+    keySkills: ['Python/R', 'Machine Learning', 'Statistics', 'Data Visualization'],
+  },
+   'cybersecurity-specialist': {
+    title: 'Cybersecurity Specialist',
+    heroImageId: 'feature-community',
+    description: 'Cybersecurity specialists protect computer systems and networks from cyberattacks. They identify vulnerabilities, monitor for threats, and respond to security incidents.',
+    stats: [
+      { icon: DollarSign, label: 'Average Salary', value: '$103,000 / year' },
+      { icon: BarChart, label: 'Job Growth', value: '33% (Much faster than average)' },
+    ],
+    groundReality: 'This role is about staying one step ahead of attackers. It involves a lot of analysis, monitoring logs, and implementing security measures. The field is constantly evolving, requiring continuous learning.',
+    resources: [
+      { title: 'Cybrary', link: '#' },
+      { title: 'TryHackMe', link: '#' },
+    ],
+    exams: ['Certifications like CompTIA Security+ or CISSP are highly valued.'],
+    keySkills: ['Network Security', 'Penetration Testing', 'Incident Response', 'Cryptography'],
+  },
+  'mechanical-engineer': {
+    title: 'Mechanical Engineer',
+    heroImageId: 'hero',
+    description: 'Mechanical engineers design, develop, build, and test mechanical and thermal sensors and devices, including tools, engines, and machines.',
+    stats: [
+      { icon: DollarSign, label: 'Average Salary', value: '$90,000 / year' },
+      { icon: BarChart, label: 'Job Growth', value: '4% (As fast as average)' },
+    ],
+    groundReality: 'Work can range from designing a small component to overseeing the manufacturing of a large machine. It involves a lot of physics, mathematics, and hands-on problem-solving with tools like CAD software.',
+    resources: [
+      { title: 'ASME (American Society of Mechanical Engineers)', link: '#' },
+      { title: 'GrabCAD', link: '#' },
+    ],
+    exams: ['Professional Engineer (PE) license is a key milestone for career advancement.'],
+    keySkills: ['CAD', 'Thermodynamics', 'Problem-Solving', 'Mathematics'],
+  },
+  'civil-engineer': {
+    title: 'Civil Engineer',
+    heroImageId: 'about-hero',
+    description: 'Civil engineers conceive, design, build, supervise, operate, construct, and maintain infrastructure projects and systems in the public and private sector, including roads, buildings, airports, tunnels, dams, bridges, and systems for water supply and sewage treatment.',
+    stats: [
+      { icon: DollarSign, label: 'Average Salary', value: '$88,000 / year' },
+      { icon: BarChart, label: 'Job Growth', value: '2% (Slower than average)' },
+    ],
+    groundReality: 'Civil engineers often split their time between an office, where they design projects, and the construction site, where they oversee the work. It\'s a role with a tangible impact on the world around us.',
+    resources: [
+      { title: 'ASCE (American Society of Civil Engineers)', link: '#' },
+      { title: 'AutoCAD Tutorials', link: '#' },
+    ],
+    exams: ['Professional Engineer (PE) license is essential for many roles.'],
+    keySkills: ['Project Management', 'AutoCAD', 'Structural Analysis', 'Mathematics'],
   },
   'graphic-designer': {
     title: 'Graphic Designer',
