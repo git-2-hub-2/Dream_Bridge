@@ -1,4 +1,3 @@
-
 /**
  * Core Philosophy: This ruleset enforces a strict user-ownership model. All data
  * created by a user is stored within their own document tree, ensuring that only
@@ -154,11 +153,13 @@ service cloud.firestore {
     /**
      * @description Stores community information and membership.
      * @path /communities/{communityId}
-     * @allow (get, list) Anyone can read community information.
+     * @allow (list) Authenticated users can query the list of communities.
+     * @allow (get) Anyone can read individual community information.
      * @allow (create, update) Authenticated users can join/leave (update `members` array).
      */
     match /communities/{communityId} {
-      allow get, list: if true;
+      allow get: if true;
+      allow list: if isSignedIn();
       // Allow create if user is adding themselves as the first member.
       allow create: if isSignedIn() && request.auth.uid in request.resource.data.members;
       // Allow update if user is adding or removing only themselves.
