@@ -3,15 +3,15 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Search } from 'lucide-react';
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 
 interface Career {
   title: string;
@@ -39,21 +39,16 @@ export function CareerList({ careerTreeData }: CareerListProps) {
             const filteredCareers = category.careers.filter((career) =>
               career.title.toLowerCase().includes(searchTerm.toLowerCase())
             );
-            if (
-              category.name.toLowerCase().includes(searchTerm.toLowerCase())
-            ) {
-              return category;
+            // Include category if its name matches or it has matching careers
+            if (category.name.toLowerCase().includes(searchTerm.toLowerCase()) || filteredCareers.length > 0) {
+              return {
+                ...category,
+                careers: filteredCareers, // Show only filtered careers under this category
+              };
             }
-            return {
-              ...category,
-              careers: filteredCareers,
-            };
+            return null;
           })
-          .filter(
-            (category) =>
-              category.careers.length > 0 ||
-              category.name.toLowerCase().includes(searchTerm.toLowerCase())
-          );
+          .filter((category): category is CareerCategory => category !== null);
 
   const domainsToShow = showAll ? filteredData : filteredData.slice(0, 8);
 
@@ -72,38 +67,25 @@ export function CareerList({ careerTreeData }: CareerListProps) {
       </div>
 
       {domainsToShow.length > 0 ? (
-        <div className="max-w-4xl mx-auto">
-          <Accordion type="single" collapsible className="w-full">
-            {domainsToShow.map((category) => (
-              <AccordionItem value={category.name} key={category.name}>
-                <AccordionTrigger className="text-xl font-semibold text-primary hover:no-underline">
-                  {category.name}
-                </AccordionTrigger>
-                <AccordionContent>
-                  {category.careers.length > 0 ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
-                      {category.careers.map((career) => (
-                        <Button
-                          asChild
-                          variant="link"
-                          key={career.slug}
-                          className="justify-start"
-                        >
-                          <Link href={`/careers/${career.slug}`}>
-                            {career.title}
-                          </Link>
-                        </Button>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-sm text-muted-foreground px-4 py-2">
-                      Careers for this domain will be added soon.
-                    </p>
-                  )}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 max-w-7xl mx-auto">
+          {domainsToShow.map((category) => (
+            <Link
+              href={`/careers/domain/${category.name.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-')}`}
+              key={category.name}
+              className="block group"
+            >
+              <Card className="h-full hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                <CardHeader>
+                  <CardTitle>{category.name}</CardTitle>
+                  <CardDescription>
+                    {category.careers.length > 0
+                      ? `${category.careers.length} careers`
+                      : 'More careers coming soon'}
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+            </Link>
+          ))}
         </div>
       ) : (
         <div className="text-center col-span-full py-12">
