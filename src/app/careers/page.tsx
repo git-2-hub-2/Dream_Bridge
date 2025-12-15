@@ -36,7 +36,7 @@ export default function CareerPage() {
               category.name.toLowerCase().includes(searchTerm.toLowerCase())
           );
   
-  const domainsToShow = showAll ? filteredData : filteredData.slice(0, 6);
+  const domainsToShow = showAll ? filteredData : filteredData.slice(0, 8);
 
   return (
     <div className="container mx-auto py-12 px-4 md:px-6">
@@ -92,7 +92,7 @@ export default function CareerPage() {
         </div>
       )}
 
-      {!showAll && filteredData.length > 6 && (
+      {!showAll && filteredData.length > 8 && (
         <div className="text-center mt-12">
             <Button onClick={() => setShowAll(true)} variant="outline">
                 View All Domains
