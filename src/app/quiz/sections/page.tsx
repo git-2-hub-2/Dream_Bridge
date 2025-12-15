@@ -50,9 +50,9 @@ export default function QuizSectionsPage() {
             take them in any order.
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div className="flex flex-wrap justify-center gap-8 max-w-5xl mx-auto">
           {quizSections.map((section) => (
-            <Card key={section.title} className="flex flex-col text-center">
+            <Card key={section.title} className="flex flex-col text-center w-full md:w-5/12 lg:w-3/12">
               <CardHeader>
                 <CardTitle className="text-2xl font-headline">{section.title}</CardTitle>
               </CardHeader>
