@@ -1,0 +1,76 @@
+
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+
+const quizSections = [
+  {
+    title: 'Interest',
+    description: 'Discover your passions and what truly motivates you.',
+    href: '/quiz/start',
+  },
+  {
+    title: 'Aptitude',
+    description: 'Identify your natural talents and areas where you excel.',
+    href: '/quiz/start',
+  },
+  {
+    title: 'Personality',
+    description: 'Understand your unique traits and how they fit into a career.',
+    href: '/quiz/start',
+  },
+  {
+    title: 'Values',
+    description: 'Clarify what is most important to you in a work environment.',
+    href: '/quiz/start',
+  },
+  {
+    title: 'Awareness',
+    description: 'Test your knowledge about different career paths and industries.',
+    href: '/quiz/start',
+  },
+];
+
+export default function QuizSectionsPage() {
+  return (
+    <div className="py-12 md:py-20 bg-background">
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="text-center mb-12">
+          <h1 className="text-4xl font-headline font-bold">Choose a Quiz</h1>
+          <p className="mt-2 text-muted-foreground max-w-xl mx-auto">
+            Select a section to begin your journey of self-discovery. You can
+            take them in any order.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          {quizSections.map((section) => (
+            <Card key={section.title} className="flex flex-col text-center">
+              <CardHeader>
+                <CardTitle className="text-2xl font-headline">{section.title}</CardTitle>
+              </CardHeader>
+              <CardContent className="flex-grow">
+                <CardDescription>{section.description}</CardDescription>
+              </CardContent>
+              <CardFooter className="justify-center">
+                <Button asChild>
+                  <Link href={section.href}>
+                    Start the quiz{' '}
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </CardFooter>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

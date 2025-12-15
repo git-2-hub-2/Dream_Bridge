@@ -36,8 +36,8 @@ export default function QuizPage() {
             </p>
             {user ? (
                <Button asChild size="lg">
-                <Link href="/quiz/start">
-                  Start the Quiz <ArrowRight className="ml-2 h-5 w-5" />
+                <Link href="/quiz/sections">
+                  To the quiz <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
             ) : (
