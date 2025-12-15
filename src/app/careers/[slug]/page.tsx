@@ -6,6 +6,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  CardFooter
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { DollarSign, BarChart, BookOpen, User, Star } from 'lucide-react';
@@ -1171,7 +1172,7 @@ export default function CareerPage({ params }: { params: { slug: string } }) {
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-12 lg:max-w-3xl lg:mx-auto">
             {data.stats.map((stat: any) => (
-              <Card key={stat.label} className="text-center">
+              <Card key={stat.label} className="text-center flex flex-col">
                 <CardHeader>
                     <div className="p-3 bg-primary rounded-full w-fit mx-auto mb-2">
                         <stat.icon className="h-6 w-6 text-primary-foreground" />
@@ -1179,6 +1180,13 @@ export default function CareerPage({ params }: { params: { slug: string } }) {
                   <CardDescription>{stat.label}</CardDescription>
                   <CardTitle className="text-2xl">{stat.value}</CardTitle>
                 </CardHeader>
+                 {stat.label === 'Average Salary' && (
+                    <CardFooter className="justify-center pt-0 mt-auto">
+                        <p className="text-xs text-muted-foreground">
+                        Source: Industry averages (estimate)
+                        </p>
+                    </CardFooter>
+                 )}
               </Card>
             ))}
           </div>
