@@ -165,7 +165,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-8 text-center text-sm text-muted-foreground">
-          © {year || new Date().getFullYear()} Dream Bridge. All rights reserved.
+          © {year} Dream Bridge. All rights reserved.
         </div>
       </div>
     </footer>
