@@ -1,3 +1,4 @@
+
 /**
  * Core Philosophy: This ruleset enforces a strict user-ownership model. All data
  * created by a user is stored within their own document tree, ensuring that only
@@ -186,19 +187,6 @@ service cloud.firestore {
       allow create: if true;
       allow update: if false;
       allow delete: if false;
-    }
-
-    /**
-     * @description Stores messages for community chat rooms.
-     * @path /community_messages/{communityId}/messages/{messageId}
-     * @allow (list, get, create) Any authenticated user can read and send messages in any community chat.
-     * @deny (update, delete) Users cannot edit or delete messages.
-     * @principle Enables open chat functionality. Future enhancements could restrict access based on community membership.
-     */
-    match /community_messages/{communityId}/messages/{messageId} {
-      allow list, get: if isSignedIn();
-      allow create: if isSignedIn() && request.resource.data.senderId == request.auth.uid;
-      allow update, delete: if false;
     }
   }
 }

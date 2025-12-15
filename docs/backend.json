@@ -207,46 +207,6 @@
         "question",
         "createdAt"
       ]
-    },
-    "ChatMessage": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "ChatMessage",
-      "type": "object",
-      "description": "Represents a single message in a community chat.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the message."
-        },
-        "content": {
-          "type": "string",
-          "description": "The text content of the message."
-        },
-        "senderId": {
-          "type": "string",
-          "description": "The UID of the user who sent the message."
-        },
-        "senderName": {
-          "type": "string",
-          "description": "The display name of the user who sent the message."
-        },
-        "senderAvatar": {
-          "type": "string",
-          "description": "The avatar URL of the user who sent the message."
-        },
-        "createdAt": {
-          "type": "string",
-          "description": "Timestamp of when the message was sent.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "content",
-        "senderId",
-        "senderName",
-        "createdAt"
-      ]
     }
   },
   "auth": {
@@ -361,26 +321,6 @@
             {
               "name": "questionId",
               "description": "The unique identifier for the user's question."
-            }
-          ]
-        }
-      },
-       {
-        "path": "/community_messages/{communityId}/messages/{messageId}",
-        "definition": {
-          "entityName": "ChatMessage",
-          "schema": {
-            "$ref": "#/backend/entities/ChatMessage"
-          },
-          "description": "Stores chat messages for each community. Accessible to all authenticated users.",
-          "params": [
-            {
-              "name": "communityId",
-              "description": "The unique identifier for the community."
-            },
-            {
-              "name": "messageId",
-              "description": "The unique identifier for the chat message."
             }
           ]
         }
