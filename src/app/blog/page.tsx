@@ -82,8 +82,8 @@ export default function BlogPage() {
   }, [searchTerm, sortOption]);
 
   const formatDate = (dateString: string) => {
-    // Add a time to the date string to ensure it's parsed in a consistent timezone (UTC)
-    return format(new Date(`${dateString}T00:00:00`), 'MMMM d, yyyy');
+    // Add a time to the date string to ensure it's parsed in a consistent timezone
+    return format(new Date(dateString), 'MMMM d, yyyy');
   }
 
   return (
