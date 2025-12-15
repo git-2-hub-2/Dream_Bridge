@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/card';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import React from 'react';
 
 const quizSections = [
   {
@@ -50,24 +51,29 @@ export default function QuizSectionsPage() {
             take them in any order.
           </p>
         </div>
-        <div className="flex flex-wrap justify-center gap-8 max-w-5xl mx-auto">
-          {quizSections.map((section) => (
-            <Card key={section.title} className="flex flex-col text-center w-full md:w-5/12 lg:w-3/12">
-              <CardHeader>
-                <CardTitle className="text-2xl font-headline">{section.title}</CardTitle>
-              </CardHeader>
-              <CardContent className="flex-grow">
-                <CardDescription>{section.description}</CardDescription>
-              </CardContent>
-              <CardFooter className="justify-center">
-                <Button asChild>
-                  <Link href={section.href}>
-                    Start the quiz{' '}
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </CardFooter>
-            </Card>
+        <div className="flex flex-wrap items-center justify-center gap-8 max-w-5xl mx-auto">
+          {quizSections.map((section, index) => (
+            <React.Fragment key={section.title}>
+              <Card className="flex flex-col text-center w-full md:w-5/12 lg:w-3/12 flex-grow">
+                <CardHeader>
+                  <CardTitle className="text-2xl font-headline">{section.title}</CardTitle>
+                </CardHeader>
+                <CardContent className="flex-grow">
+                  <CardDescription>{section.description}</CardDescription>
+                </CardContent>
+                <CardFooter className="justify-center">
+                  <Button asChild>
+                    <Link href={section.href}>
+                      Start the quiz{' '}
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+                </CardFooter>
+              </Card>
+              {index < quizSections.length - 1 && (
+                <div className="hidden lg:block h-1 w-8 bg-border rounded-full" />
+              )}
+            </React.Fragment>
           ))}
         </div>
       </div>
