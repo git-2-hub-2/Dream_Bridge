@@ -45,6 +45,86 @@ const careerData: Record<string, any> = {
     exams: ['Certifications like Adobe Certified Expert (ACE) can be valuable.'],
     keySkills: ['Creativity', 'Adobe Suite', 'Typography', 'Communication'],
   },
+  'financial-analyst': {
+    title: 'Financial Analyst',
+    heroImageId: 'career-software-engineer',
+    description: 'Financial analysts guide businesses and individuals in decisions about spending money to attain profit. They assess the performance of stocks, bonds, and other types of investments.',
+    stats: [
+      { icon: DollarSign, label: 'Average Salary', value: '$85,000 / year' },
+      { icon: BarChart, label: 'Job Growth', value: '5% (As fast as average)' },
+    ],
+    groundReality: 'A financial analyst\'s day is filled with data. It involves reading financial statements, analyzing market trends, and building complex models in Excel. Strong analytical skills and attention to detail are crucial.',
+    resources: [
+      { title: 'Investopedia', link: '#' },
+      { title: 'Wall Street Oasis', link: '#' },
+    ],
+    exams: ['CFA (Chartered Financial Analyst) is the gold standard certification.'],
+    keySkills: ['Financial Modeling', 'Excel', 'Valuation', 'Analytical Skills'],
+  },
+  'accountant': {
+    title: 'Accountant',
+    heroImageId: 'career-software-engineer',
+    description: 'Accountants prepare and examine financial records. They ensure financial records are accurate and that taxes are paid properly and on time. Accountants and auditors perform overviews of the financial operations of a business.',
+    stats: [
+      { icon: DollarSign, label: 'Average Salary', value: '$73,000 / year' },
+      { icon: BarChart, label: 'Job Growth', value: '4% (As fast as average)' },
+    ],
+    groundReality: 'Being an accountant is more than just crunching numbers. It involves understanding complex financial regulations, advising clients on financial strategies, and maintaining a high level of integrity.',
+    resources: [
+      { title: 'AccountingCoach', link: '#' },
+      { title: 'AICPA', link: '#' },
+    ],
+    exams: ['CPA (Certified Public Accountant) is a key certification for public accountants.'],
+    keySkills: ['Attention to Detail', 'Tax Law', 'Auditing', 'Bookkeeping'],
+  },
+  'business-consultant': {
+    title: 'Business Consultant',
+    heroImageId: 'career-software-engineer',
+    description: 'Business consultants, also known as management analysts, advise managers on how to improve their organization\'s performance. They advise managers on how to make organizations more profitable through reduced costs and increased revenues.',
+    stats: [
+      { icon: DollarSign, label: 'Average Salary', value: '$92,000 / year' },
+      { icon: BarChart, label: 'Job Growth', value: '11% (Much faster than average)' },
+    ],
+    groundReality: 'Life as a consultant is project-based and often involves travel. It requires excellent problem-solving, communication, and presentation skills to effectively convey recommendations to clients.',
+    resources: [
+      { title: 'CaseInterview.com', link: '#' },
+      { title: 'McKinsey Insights', link: '#' },
+    ],
+    exams: ['PMP (Project Management Professional) or CMC (Certified Management Consultant) can be beneficial.'],
+    keySkills: ['Problem-Solving', 'Communication', 'Project Management', 'Data Analysis'],
+  },
+  'human-resources-manager': {
+    title: 'Human Resources Manager',
+    heroImageId: 'career-software-engineer',
+    description: 'Human resources managers plan, coordinate, and direct the administrative functions of an organization. They oversee the recruiting, interviewing, and hiring of new staff; consult with top executives on strategic planning; and serve as a link between an organization’s management and its employees.',
+    stats: [
+      { icon: DollarSign, label: 'Average Salary', value: '$121,000 / year' },
+      { icon: BarChart, label: 'Job Growth', value: '6% (Faster than average)' },
+    ],
+    groundReality: 'HR is about people. A typical day involves handling employee relations, managing recruitment processes, and ensuring the company complies with labor laws. Strong interpersonal and conflict-resolution skills are essential.',
+    resources: [
+      { title: 'SHRM (Society for Human Resource Management)', link: '#' },
+      { title: 'HR.com', link: '#' },
+    ],
+    exams: ['SHRM-CP or SHRM-SCP certifications are highly respected.'],
+    keySkills: ['Interpersonal Skills', 'Recruiting', 'Employee Relations', 'Conflict Resolution'],
+  },
+  'investment-banker': {
+    title: 'Investment Banker',
+    heroImageId: 'career-software-engineer',
+    description: 'Investment bankers help companies, governments, and other entities plan and manage the financial aspects of large projects. They are financial advisory experts who assist with things like mergers and acquisitions, and raising capital.',
+    stats: [
+      { icon: DollarSign, label: 'Average Salary', value: '$100,000+ / year (plus bonus)' },
+      { icon: BarChart, label: 'Job Growth', value: '4% (As fast as average)' },
+    ],
+    groundReality: 'Investment banking is known for its demanding, high-pressure environment with long hours. It requires exceptional analytical, quantitative, and sales skills. The work is challenging but can be financially rewarding.',
+    resources: [
+      { title: 'Mergers & Inquisitions', link: '#' },
+      { title: 'Wall Street Oasis', link: '#' },
+    ],
+    exams: ['FINRA licenses like the Series 7 and Series 63 are often required.'],
+    keySkills: ['Financial Modeling', 'Valuation', 'Negotiation', 'High Stamina'],
+  },
 };
 
 const getCareerData = (slug: string) => {

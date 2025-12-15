@@ -200,5 +200,19 @@ service cloud.firestore {
       allow create: if isSignedIn() && request.resource.data.senderId == request.auth.uid;
       allow update, delete: if false;
     }
+
+    /**
+     * @description Stores community metadata, including members.
+     * @path /communities/{communityId}
+     * @allow (get) Any authenticated user can read community info.
+     * @allow (list) Any authenticated user can query the list of communities.
+     * @allow (create, update) Authenticated users can create communities and join/leave them.
+     * @principle Allows discovery of communities and enables membership management.
+     */
+    match /communities/{communityId} {
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create, update: if isSignedIn();
+    }
   }
 }

@@ -2,7 +2,13 @@
 export const careerTreeData = [
     {
       name: 'Business & Finance',
-      careers: [],
+      careers: [
+        { title: 'Financial Analyst', slug: 'financial-analyst'},
+        { title: 'Accountant', slug: 'accountant'},
+        { title: 'Business Consultant', slug: 'business-consultant'},
+        { title: 'Human Resources Manager', slug: 'human-resources-manager'},
+        { title: 'Investment Banker', slug: 'investment-banker'},
+      ],
     },
     {
       name: 'Technology & Engineering',
