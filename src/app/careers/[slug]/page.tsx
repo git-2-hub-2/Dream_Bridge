@@ -1261,10 +1261,10 @@ export default function CareerPage({ params }: { params: { slug: string } }) {
                   <CardDescription>{stat.label}</CardDescription>
                   <CardTitle className="text-2xl">{stat.value}</CardTitle>
                 </CardHeader>
-                 {(stat.label === 'Average Salary' || stat.label === 'Job Availability') && (
+                 {(stat.label === 'Average Salary' || stat.label === 'Job Availability' || stat.label === 'Job Growth') && (
                     <CardFooter className="justify-center pt-0 mt-auto">
                         <p className="text-xs text-muted-foreground">
-                        Source: Industry averages (estimate)
+                          {stat.label === 'Job Growth' ? 'Projected 10-year outlook' : 'Source: Industry averages (estimate)'}
                         </p>
                     </CardFooter>
                  )}
@@ -1328,3 +1328,4 @@ export default function CareerPage({ params }: { params: { slug: string } }) {
     </div>
   );
 }
+
