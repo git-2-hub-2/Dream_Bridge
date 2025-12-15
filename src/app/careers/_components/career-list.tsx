@@ -5,6 +5,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import {
   Card,
+  CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
@@ -61,7 +62,7 @@ export function CareerList({ careerTreeData }: CareerListProps) {
       {visibleData.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {visibleData.map((category) => (
-            <Card key={category.name} className="flex flex-col h-full hover:shadow-lg transition-shadow duration-300">
+            <Card key={category.name} className="flex flex-col h-full hover:shadow-lg transition-shadow duration-300 mb-4">
               <CardHeader>
                 <CardTitle>{category.name}</CardTitle>
               </CardHeader>
