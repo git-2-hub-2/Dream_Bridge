@@ -30,7 +30,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useUser, useFirestore, useCollection, useMemoFirebase, addDocumentNonBlocking, useDoc } from '@/firebase';
-import { collection, query, orderBy, serverTimestamp, doc, setDoc, getDoc, arrayUnion, arrayRemove, updateDoc } from 'firebase/firestore';
+import { collection, query, orderBy, serverTimestamp, doc, setDoc, getDoc, arrayUnion, arrayRemove, updateDoc, where } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 
 const mentors = [
@@ -421,4 +421,3 @@ export default function CommunityPage() {
     </div>
   );
 }
-
