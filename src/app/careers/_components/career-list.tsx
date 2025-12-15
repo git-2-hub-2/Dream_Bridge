@@ -61,9 +61,11 @@ export function CareerList({ careerTreeData }: CareerListProps) {
       {visibleData.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {visibleData.map((category) => (
-            <div key={category.name} className="flex flex-col">
-              <h3 className="font-bold text-xl mb-4">{category.name}</h3>
-              <div className="flex flex-col gap-2">
+            <Card key={category.name} className="flex flex-col h-full hover:shadow-lg transition-shadow duration-300">
+              <CardHeader>
+                <CardTitle>{category.name}</CardTitle>
+              </CardHeader>
+              <CardContent className="flex-grow flex flex-col gap-2">
                  {category.careers.length > 0 ? (
                     category.careers.map((career) => (
                       <Button asChild variant="link" key={career.slug} className="justify-start p-0 h-auto">
@@ -75,8 +77,8 @@ export function CareerList({ careerTreeData }: CareerListProps) {
                  ) : (
                     <p className="text-sm text-muted-foreground">Careers coming soon.</p>
                  )}
-              </div>
-            </div>
+              </CardContent>
+            </Card>
           ))}
         </div>
       ) : (
