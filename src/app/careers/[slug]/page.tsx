@@ -1,4 +1,6 @@
 
+'use client';
+
 import Image from 'next/image';
 import {
   Card,
@@ -9,8 +11,11 @@ import {
   CardFooter
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { DollarSign, BarChart, BookOpen, User, Star, Briefcase } from 'lucide-react';
+import { DollarSign, BarChart, BookOpen, User, Star, Briefcase, Loader2 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { useUser } from '@/firebase';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 
 const careerData: Record<string, any> = {
   'software-engineer': {
@@ -1228,7 +1233,24 @@ const getCareerData = (slug: string) => {
 
 export default function CareerPage({ params }: { params: { slug: string } }) {
   const { slug } = params;
+  const { user, isUserLoading } = useUser();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      router.push('/login');
+    }
+  }, [isUserLoading, user, router]);
+
   const data = getCareerData(slug);
+  
+  if (isUserLoading || !user) {
+    return (
+      <div className="flex items-center justify-center min-h-[calc(100vh-8rem)]">
+        <Loader2 className="h-16 w-16 animate-spin text-primary" />
+      </div>
+    );
+  }
 
   return (
     <div className="bg-background">
@@ -1329,4 +1351,4 @@ export default function CareerPage({ params }: { params: { slug: string } }) {
   );
 }
 
-
+    

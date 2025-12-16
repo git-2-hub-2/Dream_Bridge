@@ -7,6 +7,7 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { LanguageProvider } from '@/components/language-provider';
 import { FirebaseClientProvider } from '@/firebase';
 import { Chatbot } from '@/components/chatbot/Chatbot';
+import { LoginStrip } from '@/components/layout/login-strip';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -44,6 +45,7 @@ export default function RootLayout({
           <LanguageProvider>
             <FirebaseClientProvider>
               <div className="relative flex min-h-dvh flex-col bg-background">
+                <LoginStrip />
                 <Header />
                 <main className="flex-1">{children}</main>
                 <Footer />
@@ -57,3 +59,5 @@ export default function RootLayout({
     </html>
   );
 }
+
+    
