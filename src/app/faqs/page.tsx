@@ -59,11 +59,6 @@ const faqs = [
       'Each career page provides a detailed overview, including average salary, job growth projections, the day-to-day reality of the job, key skills required, and curated learning resources to help you get started.',
   },
   {
-    question: 'How does the Community feature work?',
-    answer:
-      'The Community page allows you to connect with peers who have similar interests and with professional mentors who can offer guidance. You can join community groups based on subjects or career fields.',
-  },
-  {
     question: "Is my data private?",
     answer:
       'Yes, your privacy is a top priority. All your personal data and quiz results are securely stored and are only accessible by you. We do not share your personal information with third parties.',

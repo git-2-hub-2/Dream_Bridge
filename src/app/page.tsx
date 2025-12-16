@@ -133,7 +133,7 @@ export default function Home() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="text-center text-muted-foreground flex-grow">
-                {pageContent.features.items[2].description}
+                Connect with professionals and educators, with multilingual support for all users.
               </CardContent>
             </Card>
           </div>

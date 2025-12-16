@@ -157,20 +157,6 @@ service cloud.firestore {
         allow update: if isExistingOwner(userId) && isSubcollectionDataImmutable();
         allow delete: if isExistingOwner(userId);
       }
-
-      /**
-       * @description Stores a reference to the communities a user has joined.
-       * @path /users/{userId}/communities/{communityId}
-       * @allow (create, get, list, delete) A user managing their own community memberships.
-       * @deny (update) Updates are not needed for this simple reference.
-       */
-      match /communities/{communityId} {
-          allow get: if isOwner(userId);
-          allow list: if isOwner(userId);
-          allow create: if isOwner(userId);
-          allow delete: if isOwner(userId);
-          allow update: if false;
-      }
     }
 
     /**
@@ -201,36 +187,6 @@ service cloud.firestore {
       allow create: if true;
       allow update: if false;
       allow delete: if false;
-    }
-
-    /**
-     * @description Stores messages for community chat rooms.
-     * @path /community_messages/{communityId}/messages/{messageId}
-     * @allow (list, get, create) Any authenticated user can read and send messages in any community chat.
-     * @deny (update, delete) Users cannot edit or delete messages.
-     * @principle Enables open chat functionality. Future enhancements could restrict access based on community membership.
-     */
-    match /community_messages/{communityId}/messages/{messageId} {
-      allow list, get: if isSignedIn();
-      allow create: if isSignedIn() && request.resource.data.senderId == request.auth.uid;
-      allow update, delete: if false;
-    }
-
-    /**
-     * @description Stores community metadata, including members.
-     * @path /communities/{communityId}
-     * @allow (get, list) Any authenticated user can read community info and list all communities.
-     * @allow (create, update) Authenticated users can create communities and join/leave them by modifying the `members` array.
-     * @principle Allows discovery of communities and enables membership management.
-     */
-    match /communities/{communityId} {
-      allow get, list: if isSignedIn();
-      allow create: if isSignedIn();
-      // Allow users to add/remove themselves from the members array
-      allow update: if isSignedIn() && (
-          request.auth.uid in request.resource.data.members ||
-          !(request.auth.uid in resource.data.members)
-      );
     }
   }
 }
