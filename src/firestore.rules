@@ -165,8 +165,10 @@ service cloud.firestore {
        * @deny (update) Updates are not needed for this simple reference.
        */
       match /communities/{communityId} {
-          allow get, list: if isOwner(userId);
-          allow create, delete: if isOwner(userId);
+          allow get: if isOwner(userId);
+          allow list: if isOwner(userId);
+          allow create: if isOwner(userId);
+          allow delete: if isOwner(userId);
           allow update: if false;
       }
     }
