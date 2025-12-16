@@ -82,14 +82,13 @@ const LinkedinIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 export function Footer() {
-    const [year, setYear] = useState<number | null>(null);
-    const { setLanguage } = useLanguage();
+  const [year, setYear] = useState<number | null>(null);
+  const { setLanguage } = useLanguage();
 
-
-    useEffect(() => {
-        // This code runs only on the client, after hydration
-        setYear(new Date().getFullYear());
-    }, []);
+  useEffect(() => {
+    // This code runs only on the client, after hydration
+    setYear(new Date().getFullYear());
+  }, []);
 
   return (
     <footer className="bg-card border-t">
@@ -165,7 +164,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-8 text-center text-sm text-muted-foreground">
-          © {year} Dream Bridge. All rights reserved.
+          © {year || new Date().getFullYear()} Dream Bridge. All rights reserved.
         </div>
       </div>
     </footer>
