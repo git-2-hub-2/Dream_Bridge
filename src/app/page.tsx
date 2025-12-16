@@ -24,6 +24,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useLanguage } from '@/components/language-provider';
 import { content } from '@/lib/home-content';
+import { useUser } from '@/firebase';
 
 
 const heroImage = PlaceHolderImages.find((img) => img.id === 'hero');
@@ -46,9 +47,29 @@ const testimonial2Image = PlaceHolderImages.find(
 export default function Home() {
   const { language } = useLanguage();
   const pageContent = content[language];
+  const { user, isUserLoading } = useUser();
 
   return (
     <div className="flex flex-col">
+       {!isUserLoading && !user && (
+         <section className="w-full py-8 bg-accent/20 border-b border-accent/50">
+            <div className="container mx-auto px-4 md:px-6 text-center">
+                <div className="max-w-3xl mx-auto">
+                    <h2 className="text-xl font-semibold">Please log in to continue and access all features.</h2>
+                    <p className="mt-2 text-muted-foreground">Join Dream Bridge to start your journey of self-discovery.</p>
+                     <div className="mt-6 flex justify-center gap-4">
+                        <Button asChild size="lg">
+                            <Link href="/login">Login</Link>
+                        </Button>
+                         <Button asChild size="lg" variant="secondary">
+                            <Link href="/signup">Sign Up</Link>
+                        </Button>
+                    </div>
+                </div>
+            </div>
+         </section>
+       )}
+
       <section className="relative w-full py-20 md:py-32 lg:py-40 bg-card">
         <div className="container mx-auto px-4 md:px-6 text-center">
           <div className="max-w-3xl mx-auto">
@@ -348,3 +369,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
