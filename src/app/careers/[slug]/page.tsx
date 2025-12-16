@@ -11,11 +11,8 @@ import {
   CardFooter
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { DollarSign, BarChart, BookOpen, User, Star, Briefcase, Loader2 } from 'lucide-react';
+import { DollarSign, BarChart, BookOpen, User, Star, Briefcase } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { useUser } from '@/firebase';
-import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
 
 const careerData: Record<string, any> = {
   'software-engineer': {
@@ -802,7 +799,7 @@ const careerData: Record<string, any> = {
       { icon: BarChart, label: 'Job Growth', value: 'Varies' },
       { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Govt. & private sector)' },
     ],
-    groundReality: 'Highs: Playing a key role in feeding the world and making farming more sustainable. The work can involve a satisfying mix of lab research and hands-on fieldwork. Lows: Research can be slow, and funding can be dependent on grants. The work is often tied to seasonal cycles.',
+    groundReality: 'Highs: Playing a key role in feeding the world and make farming more sustainable. The work can involve a satisfying mix of lab research and hands-on fieldwork. Lows: Research can be slow, and funding can be dependent on grants. The work is often tied to seasonal cycles.',
     resources: [{ title: 'American Society of Agronomy', link: '#' }],
     exams: ['A bachelor\'s degree in agricultural science is a starting point; many roles require advanced degrees.'],
     keySkills: ['Biology', 'Chemistry', 'Research', 'Problem-Solving'],
@@ -1233,24 +1230,7 @@ const getCareerData = (slug: string) => {
 
 export default function CareerPage({ params }: { params: { slug: string } }) {
   const { slug } = params;
-  const { user, isUserLoading } = useUser();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (!isUserLoading && !user) {
-      router.push('/login');
-    }
-  }, [isUserLoading, user, router]);
-
   const data = getCareerData(slug);
-  
-  if (isUserLoading || !user) {
-    return (
-      <div className="flex items-center justify-center min-h-[calc(100vh-8rem)]">
-        <Loader2 className="h-16 w-16 animate-spin text-primary" />
-      </div>
-    );
-  }
 
   return (
     <div className="bg-background">
@@ -1350,5 +1330,3 @@ export default function CareerPage({ params }: { params: { slug: string } }) {
     </div>
   );
 }
-
-    
