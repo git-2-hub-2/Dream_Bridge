@@ -13,7 +13,7 @@ export function LoginStrip() {
   }
 
   return (
-    <div className="w-full bg-accent text-accent-foreground py-2 text-center text-sm">
+    <div className="w-full bg-primary text-primary-foreground py-2 text-center text-sm">
       <div className="container mx-auto flex items-center justify-center gap-4">
         <p>
           <span className="font-semibold">Login to continue</span> and access all features.
