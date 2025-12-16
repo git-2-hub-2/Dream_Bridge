@@ -80,11 +80,11 @@ export default function InterestQuizPage() {
     if (currentQuestionIndex < interestQuestionIds.length - 1) {
       setCurrentQuestionIndex(prev => prev + 1);
     } else {
-      // For now, we'll just log the answers.
-      // In the future, this will navigate to the next quiz section.
+      // When the last question is answered, navigate to the next section page
+      // We pass the answers and the next section's info
       console.log('Interest Quiz Completed:', answers);
-      alert('Interest quiz completed! The next quiz section is coming soon.');
-      router.push('/quiz');
+      // In a real app, you would save these answers to a global state (like Zustand or Context) or pass them
+      router.push(`/quiz/next-section?from=Interest&to=Aptitude&next_path=aptitude`);
     }
   };
 
