@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { useUser, useFirestore, useCollection, useMemoFirebase, deleteDocumentNonBlocking } from '@/firebase';
 import { collection, doc, arrayUnion, arrayRemove } from 'firebase/firestore';
 import { setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { Loader2, Users, Search, Plus, Check } from 'lucide-react';
@@ -24,11 +24,6 @@ export default function CommunityPage() {
 
   const [activeCommunity, setActiveCommunity] = useState<{ id: string; name: string } | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
-
-  const userDocRef = useMemoFirebase(() => {
-    if (!user || !firestore) return null;
-    return doc(firestore, 'users', user.uid);
-  }, [user, firestore]);
   
   const userCommunitiesQuery = useMemoFirebase(() => {
     if (!user || !firestore) return null;
@@ -54,13 +49,20 @@ export default function CommunityPage() {
 
   const handleLeaveCommunity = (communityId: string) => {
     if (!user || !firestore) return;
+    // Remove from the main community document's member list
     const communityRef = doc(firestore, 'communities', communityId);
     setDocumentNonBlocking(communityRef, {
       members: arrayRemove(user.uid)
     }, { merge: true });
     
-    // This is a non-blocking delete, so we need a different function
-    // For now, we leave the doc in the user's subcollection
+    // Remove the reference from the user's private subcollection
+    const userCommunityRef = doc(firestore, `users/${user.uid}/communities`, communityId);
+    deleteDocumentNonBlocking(userCommunityRef);
+
+    // If the user leaves the active community, reset the chat window
+    if(activeCommunity?.id === communityId) {
+        setActiveCommunity(null);
+    }
   };
 
   const filteredCommunities = allCommunities.filter(c =>
@@ -104,7 +106,11 @@ export default function CommunityPage() {
                                 <Avatar>
                                     <AvatarFallback>{community.name.charAt(0)}</AvatarFallback>
                                 </Avatar>
-                                <span className="font-medium">{community.name}</span>
+                                <span className="font-medium flex-1">{community.name}</span>
+                                 <Button size="sm" variant="outline" onClick={(e) => { e.stopPropagation(); handleLeaveCommunity(community.id)}}>
+                                    <Check className="h-4 w-4 mr-2"/>
+                                    Joined
+                                </Button>
                             </div>
                         ))}
                     </div>
