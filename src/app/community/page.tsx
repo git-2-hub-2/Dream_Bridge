@@ -6,13 +6,34 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection, query } from 'firebase/firestore';
+import { useUser } from '@/firebase';
 import { Loader2, Users, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import * as LucideIcons from 'lucide-react';
+import { careerTreeData } from '@/lib/career-tree-data';
+
+// A mapping from category name to icon.
+// We can expand this as needed.
+const categoryIconMapping: Record<string, keyof typeof LucideIcons> = {
+    'Business & Finance': 'Briefcase',
+    'Technology & Engineering': 'Code',
+    'Healthcare & Medicine': 'HeartPulse',
+    'Education & Training': 'GraduationCap',
+    'Arts, Media & Communication': 'Paintbrush',
+    'Law & Public Policy': 'Scale',
+    'Science & Research': 'FlaskConical',
+    'Hospitality & Tourism': 'Plane',
+    'Trades & Vocational Careers': 'Wrench',
+    'Government & Civil Services': 'Landmark',
+    'Agriculture & Environmental Studies': 'Leaf',
+    'Sports & Recreation': 'Bike',
+    'Social Work & Nonprofit Sector': 'Handshake',
+    'Transportation & Logistics': 'Ship',
+    'Energy & Utilities': 'Sun',
+    'Fashion & Design': 'Palette',
+};
 
 // Dynamically get the icon component from its name
 const LucideIcon = ({ name, ...props }: { name: string } & LucideIcons.LucideProps) => {
@@ -22,7 +43,6 @@ const LucideIcon = ({ name, ...props }: { name: string } & LucideIcons.LucidePro
 
 export default function CommunityPage() {
   const { user, isUserLoading } = useUser();
-  const firestore = useFirestore();
   const router = useRouter();
 
   useEffect(() => {
@@ -31,18 +51,16 @@ export default function CommunityPage() {
     }
   }, [user, isUserLoading, router]);
 
-  const communitiesQuery = useMemoFirebase(() => {
-    if (!firestore) return null;
-    return query(collection(firestore, 'communities'));
-  }, [firestore]);
 
-  const {
-    data: communities,
-    isLoading: areCommunitiesLoading,
-    error,
-  } = useCollection(communitiesQuery);
+  // We'll use the local careerTreeData for now to display communities.
+  const communities = careerTreeData.map(category => ({
+      id: category.name.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-'),
+      name: category.name,
+      description: `Discuss careers in ${category.name}.`,
+      icon: categoryIconMapping[category.name] || 'Users',
+  }));
 
-  if (isUserLoading || areCommunitiesLoading) {
+  if (isUserLoading) {
     return (
       <div className="flex h-screen items-center justify-center">
         <Loader2 className="h-16 w-16 animate-spin text-primary" />
@@ -61,12 +79,6 @@ export default function CommunityPage() {
           fields that interest you.
         </p>
       </div>
-
-      {error && (
-        <p className="text-center text-destructive">
-          Error loading communities. Please try again later.
-        </p>
-      )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
         {communities?.map((community) => (
