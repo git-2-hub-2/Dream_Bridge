@@ -92,7 +92,7 @@ export default function AptitudeQuizPage() {
       setCurrentQuestionIndex(prev => prev - 1);
     } else {
       // If on the first question, go back to the interest section completion page
-      router.push('/quiz/next-section?from=Interest&to=Aptitude&next_path=aptitude');
+      router.back();
     }
   };
 
