@@ -21,6 +21,7 @@ import { useUser, useFirestore, addDocumentNonBlocking } from '@/firebase';
 import { Loader2 } from 'lucide-react';
 import { quizQuestions, type QuizOption } from '@/lib/quiz-data';
 import { generateRoadmap, type RoadmapInput } from '@/ai/flows/personality-based-roadmap-generation';
+import { generateQuizSummary, type QuizSummaryInput } from '@/ai/flows/quiz-summary';
 import { collection } from 'firebase/firestore';
 
 type Answer = {
@@ -67,7 +68,7 @@ function AwarenessQuizComponent() {
           return [...prev, newAnswer];
         }
       } else {
-        const otherAnswersForDifferentQuestions = prev.filter(a => a.questionId !== questionId);
+         const otherAnswersForDifferentQuestions = prev.filter(a => a.questionId !== questionId);
         return [...otherAnswersForDifferentQuestions, newAnswer];
       }
     });
@@ -118,7 +119,7 @@ function AwarenessQuizComponent() {
         });
     });
 
-    // 2. Prepare data for the AI model
+    // 2. Prepare data for the AI models
     const organizedAnswers: Record<string, string[]> = {
         interest: [], skill: [], personality: [], learningStyle: [], value: [], aptitude: [], awareness: []
     };
@@ -128,20 +129,36 @@ function AwarenessQuizComponent() {
             organizedAnswers[answer.category].push(answer.value);
         }
     });
+    
+    const uniqueAnswers = (key: keyof typeof organizedAnswers) => [...new Set(organizedAnswers[key])].join(', ');
 
     const roadmapInput: RoadmapInput = {
-      personalityTraits: [...new Set(organizedAnswers.personality)].join(', '),
-      interests: [...new Set(organizedAnswers.interest)].join(', '),
-      skills: [...new Set([...organizedAnswers.skill, ...organizedAnswers.aptitude])].join(', '),
+      personalityTraits: uniqueAnswers('personality'),
+      interests: uniqueAnswers('interest'),
+      skills: uniqueAnswers('skill') + ', ' + uniqueAnswers('aptitude'),
       learningStyle: organizedAnswers.learningStyle?.[0] || 'Visual', 
     };
 
-    // 3. Call the AI model and navigate to results
+    const summaryInput: QuizSummaryInput = {
+      interests: uniqueAnswers('interest'),
+      skills: uniqueAnswers('skill'),
+      aptitude: uniqueAnswers('aptitude'),
+      personality: uniqueAnswers('personality'),
+      values: uniqueAnswers('value'),
+    }
+
+
+    // 3. Call the AI models and navigate to results
     try {
-        const result = await generateRoadmap(roadmapInput);
-        if (result.careerPaths) {
+        const [roadmapResult, summaryResult] = await Promise.all([
+          generateRoadmap(roadmapInput),
+          generateQuizSummary(summaryInput)
+        ]);
+        
+        if (roadmapResult.careerPaths) {
           const queryString = new URLSearchParams({
-            results: JSON.stringify(result.careerPaths),
+            results: JSON.stringify(roadmapResult.careerPaths),
+            summary: summaryResult.summary,
           }).toString();
           router.push(`/quiz/results?${queryString}`);
         } else {
@@ -219,18 +236,18 @@ function AwarenessQuizComponent() {
 
             {currentQuestion.isMultiSelect ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {currentQuestion.options.map((option) => (
+                  {currentQuestion.options.map((option, index) => (
                     <div
-                      key={option.value}
+                      key={`${option.value}-${index}`}
                       className="flex items-center space-x-3 rounded-lg border p-4 has-[:checked]:bg-accent"
                     >
                       <Checkbox
-                        id={`${currentQuestion.id}-${option.value}`}
+                        id={`${currentQuestion.id}-${option.value}-${index}`}
                         checked={answers.some(a => a.questionId === currentQuestion.id && a.value === option.value)}
                         onCheckedChange={() => handleAnswerChange(currentQuestion.id, option)}
                       />
                       <Label
-                        htmlFor={`${currentQuestion.id}-${option.value}`}
+                        htmlFor={`${currentQuestion.id}-${option.value}-${index}`}
                         className="font-medium cursor-pointer flex-1"
                       >
                         {option.text}
