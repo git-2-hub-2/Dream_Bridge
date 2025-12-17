@@ -1,10 +1,11 @@
+
 'use client';
 
 import Link from 'next/link';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Loader2, Sparkles, Compass, Map, MessagesSquare } from 'lucide-react';
+import { ArrowRight, Loader2, Sparkles, Compass, Map } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function QuizPage() {
@@ -39,7 +40,7 @@ export default function QuizPage() {
             </CardTitle>
             <CardDescription className="text-lg md:text-xl text-muted-foreground mt-2">
               {isMentor
-                ? "Explore the quiz to see the student experience."
+                ? "Feel free to take the quiz to understand the student experience."
                 : "Let's discover your unique career path."
               }
             </CardDescription>
