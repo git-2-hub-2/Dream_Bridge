@@ -6,7 +6,6 @@ import { Footer } from '@/components/layout/footer';
 import { ThemeProvider } from '@/components/theme-provider';
 import { LanguageProvider } from '@/components/language-provider';
 import { FirebaseClientProvider } from '@/firebase';
-import { Chatbot } from '@/components/chatbot/Chatbot';
 import { LoginStrip } from '@/components/layout/login-strip';
 import './globals.css';
 
@@ -49,7 +48,6 @@ export default function RootLayout({
                 <Header />
                 <main className="flex-1">{children}</main>
                 <Footer />
-                <Chatbot />
               </div>
               <Toaster />
             </FirebaseClientProvider>

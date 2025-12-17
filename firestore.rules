@@ -188,5 +188,36 @@ service cloud.firestore {
       allow update: if false;
       allow delete: if false;
     }
+
+    /**
+     * @description Stores metadata for community chat rooms.
+     * @path /communities/{communityId}
+     * @allow (get, list) Any authenticated user can read the list of communities.
+     * @deny (create, update, delete) Communities are managed by admins, not clients.
+     * @principle Allows all users to discover available chat rooms.
+     */
+    match /communities/{communityId} {
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Stores chat messages within a specific community.
+     * @path /community_messages/{communityId}/messages/{messageId}
+     * @allow (list) Any authenticated user can read messages in any public community.
+     * @allow (create) Any authenticated user can send a message. The `senderId` must match their own UID.
+     * @deny (update, delete) Users cannot edit or delete messages to maintain chat integrity.
+     * @principle Fosters open communication while ensuring message authenticity.
+     */
+    match /community_messages/{communityId}/messages/{messageId} {
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.senderId == request.auth.uid;
+      allow update: if false;
+      allow delete: if false;
+    }
   }
 }
