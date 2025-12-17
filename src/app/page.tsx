@@ -48,6 +48,7 @@ export default function Home() {
   const { language } = useLanguage();
   const pageContent = content[language];
   const { user, isUserLoading } = useUser();
+  const isMentor = user && !isUserLoading && user.providerData.some(p => p.providerId === 'password');
 
   return (
     <div className="flex flex-col">
@@ -55,20 +56,35 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-6 text-center">
           <div className="max-w-3xl mx-auto">
             <h1 className="text-4xl font-headline font-bold tracking-tighter sm:text-5xl md:text-6xl text-foreground dark:text-primary">
-              {pageContent.hero.title}
+              {isMentor ? 'Guide the Next Generation' : pageContent.hero.title}
             </h1>
             <p className="mt-4 text-lg text-muted-foreground md:text-xl">
-             {pageContent.hero.subtitle}
+             {isMentor ? 'Your expertise can make a world of difference. Connect with students, answer questions, and help shape the future.' : pageContent.hero.subtitle}
             </p>
             <div className="mt-8 flex justify-center gap-4">
-              <Button asChild size="lg" className="font-bold">
-                <Link href="/quiz">
-                  {pageContent.hero.cta1} <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="secondary" className="font-bold">
-                <Link href="/about">{pageContent.hero.cta2}</Link>
-              </Button>
+               {isMentor ? (
+                <>
+                  <Button asChild size="lg" className="font-bold">
+                    <Link href="/community">
+                      Go to Community Hub <ArrowRight className="ml-2 h-5 w-5" />
+                    </Link>
+                  </Button>
+                  <Button asChild size="lg" variant="secondary" className="font-bold">
+                    <Link href="/mentor/dashboard">Your Dashboard</Link>
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Button asChild size="lg" className="font-bold">
+                    <Link href="/quiz">
+                      {pageContent.hero.cta1} <ArrowRight className="ml-2 h-5 w-5" />
+                    </Link>
+                  </Button>
+                  <Button asChild size="lg" variant="secondary" className="font-bold">
+                    <Link href="/about">{pageContent.hero.cta2}</Link>
+                  </Button>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -350,5 +366,3 @@ export default function Home() {
     </div>
   );
 }
-
-    

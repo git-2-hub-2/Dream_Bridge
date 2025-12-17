@@ -23,8 +23,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Search, Filter } from 'lucide-react';
+import { Search, Filter, Info } from 'lucide-react';
 import { format } from 'date-fns';
+import { useUser } from '@/firebase';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+
 
 const blogPosts = [
   {
@@ -73,6 +76,23 @@ const ClientFormattedDate = ({ dateString }: { dateString: string }) => {
   return <>{formattedDate || '...'}</>;
 };
 
+function MentorBlogBanner() {
+  const { user, isUserLoading } = useUser();
+  const isMentor = user && !isUserLoading && user.providerData.some(p => p.providerId === 'password');
+
+  if (!isMentor) return null;
+
+  return (
+    <Alert className="mb-8 max-w-4xl mx-auto">
+      <Info className="h-4 w-4" />
+      <AlertTitle>Mentor View</AlertTitle>
+      <AlertDescription>
+        You are viewing the blog as a mentor. Use these articles to understand the topics and questions on students' minds.
+      </AlertDescription>
+    </Alert>
+  );
+}
+
 export default function BlogPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [sortOption, setSortOption] = useState('latest');
@@ -97,6 +117,7 @@ export default function BlogPage() {
 
   return (
     <div className="container mx-auto py-12 px-4 md:px-6">
+      <MentorBlogBanner />
       <div className="text-center mb-12">
         <h1 className="text-4xl font-headline font-bold tracking-tighter sm:text-5xl">
           The Dream Bridge Blog
