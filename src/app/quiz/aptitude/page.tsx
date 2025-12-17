@@ -1,8 +1,8 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { useState, useEffect, Suspense } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   Card,
   CardContent,
@@ -29,15 +29,16 @@ type Answer = {
 
 const aptitudeQuestionIds = Object.keys(quizQuestions).filter(id => quizQuestions[id].section === 'Aptitude');
 
-export default function AptitudeQuizPage() {
+function AptitudeQuizComponent() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   const { user, isUserLoading } = useUser();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const previousAnswers = JSON.parse(searchParams.get('answers') || '[]');
 
-  // Redirect if user not logged in
   useEffect(() => {
     if (!isUserLoading && !user) {
       router.push('/login');
@@ -54,11 +55,10 @@ export default function AptitudeQuizPage() {
     setAnswers((prev) => {
       const newAnswer: Answer = { questionId, value: option.value, category: option.category };
       if (isMultiSelect) {
-        const existingAnswersForQuestion = prev.filter(a => a.questionId === questionId);
-        const answerExists = existingAnswersForQuestion.some(a => a.value === option.value);
+        const existingAnswerIndex = prev.findIndex(a => a.questionId === questionId && a.value === option.value);
 
-        if (answerExists) {
-          return prev.filter(a => !(a.questionId === questionId && a.value === option.value));
+        if (existingAnswerIndex > -1) {
+          return prev.filter((_, index) => index !== existingAnswerIndex);
         } else {
           return [...prev, newAnswer];
         }
@@ -80,9 +80,14 @@ export default function AptitudeQuizPage() {
     if (currentQuestionIndex < aptitudeQuestionIds.length - 1) {
       setCurrentQuestionIndex(prev => prev + 1);
     } else {
-      console.log('Aptitude Quiz Completed:', answers);
-      // Navigate to the next transition page
-      router.push(`/quiz/next-section?from=Aptitude&to=Personality&next_path=personality`);
+      const allAnswers = [...previousAnswers, ...answers];
+      const queryParams = new URLSearchParams({
+        from: 'Aptitude',
+        to: 'Personality',
+        next_path: 'personality',
+        answers: JSON.stringify(allAnswers),
+      }).toString();
+      router.push(`/quiz/next-section?${queryParams}`);
     }
   };
 
@@ -91,7 +96,6 @@ export default function AptitudeQuizPage() {
     if (currentQuestionIndex > 0) {
       setCurrentQuestionIndex(prev => prev - 1);
     } else {
-      // If on the first question, go back to the interest section completion page
       router.back();
     }
   };
@@ -194,4 +198,12 @@ export default function AptitudeQuizPage() {
       </div>
     </div>
   );
+}
+
+export default function AptitudeQuizPage() {
+    return (
+        <Suspense fallback={<div>Loading...</div>}>
+            <AptitudeQuizComponent />
+        </Suspense>
+    )
 }

@@ -54,12 +54,11 @@ export default function InterestQuizPage() {
     setAnswers((prev) => {
       const newAnswer: Answer = { questionId, value: option.value, category: option.category };
       if (isMultiSelect) {
-        const existingAnswersForQuestion = prev.filter(a => a.questionId === questionId);
-        const answerExists = existingAnswersForQuestion.some(a => a.value === option.value);
+        const existingAnswerIndex = prev.findIndex(a => a.questionId === questionId && a.value === option.value);
 
-        if (answerExists) {
+        if (existingAnswerIndex > -1) {
           // If answer exists, remove it
-          return prev.filter(a => !(a.questionId === questionId && a.value === option.value));
+          return prev.filter((_, index) => index !== existingAnswerIndex);
         } else {
           // Otherwise, add it
           return [...prev, newAnswer];
@@ -83,11 +82,14 @@ export default function InterestQuizPage() {
     if (currentQuestionIndex < interestQuestionIds.length - 1) {
       setCurrentQuestionIndex(prev => prev + 1);
     } else {
-      // When the last question is answered, navigate to the next section page
-      // We pass the answers and the next section's info
       console.log('Interest Quiz Completed:', answers);
-      // In a real app, you would save these answers to a global state (like Zustand or Context) or pass them
-      router.push(`/quiz/next-section?from=Interest&to=Aptitude&next_path=aptitude`);
+      const queryParams = new URLSearchParams({
+        from: 'Interest',
+        to: 'Aptitude',
+        next_path: 'aptitude',
+        answers: JSON.stringify(answers),
+      }).toString();
+      router.push(`/quiz/next-section?${queryParams}`);
     }
   };
 

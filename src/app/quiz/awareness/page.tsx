@@ -1,8 +1,8 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { useState, useEffect, Suspense } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   Card,
   CardContent,
@@ -30,7 +30,7 @@ type Answer = {
 
 const awarenessQuestionIds = Object.keys(quizQuestions).filter(id => quizQuestions[id].section === 'Awareness');
 
-export default function AwarenessQuizPage() {
+function AwarenessQuizComponent() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -38,6 +38,8 @@ export default function AwarenessQuizPage() {
 
   const { user, isUserLoading } = useUser();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const previousAnswers: Answer[] = JSON.parse(searchParams.get('answers') || '[]');
 
   useEffect(() => {
     if (!isUserLoading && !user) {
@@ -55,11 +57,10 @@ export default function AwarenessQuizPage() {
     setAnswers((prev) => {
       const newAnswer: Answer = { questionId, value: option.value, category: option.category };
       if (isMultiSelect) {
-        const existingAnswersForQuestion = prev.filter(a => a.questionId === questionId);
-        const answerExists = existingAnswersForQuestion.some(a => a.value === option.value);
+         const existingAnswerIndex = prev.findIndex(a => a.questionId === questionId && a.value === option.value);
 
-        if (answerExists) {
-          return prev.filter(a => !(a.questionId === questionId && a.value === option.value));
+        if (existingAnswerIndex > -1) {
+          return prev.filter((_, index) => index !== existingAnswerIndex);
         } else {
           return [...prev, newAnswer];
         }
@@ -81,7 +82,6 @@ export default function AwarenessQuizPage() {
     if (currentQuestionIndex < awarenessQuestionIds.length - 1) {
       setCurrentQuestionIndex(prev => prev + 1);
     } else {
-      // Last question - trigger final submission
       handleSubmit();
     }
   };
@@ -97,15 +97,14 @@ export default function AwarenessQuizPage() {
 
   const handleSubmit = async () => {
     setIsLoading(true);
-
-    // NOTE: In a real app, you would retrieve answers from all previous sections
-    // from a global state manager (like Zustand or Context) here.
-    // For this example, we'll just use the answers from this section.
     
+    const allAnswers = [...previousAnswers, ...answers];
+
     const organizedAnswers: Record<string, string[]> = {
-        interest: [], skill: [], personality: [], learningStyle: [],
+        interest: [], skill: [], personality: [], learningStyle: [], value: [], aptitude: [], awareness: []
     };
-    answers.forEach(answer => {
+
+    allAnswers.forEach(answer => {
         if(answer.category && organizedAnswers[answer.category]) {
             organizedAnswers[answer.category].push(answer.value);
         }
@@ -115,7 +114,7 @@ export default function AwarenessQuizPage() {
       personalityTraits: [...new Set(organizedAnswers.personality)].join(', '),
       interests: [...new Set(organizedAnswers.interest)].join(', '),
       skills: [...new Set(organizedAnswers.skill)].join(', '),
-      learningStyle: 'Visual', // Placeholder
+      learningStyle: organizedAnswers.learningStyle?.[0] || 'Visual', 
     };
 
     try {
@@ -256,4 +255,13 @@ export default function AwarenessQuizPage() {
       </div>
     </div>
   );
+}
+
+
+export default function AwarenessQuizPage() {
+    return (
+        <Suspense fallback={<div>Loading...</div>}>
+            <AwarenessQuizComponent />
+        </Suspense>
+    )
 }

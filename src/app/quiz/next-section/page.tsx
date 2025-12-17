@@ -20,6 +20,14 @@ function NextSectionContent() {
   const fromSection = searchParams.get('from') || 'Previous';
   const toSection = searchParams.get('to') || 'Next';
   const nextPath = searchParams.get('next_path') || 'quiz';
+  const answers = searchParams.get('answers') || '[]';
+
+  const nextHref = {
+      pathname: `/quiz/${nextPath}`,
+      query: {
+          answers,
+      },
+  }
 
   return (
     <div className="py-12 md:py-20">
@@ -45,7 +53,7 @@ function NextSectionContent() {
           </CardContent>
           <CardFooter className="flex justify-center">
             <Button asChild size="lg">
-              <Link href={`/quiz/${nextPath}`}>
+              <Link href={nextHref}>
                 Start {toSection} Section <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>

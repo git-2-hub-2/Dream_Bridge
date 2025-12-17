@@ -1,8 +1,8 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { useState, useEffect, Suspense } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   Card,
   CardContent,
@@ -29,13 +29,15 @@ type Answer = {
 
 const personalityQuestionIds = Object.keys(quizQuestions).filter(id => quizQuestions[id].section === 'Personality');
 
-export default function PersonalityQuizPage() {
+function PersonalityQuizComponent() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   const { user, isUserLoading } = useUser();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const previousAnswers = JSON.parse(searchParams.get('answers') || '[]');
 
   useEffect(() => {
     if (!isUserLoading && !user) {
@@ -53,11 +55,10 @@ export default function PersonalityQuizPage() {
     setAnswers((prev) => {
       const newAnswer: Answer = { questionId, value: option.value, category: option.category };
       if (isMultiSelect) {
-        const existingAnswersForQuestion = prev.filter(a => a.questionId === questionId);
-        const answerExists = existingAnswersForQuestion.some(a => a.value === option.value);
+        const existingAnswerIndex = prev.findIndex(a => a.questionId === questionId && a.value === option.value);
 
-        if (answerExists) {
-          return prev.filter(a => !(a.questionId === questionId && a.value === option.value));
+        if (existingAnswerIndex > -1) {
+          return prev.filter((_, index) => index !== existingAnswerIndex);
         } else {
           return [...prev, newAnswer];
         }
@@ -79,8 +80,14 @@ export default function PersonalityQuizPage() {
     if (currentQuestionIndex < personalityQuestionIds.length - 1) {
       setCurrentQuestionIndex(prev => prev + 1);
     } else {
-      console.log('Personality Quiz Completed:', answers);
-      router.push(`/quiz/next-section?from=Personality&to=Values&next_path=values`);
+      const allAnswers = [...previousAnswers, ...answers];
+      const queryParams = new URLSearchParams({
+        from: 'Personality',
+        to: 'Values',
+        next_path: 'values',
+        answers: JSON.stringify(allAnswers),
+      }).toString();
+      router.push(`/quiz/next-section?${queryParams}`);
     }
   };
 
@@ -190,4 +197,12 @@ export default function PersonalityQuizPage() {
       </div>
     </div>
   );
+}
+
+export default function PersonalityQuizPage() {
+    return (
+        <Suspense fallback={<div>Loading...</div>}>
+            <PersonalityQuizComponent />
+        </Suspense>
+    )
 }
