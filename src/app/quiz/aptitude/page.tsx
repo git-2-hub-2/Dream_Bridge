@@ -149,12 +149,12 @@ export default function AptitudeQuizPage() {
                       className="flex items-center space-x-3 rounded-lg border p-4 has-[:checked]:bg-accent"
                     >
                       <Checkbox
-                        id={option.value}
+                        id={`${currentQuestion.id}-${option.value}`}
                         checked={answers.some(a => a.questionId === currentQuestion.id && a.value === option.value)}
                         onCheckedChange={() => handleAnswerChange(currentQuestion.id, option)}
                       />
                       <Label
-                        htmlFor={option.value}
+                        htmlFor={`${currentQuestion.id}-${option.value}`}
                         className="font-medium cursor-pointer flex-1"
                       >
                         {option.text}
@@ -173,8 +173,8 @@ export default function AptitudeQuizPage() {
               >
                  {currentQuestion.options.map(option => (
                       <div key={option.value} className="flex items-center space-x-3 rounded-lg border p-4 has-[:checked]:bg-accent">
-                          <RadioGroupItem value={option.value} id={option.value} />
-                          <Label htmlFor={option.value} className="cursor-pointer flex-1">{option.text}</Label>
+                          <RadioGroupItem value={option.value} id={`${currentQuestion.id}-${option.value}`} />
+                          <Label htmlFor={`${currentQuestion.id}-${option.value}`} className="cursor-pointer flex-1">{option.text}</Label>
                       </div>
                  ))}
               </RadioGroup>
