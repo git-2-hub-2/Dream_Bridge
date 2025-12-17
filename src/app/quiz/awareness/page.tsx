@@ -247,10 +247,10 @@ function AwarenessQuizComponent() {
                   }}
                   className="space-y-2"
               >
-                 {currentQuestion.options.map(option => (
-                      <div key={option.value} className="flex items-center space-x-3 rounded-lg border p-4 has-[:checked]:bg-accent">
-                          <RadioGroupItem value={option.value} id={`${currentQuestion.id}-${option.value}`} />
-                          <Label htmlFor={`${currentQuestion.id}-${option.value}`} className="cursor-pointer flex-1">{option.text}</Label>
+                 {currentQuestion.options.map((option, index) => (
+                      <div key={`${option.value}-${index}`} className="flex items-center space-x-3 rounded-lg border p-4 has-[:checked]:bg-accent">
+                          <RadioGroupItem value={option.value} id={`${currentQuestion.id}-${option.value}-${index}`} />
+                          <Label htmlFor={`${currentQuestion.id}-${option.value}-${index}`} className="cursor-pointer flex-1">{option.text}</Label>
                       </div>
                  ))}
               </RadioGroup>

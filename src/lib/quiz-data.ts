@@ -497,8 +497,8 @@ export const quizQuestions: Record<string, QuizQuestion> = {
     question: 'What do you think a "Software Engineer" does most of their day?',
     options: [
       { text: 'Writes code and builds applications.', value: 'Correct', category: 'awareness' },
-      { text: 'Fixes computers and hardware.', value: 'Incorrect', category: 'awareness' },
-      { text: 'Manages the company\'s website content.', value: 'Incorrect', category: 'awareness' },
+      { text: 'Fixes computers and hardware.', value: 'Incorrect-1', category: 'awareness' },
+      { text: 'Manages the company\'s website content.', value: 'Incorrect-2', category: 'awareness' },
       { text: 'I have no idea.', value: 'Unsure', category: 'awareness' },
     ],
   },
@@ -507,10 +507,10 @@ export const quizQuestions: Record<string, QuizQuestion> = {
     section: 'Awareness',
     question: 'Which of these fields do you think has the highest potential for job growth in the next 10 years?',
     options: [
-      { text: 'Technology and Artificial Intelligence', value: 'High Growth', category: 'awareness' },
-      { text: 'Traditional Manufacturing', value: 'Low Growth', category: 'awareness' },
-      { text: 'Healthcare for an aging population', value: 'High Growth', category: 'awareness' },
-      { text: 'Print Journalism', value: 'Low Growth', category: 'awareness' },
+      { text: 'Technology and Artificial Intelligence', value: 'High Growth-1', category: 'awareness' },
+      { text: 'Traditional Manufacturing', value: 'Low Growth-1', category: 'awareness' },
+      { text: 'Healthcare for an aging population', value: 'High Growth-2', category: 'awareness' },
+      { text: 'Print Journalism', value: 'Low Growth-2', category: 'awareness' },
     ],
   },
   awareness_q4: {
@@ -528,10 +528,10 @@ export const quizQuestions: Record<string, QuizQuestion> = {
     section: 'Awareness',
     question: 'Have you ever talked to someone about their job to learn what they do?',
     options: [
-      { text: 'Yes, I\'ve interviewed a family member or friend.', value: 'Yes', category: 'awareness' },
-      { text: 'Yes, at a career fair or school event.', value: 'Yes', category: 'awareness' },
-      { text: 'No, I haven\'t had the opportunity.', value: 'No', category: 'awareness' },
-      { text: 'No, it never occurred to me.', value: 'No', category: 'awareness' },
+      { text: 'Yes, I\'ve interviewed a family member or friend.', value: 'Yes-1', category: 'awareness' },
+      { text: 'Yes, at a career fair or school event.', value: 'Yes-2', category: 'awareness' },
+      { text: 'No, I haven\'t had the opportunity.', value: 'No-1', category: 'awareness' },
+      { text: 'No, it never occurred to me.', value: 'No-2', category: 'awareness' },
     ],
   },
   awareness_q6: {
@@ -539,10 +539,10 @@ export const quizQuestions: Record<string, QuizQuestion> = {
     section: 'Awareness',
     question: 'Which career path do you think generally requires the most years of university education?',
     options: [
-      { text: 'Graphic Designer', value: 'Less', category: 'awareness' },
+      { text: 'Graphic Designer', value: 'Less-1', category: 'awareness' },
       { text: 'Physician / Doctor', value: 'Most', category: 'awareness' },
-      { text: 'Electrician', value: 'Less', category: 'awareness' },
-      { text: 'Marketing Manager', value: 'Less', category: 'awareness' },
+      { text: 'Electrician', value: 'Less-2', category: 'awareness' },
+      { text: 'Marketing Manager', value: 'Less-3', category: 'awareness' },
     ],
   },
   awareness_q7: {
