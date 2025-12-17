@@ -81,8 +81,8 @@ export default function AptitudeQuizPage() {
       setCurrentQuestionIndex(prev => prev + 1);
     } else {
       console.log('Aptitude Quiz Completed:', answers);
-      alert('Aptitude quiz completed! The next quiz section is coming soon.');
-      router.push('/quiz');
+      // Navigate to the next transition page
+      router.push(`/quiz/next-section?from=Aptitude&to=Personality&next_path=personality`);
     }
   };
 
@@ -91,7 +91,7 @@ export default function AptitudeQuizPage() {
     if (currentQuestionIndex > 0) {
       setCurrentQuestionIndex(prev => prev - 1);
     } else {
-      // If on the first question, go back to the interest section completion page or main quiz page
+      // If on the first question, go back to the interest section completion page
       router.push('/quiz/next-section?from=Interest&to=Aptitude&next_path=aptitude');
     }
   };
