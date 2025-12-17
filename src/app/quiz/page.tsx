@@ -40,7 +40,7 @@ export default function QuizPage() {
             </CardTitle>
             <CardDescription className="text-lg md:text-xl text-muted-foreground mt-2">
               {isMentor
-                ? "Thank you for guiding the next generation."
+                ? "Explore the quiz to see the student experience."
                 : "Let's discover your unique career path."
               }
             </CardDescription>
@@ -48,24 +48,16 @@ export default function QuizPage() {
           <CardContent>
             <p className="max-w-2xl mx-auto mb-8">
               {isMentor
-                ? "This is where students take the career discovery quiz. As a mentor, your expertise is invaluable in the community forums where you can answer questions and share your experience."
+                ? "Feel free to take the quiz to understand the questions and the kind of personalized roadmap your students will receive. Your results will not be saved."
                 : "This short quiz is designed to understand your personality, interests, and strengths. Based on your answers, our AI will generate a personalized roadmap of potential careers that you might love."
               }
             </p>
             {user ? (
-              isMentor ? (
-                <Button asChild size="lg">
-                  <Link href="/community">
-                    Go to the Community Hub <MessagesSquare className="ml-2 h-5 w-5" />
-                  </Link>
-                </Button>
-              ) : (
                 <Button asChild size="lg">
                   <Link href="/quiz/interest">
-                    To the quiz <ArrowRight className="ml-2 h-5 w-5" />
+                    Take the Quiz <ArrowRight className="ml-2 h-5 w-5" />
                   </Link>
                 </Button>
-              )
             ) : (
               <Button asChild size="lg">
                 <Link href="/login">
