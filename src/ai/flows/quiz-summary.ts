@@ -11,7 +11,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 
-export const QuizSummaryInputSchema = z.object({
+const QuizSummaryInputSchema = z.object({
   interests: z.string().describe("A comma-separated list of the user's interests."),
   skills: z.string().describe("A comma-separated list of the user's self-identified skills."),
   aptitude: z.string().describe("A comma-separated list of the user's demonstrated aptitudes."),
@@ -20,7 +20,7 @@ export const QuizSummaryInputSchema = z.object({
 });
 export type QuizSummaryInput = z.infer<typeof QuizSummaryInputSchema>;
 
-export const QuizSummaryOutputSchema = z.object({
+const QuizSummaryOutputSchema = z.object({
   summary: z.string().describe('A 3-4 sentence narrative summarizing the user\'s quiz results in an encouraging and insightful tone.'),
 });
 export type QuizSummaryOutput = z.infer<typeof QuizSummaryOutputSchema>;
