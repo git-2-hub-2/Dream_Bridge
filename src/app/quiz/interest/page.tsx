@@ -65,8 +65,8 @@ export default function InterestQuizPage() {
         }
       } else {
         // For single-select (RadioGroup), always replace the existing answer for the question
-        const otherAnswers = prev.filter(a => a.questionId !== questionId);
-        return [...otherAnswers, newAnswer];
+        const otherAnswersForDifferentQuestions = prev.filter(a => a.questionId !== questionId);
+        return [...otherAnswersForDifferentQuestions, newAnswer];
       }
     });
   };
@@ -82,7 +82,6 @@ export default function InterestQuizPage() {
     if (currentQuestionIndex < interestQuestionIds.length - 1) {
       setCurrentQuestionIndex(prev => prev + 1);
     } else {
-      console.log('Interest Quiz Completed:', answers);
       const queryParams = new URLSearchParams({
         from: 'Interest',
         to: 'Aptitude',
@@ -97,6 +96,8 @@ export default function InterestQuizPage() {
     setError(null);
     if (currentQuestionIndex > 0) {
       setCurrentQuestionIndex(prev => prev - 1);
+    } else {
+      router.push('/quiz');
     }
   };
 

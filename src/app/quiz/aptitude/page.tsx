@@ -63,8 +63,8 @@ function AptitudeQuizComponent() {
           return [...prev, newAnswer];
         }
       } else {
-        const otherAnswers = prev.filter(a => a.questionId !== questionId);
-        return [...otherAnswers, newAnswer];
+        const otherAnswersForDifferentQuestions = prev.filter(a => a.questionId !== questionId);
+        return [...otherAnswersForDifferentQuestions, newAnswer];
       }
     });
   };

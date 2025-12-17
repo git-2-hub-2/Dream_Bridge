@@ -17,10 +17,11 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Progress } from '@/components/ui/progress';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { useUser } from '@/firebase';
+import { useUser, useFirestore, addDocumentNonBlocking } from '@/firebase';
 import { Loader2 } from 'lucide-react';
 import { quizQuestions, type QuizOption } from '@/lib/quiz-data';
 import { generateRoadmap, type RoadmapInput } from '@/ai/flows/personality-based-roadmap-generation';
+import { collection } from 'firebase/firestore';
 
 type Answer = {
   questionId: string;
@@ -37,6 +38,7 @@ function AwarenessQuizComponent() {
   const [isLoading, setIsLoading] = useState(false);
 
   const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
   const router = useRouter();
   const searchParams = useSearchParams();
   const previousAnswers: Answer[] = JSON.parse(searchParams.get('answers') || '[]');
@@ -65,8 +67,8 @@ function AwarenessQuizComponent() {
           return [...prev, newAnswer];
         }
       } else {
-        const otherAnswers = prev.filter(a => a.questionId !== questionId);
-        return [...otherAnswers, newAnswer];
+        const otherAnswersForDifferentQuestions = prev.filter(a => a.questionId !== questionId);
+        return [...otherAnswersForDifferentQuestions, newAnswer];
       }
     });
   };
@@ -96,10 +98,27 @@ function AwarenessQuizComponent() {
   };
 
   const handleSubmit = async () => {
+    if (!user || !firestore) {
+        setError('Could not submit results. User or database not available.');
+        return;
+    }
     setIsLoading(true);
     
     const allAnswers = [...previousAnswers, ...answers];
 
+    // 1. Save all raw answers to Firestore
+    const responsesRef = collection(firestore, 'users', user.uid, 'personality_quiz_responses');
+    allAnswers.forEach(answer => {
+        addDocumentNonBlocking(responsesRef, {
+            userId: user.uid,
+            questionId: answer.questionId,
+            response: answer.value,
+            category: answer.category,
+            createdAt: new Date().toISOString(),
+        });
+    });
+
+    // 2. Prepare data for the AI model
     const organizedAnswers: Record<string, string[]> = {
         interest: [], skill: [], personality: [], learningStyle: [], value: [], aptitude: [], awareness: []
     };
@@ -113,21 +132,16 @@ function AwarenessQuizComponent() {
     const roadmapInput: RoadmapInput = {
       personalityTraits: [...new Set(organizedAnswers.personality)].join(', '),
       interests: [...new Set(organizedAnswers.interest)].join(', '),
-      skills: [...new Set(organizedAnswers.skill)].join(', '),
+      skills: [...new Set([...organizedAnswers.skill, ...organizedAnswers.aptitude])].join(', '),
       learningStyle: organizedAnswers.learningStyle?.[0] || 'Visual', 
     };
 
+    // 3. Call the AI model and navigate to results
     try {
         const result = await generateRoadmap(roadmapInput);
         if (result.careerPaths) {
-          const answersToSave = {
-              personalityTraits: [...new Set(organizedAnswers.personality)],
-              interests: [...new Set(organizedAnswers.interest)],
-              skills: [...new Set(organizedAnswers.skill)],
-          };
           const queryString = new URLSearchParams({
             results: JSON.stringify(result.careerPaths),
-            answers: JSON.stringify(answersToSave),
           }).toString();
           router.push(`/quiz/results?${queryString}`);
         } else {

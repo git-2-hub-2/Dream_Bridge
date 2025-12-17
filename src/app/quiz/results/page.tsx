@@ -14,8 +14,8 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Sparkles, Loader2 } from 'lucide-react';
-import { useUser, useFirestore, addDocumentNonBlocking, setDocumentNonBlocking } from '@/firebase';
-import { collection, doc } from 'firebase/firestore';
+import { useUser, useFirestore, addDocumentNonBlocking } from '@/firebase';
+import { collection } from 'firebase/firestore';
 
 type CareerPath = {
   slug: string;
@@ -23,34 +23,23 @@ type CareerPath = {
   description: string;
 };
 
-type QuizAnswers = {
-    personalityTraits: string[];
-    interests: string[];
-    skills: string[];
-}
-
 function ResultsDisplay() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const { user } = useUser();
   const firestore = useFirestore();
 
-  const { careerPaths, quizAnswers } = useMemo(() => {
+  const careerPaths = useMemo(() => {
     const resultsParam = searchParams.get('results');
-    const answersParam = searchParams.get('answers');
     let paths: CareerPath[] = [];
-    let answers: QuizAnswers = { personalityTraits: [], interests: [], skills: [] };
     try {
       if (resultsParam) {
         paths = JSON.parse(resultsParam);
       }
-      if(answersParam) {
-        answers = JSON.parse(answersParam);
-      }
     } catch (error) {
-      console.error('Failed to parse results or answers:', error);
+      console.error('Failed to parse results:', error);
     }
-    return { careerPaths: paths, quizAnswers: answers };
+    return paths;
   }, [searchParams]);
 
   useEffect(() => {
@@ -62,33 +51,16 @@ function ResultsDisplay() {
         generationDate: new Date().toISOString(),
       });
     }
-
-    if (user && firestore && (quizAnswers.personalityTraits.length > 0 || quizAnswers.interests.length > 0 || quizAnswers.skills.length > 0)) {
-        const responsesRef = collection(firestore, 'users', user.uid, 'personality_quiz_responses');
-        
-        const allResponses = [
-            ...quizAnswers.personalityTraits.map(r => ({ questionId: 'personality', response: r })),
-            ...quizAnswers.interests.map(r => ({ questionId: 'interests', response: r })),
-            ...quizAnswers.skills.map(r => ({ questionId: 'skills', response: r })),
-        ];
-
-        allResponses.forEach(item => {
-             addDocumentNonBlocking(responsesRef, {
-                userId: user.uid,
-                questionId: item.questionId,
-                response: item.response,
-                createdAt: new Date().toISOString(),
-            });
-        });
-    }
-  }, [user, firestore, careerPaths, quizAnswers]);
+  }, [user, firestore, careerPaths]);
 
 
   if (careerPaths.length === 0) {
     return (
       <div className="text-center">
         <p className="text-muted-foreground mb-4">Sorry, we couldn't generate your career paths. Please try the quiz again.</p>
-        <Button onClick={() => router.push('/quiz/start')}>Take Quiz Again</Button>
+        <Button asChild>
+            <Link href="/quiz">Take Quiz Again</Link>
+        </Button>
       </div>
     );
   }
@@ -123,7 +95,9 @@ function ResultsDisplay() {
           </CardContent>
            <CardFooter className="flex-col gap-4 pt-6">
               <p className="text-sm text-muted-foreground">This is just a starting point. The most important thing is to stay curious and keep learning!</p>
-              <Button onClick={() => router.push('/dashboard')} variant="outline">View in Dashboard</Button>
+              <Button asChild variant="outline">
+                <Link href="/dashboard">View in Dashboard</Link>
+              </Button>
           </CardFooter>
         </Card>
       </div>
