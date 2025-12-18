@@ -33,15 +33,12 @@ export default function NewPostPage() {
   const isLoading = isUserLoading || isUserDataLoading;
 
   useEffect(() => {
-    // If not loading and there's no user, redirect to login
     if (!isLoading && !user) {
       router.replace('/login?redirect=/blog/new');
       return;
     }
-    // If not loading and we have user data, check the user type
     if (!isLoading && userData) {
       if (userData.userType !== 'mentor') {
-        // If not a mentor, redirect to the blog page
         router.replace('/blog');
       }
     }
@@ -56,7 +53,6 @@ export default function NewPostPage() {
     );
   }
 
-  // Render this only if the user is a mentor
   if (userData?.userType === 'mentor') {
     return (
       <div className="container mx-auto py-12 px-4 md:px-6 max-w-3xl">
@@ -83,7 +79,7 @@ export default function NewPostPage() {
               </div>
                <div className="space-y-2">
                 <Label htmlFor="thumbnail">Thumbnail Image</Label>
-                <Input id="thumbnail" type="file" />
+                <Input id="thumbnail" type="file" className="file:bg-primary file:text-primary-foreground hover:file:bg-primary/90 file:rounded-md file:px-3 file:py-2 file:mr-4" />
                 <p className="text-sm text-muted-foreground">Upload an image that will appear at the top of your post.</p>
               </div>
               <div className="space-y-2">
