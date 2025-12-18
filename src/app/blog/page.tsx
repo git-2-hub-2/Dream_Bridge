@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
@@ -23,10 +22,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Search, Filter, Info } from 'lucide-react';
+import { Search, Filter, Info, PlusCircle } from 'lucide-react';
 import { format } from 'date-fns';
-import { useUser } from '@/firebase';
+import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { doc } from 'firebase/firestore';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
 
 
 const blogPosts = [
@@ -76,20 +77,39 @@ const ClientFormattedDate = ({ dateString }: { dateString: string }) => {
   return <>{formattedDate || '...'}</>;
 };
 
-function MentorBlogBanner() {
+function MentorActions() {
   const { user, isUserLoading } = useUser();
-  const isMentor = user && !isUserLoading && user.providerData.some(p => p.providerId === 'password');
+  const firestore = useFirestore();
+
+  const userDocRef = useMemoFirebase(() => {
+    if (!user || !firestore) return null;
+    return doc(firestore, 'users', user.uid);
+  }, [user, firestore]);
+  const { data: userData, isLoading: isUserDataLoading } = useDoc(userDocRef);
+
+  const isLoading = isUserLoading || isUserDataLoading;
+  const isMentor = !isLoading && userData?.userType === 'mentor';
 
   if (!isMentor) return null;
 
   return (
-    <Alert className="mb-8 max-w-4xl mx-auto">
-      <Info className="h-4 w-4" />
-      <AlertTitle>Mentor View</AlertTitle>
-      <AlertDescription>
-        You are viewing the blog as a mentor. Use these articles to understand the topics and questions on students' minds.
-      </AlertDescription>
-    </Alert>
+    <div className="max-w-4xl mx-auto mb-8 space-y-4">
+        <Alert>
+          <Info className="h-4 w-4" />
+          <AlertTitle>Mentor View</AlertTitle>
+          <AlertDescription>
+            You are viewing the blog as a mentor. Use these articles to understand student perspectives, or contribute your own.
+          </AlertDescription>
+        </Alert>
+        <div className="flex justify-end">
+            <Button asChild>
+                <Link href="/blog/new">
+                    <PlusCircle className="mr-2 h-4 w-4" />
+                    Create New Post
+                </Link>
+            </Button>
+        </div>
+    </div>
   );
 }
 
@@ -117,7 +137,7 @@ export default function BlogPage() {
 
   return (
     <div className="container mx-auto py-12 px-4 md:px-6">
-      <MentorBlogBanner />
+      <MentorActions />
       <div className="text-center mb-12">
         <h1 className="text-4xl font-headline font-bold tracking-tighter sm:text-5xl">
           The Dream Bridge Blog
