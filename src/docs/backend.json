@@ -208,6 +208,49 @@
         "createdAt"
       ]
     },
+    "QuizSuggestion": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "QuizSuggestion",
+      "type": "object",
+      "description": "Represents a quiz question suggestion submitted by a mentor.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the suggestion."
+        },
+        "mentorId": {
+          "type": "string",
+          "description": "The UID of the mentor who submitted the suggestion."
+        },
+        "mentorName": {
+          "type": "string",
+          "description": "Name of the mentor submitting the suggestion."
+        },
+        "suggestion": {
+          "type": "string",
+          "description": "The suggested question or feedback."
+        },
+        "options": {
+          "type": "array",
+          "description": "An array of suggested answer options for the question.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp of when the suggestion was submitted.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "mentorId",
+        "mentorName",
+        "suggestion",
+        "createdAt"
+      ]
+    },
     "Community": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Community",
@@ -222,16 +265,15 @@
           "type": "string",
           "description": "The display name of the community (e.g., 'Technology & Engineering')."
         },
-        "description": {
-          "type": "string",
-          "description": "A short description of the community."
-        },
-        "icon": {
-          "type": "string",
-          "description": "The name of a lucide-react icon to represent the community."
+        "members": {
+          "type": "array",
+          "description": "An array of user UIDs who are members of this community.",
+          "items": {
+            "type": "string"
+          }
         }
       },
-      "required": ["id", "name", "description", "icon"]
+      "required": ["id", "name"]
     },
     "ChatMessage": {
       "$schema": "http://json-schema.org/draft-07/schema#",
@@ -251,10 +293,6 @@
           "type": "string",
           "description": "The UID of the user who sent the message."
         },
-        "senderUserType": {
-            "type": "string",
-            "description": "The type of user who sent the message (e.g. 'student', 'mentor')."
-        },
         "senderName": {
           "type": "string",
           "description": "The display name of the user who sent the message."
@@ -270,7 +308,29 @@
           "format": "date-time"
         }
       },
-      "required": ["content", "senderId", "senderUserType", "senderName", "createdAt"]
+      "required": ["id", "content", "senderId", "senderName", "createdAt"]
+    },
+    "BlogPost": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "BlogPost",
+      "type": "object",
+      "description": "Represents a blog post written by a mentor.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the blog post." },
+        "slug": { "type": "string", "description": "URL-friendly slug for the blog post." },
+        "title": { "type": "string", "description": "The title of the blog post." },
+        "excerpt": { "type": "string", "description": "A short summary of the blog post." },
+        "content": { "type": "string", "description": "The full content of the blog post in Markdown format." },
+        "thumbnailUrl": { "type": "string", "description": "URL of the thumbnail image.", "format": "uri" },
+        "authorId": { "type": "string", "description": "The UID of the mentor who wrote the post." },
+        "authorName": { "type": "string", "description": "The name of the mentor author." },
+        "authorAvatar": { "type": "string", "description": "The URL for the author's avatar.", "format": "uri" },
+        "createdAt": { "type": "string", "description": "Timestamp when the post was created.", "format": "date-time" },
+        "updatedAt": { "type": "string", "description": "Timestamp when the post was last updated.", "format": "date-time" },
+        "published": { "type": "boolean", "description": "Whether the post is published or a draft." },
+        "tags": { "type": "array", "description": "An array of tags for the blog post.", "items": { "type": "string" } }
+      },
+      "required": ["id", "slug", "title", "content", "authorId", "authorName", "createdAt", "updatedAt", "published"]
     }
   },
   "auth": {
@@ -390,13 +450,29 @@
         }
       },
       {
+        "path": "/quiz_suggestions/{suggestionId}",
+        "definition": {
+          "entityName": "QuizSuggestion",
+          "schema": {
+            "$ref": "#/backend/entities/QuizSuggestion"
+          },
+          "description": "Stores quiz question suggestions submitted by mentors. Writeable by mentors, but not readable by clients.",
+          "params": [
+            {
+              "name": "suggestionId",
+              "description": "The unique identifier for the quiz suggestion."
+            }
+          ]
+        }
+      },
+      {
         "path": "/communities/{communityId}",
         "definition": {
           "entityName": "Community",
           "schema": {
             "$ref": "#/backend/entities/Community"
           },
-          "description": "Stores community metadata, such as name and description. Readable by any authenticated user.",
+          "description": "Stores community metadata, such as name and member list.",
           "params": [
             {
               "name": "communityId",
@@ -412,7 +488,7 @@
           "schema": {
             "$ref": "#/backend/entities/ChatMessage"
           },
-          "description": "Stores chat messages for a specific community. Readable and writable by any authenticated user.",
+          "description": "Stores chat messages for a specific community.",
           "params": [
             {
               "name": "communityId",
@@ -424,10 +500,24 @@
             }
           ]
         }
+      },
+      {
+        "path": "/blog_posts/{postId}",
+        "definition": {
+          "entityName": "BlogPost",
+          "schema": {
+            "$ref": "#/backend/entities/BlogPost"
+          },
+          "description": "Stores blog posts created by mentors.",
+          "params": [
+            {
+              "name": "postId",
+              "description": "The unique identifier for the blog post."
+            }
+          ]
+        }
       }
     ],
     "reasoning": "The Firestore data structure is designed to support the Dream Bridge application, focusing on user management, personalized career roadmaps, and efficient data retrieval. The structure leverages path-based ownership for user-specific data and segregates data based on access needs to ensure secure and scalable operations. To achieve Authorization Independence and support the required QAPs, the following strategies are employed:\n\n1.  **Users Collection:** Stores user profiles with standard information. Access is restricted to the user themselves and potentially admins (using a separate `/roles_admin/{uid}` collection). Authorization is based on `request.auth.uid`.\n2.  **User-Owned Subcollections:** User-specific data such as `PersonalityQuizResponse`, `CareerRoadmap`, and `Notification` are stored in subcollections under each user's document (`/users/{userId}/personality_quiz_responses/{responseId}`, etc.). This establishes clear ownership, simplifying security rules and enabling efficient data retrieval.  This enables atomic operations and prevents the need for `get()` calls in security rules.\n\nQAPs (Rules are not Filters) is natively supported by the path-based ownership. Listing `personality_quiz_responses` is always scoped to a specific `userId`, preventing broad, unauthenticated queries.\n\nThis design promotes security, scalability, and ease of maintenance by adhering to the core principles of Authorization Independence, Clarity of Intent, and Structural Segregation."
   }
 }
-
-    

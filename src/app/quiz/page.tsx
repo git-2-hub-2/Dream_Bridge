@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useUser, useFirestore, useDoc, useMemoFirebase, addDocumentNonBlocking } from '@/firebase';
 import { doc, collection } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Loader2, Sparkles, Compass, Map, Lightbulb } from 'lucide-react';
+import { ArrowRight, Loader2, Sparkles, Compass, Map, Lightbulb, Plus, X } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Dialog,
@@ -22,6 +22,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
+import { Badge } from '@/components/ui/badge';
 
 
 export default function QuizPage() {
@@ -36,6 +37,8 @@ export default function QuizPage() {
   const { data: userData, isLoading: isUserDataLoading } = useDoc(userDocRef);
 
   const [suggestion, setSuggestion] = useState('');
+  const [options, setOptions] = useState<string[]>([]);
+  const [currentOption, setCurrentOption] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
@@ -50,6 +53,17 @@ export default function QuizPage() {
   }
   
   const isMentor = userData?.userType === 'mentor';
+
+  const handleAddOption = () => {
+      if(currentOption.trim() && !options.includes(currentOption.trim())) {
+          setOptions([...options, currentOption.trim()]);
+          setCurrentOption('');
+      }
+  }
+
+  const handleRemoveOption = (optionToRemove: string) => {
+      setOptions(options.filter(option => option !== optionToRemove));
+  }
 
   const handleSuggestionSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -70,6 +84,7 @@ export default function QuizPage() {
             mentorId: user.uid,
             mentorName: user.displayName,
             suggestion: suggestion,
+            options: options,
             createdAt: new Date().toISOString(),
         });
 
@@ -78,7 +93,10 @@ export default function QuizPage() {
             description: "Thank you for your feedback. Our team will review your suggestion.",
         });
 
+        // Reset form state
         setSuggestion('');
+        setOptions([]);
+        setCurrentOption('');
         setIsDialogOpen(false);
     } catch (error) {
         console.error("Error submitting suggestion:", error);
@@ -149,7 +167,7 @@ export default function QuizPage() {
                           <DialogTrigger asChild>
                             <Button variant="outline">Suggest a Question</Button>
                           </DialogTrigger>
-                          <DialogContent className="sm:max-w-[480px]">
+                          <DialogContent className="sm:max-w-lg">
                             <form onSubmit={handleSuggestionSubmit}>
                               <DialogHeader>
                                 <DialogTitle>Suggest a Question</DialogTitle>
@@ -158,8 +176,8 @@ export default function QuizPage() {
                                 </DialogDescription>
                               </DialogHeader>
                               <div className="grid gap-4 py-4">
-                                <div className="grid grid-cols-1 items-start gap-4">
-                                  <Label htmlFor="suggestion" className="sr-only">
+                                <div className="space-y-2">
+                                  <Label htmlFor="suggestion" className="text-left">
                                     Question Suggestion
                                   </Label>
                                   <Textarea
@@ -167,10 +185,43 @@ export default function QuizPage() {
                                     value={suggestion}
                                     onChange={(e) => setSuggestion(e.target.value)}
                                     placeholder="e.g., 'When you learn a new board game, do you prefer to read the rules first or jump right in and learn by playing?'"
-                                    className="col-span-3 min-h-[120px]"
+                                    className="min-h-[100px]"
                                     required
                                   />
                                 </div>
+                                <div className="space-y-2">
+                                  <Label htmlFor="option" className="text-left">
+                                    Answer Options (for multiple choice)
+                                  </Label>
+                                  <div className="flex gap-2">
+                                    <Input
+                                        id="option"
+                                        value={currentOption}
+                                        onChange={(e) => setCurrentOption(e.target.value)}
+                                        placeholder="Type an answer option"
+                                    />
+                                    <Button type="button" onClick={handleAddOption}>
+                                        <Plus className="h-4 w-4" />
+                                        <span className="sr-only">Add Option</span>
+                                    </Button>
+                                  </div>
+                                </div>
+                                {options.length > 0 && (
+                                    <div className="space-y-2">
+                                        <p className="text-sm font-medium">Suggested Options:</p>
+                                        <div className="flex flex-wrap gap-2">
+                                            {options.map(option => (
+                                                <Badge key={option} variant="secondary" className="flex items-center gap-1">
+                                                    {option}
+                                                    <button type="button" onClick={() => handleRemoveOption(option)} className="rounded-full hover:bg-muted-foreground/20">
+                                                        <X className="h-3 w-3"/>
+                                                        <span className="sr-only">Remove {option}</span>
+                                                    </button>
+                                                </Badge>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
                               </div>
                               <DialogFooter>
                                 <DialogClose asChild>
