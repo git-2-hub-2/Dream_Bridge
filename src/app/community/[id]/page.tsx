@@ -7,6 +7,8 @@ import {
   useCollection,
   useMemoFirebase,
   addDocumentNonBlocking,
+  updateDocumentNonBlocking,
+  deleteDocumentNonBlocking,
   useDoc,
 } from '@/firebase';
 import {
@@ -40,6 +42,9 @@ import {
   Sun,
   Palette,
   Star,
+  MoreHorizontal,
+  Edit,
+  Trash2,
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -48,6 +53,33 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { formatDistanceToNow } from 'date-fns';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+  DialogClose,
+} from '@/components/ui/dialog';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
 
 // A mapping from community ID to its display name and icon
 const communityDetails: Record<string, { name: string; icon: React.ElementType }> = {
@@ -76,12 +108,14 @@ export default function ChatRoomPage({ params }: { params: { id: string } }) {
   const router = useRouter();
   const [message, setMessage] = useState('');
   
+  const [editingMessage, setEditingMessage] = useState<any | null>(null);
+  const [editedContent, setEditedContent] = useState('');
+
   const userDocRef = useMemoFirebase(() => {
     if (!user || !firestore) return null;
     return doc(firestore, 'users', user.uid);
   }, [user, firestore]);
   const { data: userData, isLoading: isUserDataLoading } = useDoc(userDocRef);
-
 
   const messagesQuery = useMemoFirebase(() => {
     if (!firestore) return null;
@@ -112,6 +146,29 @@ export default function ChatRoomPage({ params }: { params: { id: string } }) {
       viewportRef.current.scrollTop = viewportRef.current.scrollHeight;
     }
   }, [messages]);
+  
+  const handleEditOpen = (msg: any) => {
+    setEditingMessage(msg);
+    setEditedContent(msg.content);
+  }
+
+  const handleEditSave = () => {
+    if (!firestore || !editingMessage || editedContent.trim() === '') return;
+
+    const messageRef = doc(firestore, 'community_messages', communityId, 'messages', editingMessage.id);
+    updateDocumentNonBlocking(messageRef, {
+        content: editedContent,
+        editedAt: serverTimestamp(),
+    });
+    setEditingMessage(null);
+    setEditedContent('');
+  }
+  
+  const handleDelete = (messageId: string) => {
+    if (!firestore) return;
+    const messageRef = doc(firestore, 'community_messages', communityId, 'messages', messageId);
+    deleteDocumentNonBlocking(messageRef);
+  };
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -178,8 +235,8 @@ export default function ChatRoomPage({ params }: { params: { id: string } }) {
               <div
                 key={msg.id}
                 className={cn(
-                  'flex items-start gap-3',
-                  isSender && 'justify-end'
+                  'flex items-start gap-3 group relative',
+                  isSender ? 'justify-end' : 'justify-start'
                 )}
               >
                 {!isSender && (
@@ -190,6 +247,45 @@ export default function ChatRoomPage({ params }: { params: { id: string } }) {
                     </AvatarFallback>
                   </Avatar>
                 )}
+                
+                {isSender && (
+                    <div className="absolute left-0 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity">
+                         <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                                <Button variant="ghost" size="icon" className="h-7 w-7">
+                                    <MoreHorizontal className="h-4 w-4" />
+                                </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent side="left">
+                                <DropdownMenuItem onClick={() => handleEditOpen(msg)}>
+                                    <Edit className="mr-2 h-4 w-4" />
+                                    <span>Edit</span>
+                                </DropdownMenuItem>
+                                <AlertDialog>
+                                    <AlertDialogTrigger asChild>
+                                        <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                                            <Trash2 className="mr-2 h-4 w-4 text-destructive" />
+                                            <span className="text-destructive">Delete</span>
+                                        </DropdownMenuItem>
+                                    </AlertDialogTrigger>
+                                    <AlertDialogContent>
+                                        <AlertDialogHeader>
+                                            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                            <AlertDialogDescription>
+                                                This action cannot be undone. This will permanently delete your message.
+                                            </AlertDialogDescription>
+                                        </AlertDialogHeader>
+                                        <AlertDialogFooter>
+                                            <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                            <AlertDialogAction onClick={() => handleDelete(msg.id)} className="bg-destructive hover:bg-destructive/90">Delete</AlertDialogAction>
+                                        </AlertDialogFooter>
+                                    </AlertDialogContent>
+                                </AlertDialog>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                    </div>
+                )}
+                
                 <div className={cn('max-w-xs md:max-w-md', isSender ? 'text-right' : 'text-left')}>
                     {showAvatarAndName && !isSender && (
                          <p className="text-xs text-muted-foreground font-semibold mb-1 flex items-center gap-1">
@@ -208,9 +304,11 @@ export default function ChatRoomPage({ params }: { params: { id: string } }) {
                     <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
                   </div>
                   <p className="text-xs text-muted-foreground mt-1">
+                    {msg.editedAt && 'edited · '}
                     {msg.createdAt?.toDate && formatDistanceToNow(msg.createdAt.toDate(), { addSuffix: true })}
                   </p>
                 </div>
+
                  {isSender && (
                   <Avatar className={cn('h-8 w-8', !showAvatarAndName && 'invisible')}>
                     <AvatarImage src={user?.photoURL || ''} />
@@ -224,6 +322,30 @@ export default function ChatRoomPage({ params }: { params: { id: string } }) {
           })}
         </div>
       </ScrollArea>
+        
+      {/* Edit Message Dialog */}
+      <Dialog open={!!editingMessage} onOpenChange={(isOpen) => !isOpen && setEditingMessage(null)}>
+        <DialogContent>
+            <DialogHeader>
+                <DialogTitle>Edit Message</DialogTitle>
+            </DialogHeader>
+            <div className="py-4">
+                <Label htmlFor="edit-message" className="sr-only">Edit Message</Label>
+                <Textarea 
+                    id="edit-message"
+                    value={editedContent}
+                    onChange={(e) => setEditedContent(e.target.value)}
+                    className="min-h-[100px]"
+                />
+            </div>
+            <DialogFooter>
+                <DialogClose asChild>
+                    <Button variant="outline">Cancel</Button>
+                </DialogClose>
+                <Button onClick={handleEditSave}>Save Changes</Button>
+            </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <footer className="border-t p-4 bg-background">
         <form onSubmit={handleSendMessage} className="relative">

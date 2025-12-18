@@ -107,11 +107,9 @@ service cloud.firestore {
      * @principle Restricts access to a user's own data tree and prevents user enumeration.
      */
     match /users/{userId} {
-      allow get: if isOwner(userId);
+      allow get, update, delete: if isOwner(userId);
       allow list: if false;
       allow create: if isOwner(userId) && hasValidUserDataOnCreate(userId);
-      allow update: if isExistingOwner(userId) && isUserDataImmutable();
-      allow delete: if isExistingOwner(userId);
 
       /**
        * @description Stores user-specific responses to personality quizzes.
@@ -121,11 +119,7 @@ service cloud.firestore {
        * @principle Enforces document ownership via path-based security for all operations.
        */
       match /personality_quiz_responses/{responseId} {
-        allow get: if isOwner(userId);
-        allow list: if isOwner(userId);
-        allow create: if isOwner(userId) && hasValidSubcollectionDataOnCreate(userId);
-        allow update: if isExistingOwner(userId) && isSubcollectionDataImmutable();
-        allow delete: if isExistingOwner(userId);
+        allow read, write: if isOwner(userId);
       }
 
       /**
@@ -136,11 +130,7 @@ service cloud.firestore {
        * @principle Enforces document ownership via path-based security for all operations.
        */
       match /career_roadmaps/{roadmapId} {
-        allow get: if isOwner(userId);
-        allow list: if isOwner(userId);
-        allow create: if isOwner(userId) && hasValidSubcollectionDataOnCreate(userId);
-        allow update: if isExistingOwner(userId) && isSubcollectionDataImmutable();
-        allow delete: if isExistingOwner(userId);
+        allow read, write: if isOwner(userId);
       }
 
       /**
@@ -151,11 +141,7 @@ service cloud.firestore {
        * @principle Enforces document ownership via path-based security for all operations.
        */
       match /notifications/{notificationId} {
-        allow get: if isOwner(userId);
-        allow list: if isOwner(userId);
-        allow create: if isOwner(userId) && hasValidSubcollectionDataOnCreate(userId);
-        allow update: if isExistingOwner(userId) && isSubcollectionDataImmutable();
-        allow delete: if isExistingOwner(userId);
+        allow read, write: if isOwner(userId);
       }
     }
 
@@ -167,11 +153,8 @@ service cloud.firestore {
      * @principle Provides public read-access for authenticated users while protecting data integrity by disallowing client writes.
      */
     match /questions/{questionId} {
-      allow get: if isSignedIn();
-      allow list: if isSignedIn();
-      allow create: if false;
-      allow update: if false;
-      allow delete: if false;
+      allow read: if isSignedIn();
+      allow write: if false;
     }
     
     /**
@@ -182,11 +165,8 @@ service cloud.firestore {
      * @principle Allows for public submission while keeping the data private and managed by backend processes only.
      */
     match /user_questions/{questionId} {
-      allow get: if false;
-      allow list: if false;
+      allow read, update, delete: if false;
       allow create: if true;
-      allow update: if false;
-      allow delete: if false;
     }
 
     /**
@@ -197,27 +177,24 @@ service cloud.firestore {
      * @principle Allows all users to discover available chat rooms.
      */
     match /communities/{communityId} {
-      allow get: if isSignedIn();
-      allow list: if isSignedIn();
-      allow create: if false;
-      allow update: if false;
-      allow delete: if false;
+      allow read: if isSignedIn();
+      allow write: if false;
     }
 
     /**
      * @description Stores chat messages within a specific community.
      * @path /community_messages/{communityId}/messages/{messageId}
-     * @allow (list) Any authenticated user can read messages in any public community.
+     * @allow (list, get) Any authenticated user can read messages in any public community.
      * @allow (create) Any authenticated user can send a message. The `senderId` must match their own UID.
-     * @deny (update, delete) Users cannot edit or delete messages to maintain chat integrity.
-     * @principle Fosters open communication while ensuring message authenticity.
+     * @allow (update, delete) A user can edit or delete their own message.
+     * @principle Fosters open communication while ensuring message authenticity and user control.
      */
     match /community_messages/{communityId}/messages/{messageId} {
-      allow get: if isSignedIn();
-      allow list: if isSignedIn();
+      allow read: if isSignedIn();
       allow create: if isSignedIn() && request.resource.data.senderId == request.auth.uid;
-      allow update: if false;
-      allow delete: if false;
+      allow update, delete: if isSignedIn() && resource.data.senderId == request.auth.uid;
     }
   }
 }
+
+    
