@@ -7,6 +7,7 @@ import {
   useCollection,
   useMemoFirebase,
   addDocumentNonBlocking,
+  useDoc,
 } from '@/firebase';
 import {
   collection,
@@ -14,6 +15,7 @@ import {
   orderBy,
   limit,
   serverTimestamp,
+  doc,
 } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
 import {
@@ -37,6 +39,7 @@ import {
   Ship,
   Sun,
   Palette,
+  Star,
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -72,6 +75,13 @@ export default function ChatRoomPage({ params }: { params: { id: string } }) {
   const firestore = useFirestore();
   const router = useRouter();
   const [message, setMessage] = useState('');
+  
+  const userDocRef = useMemoFirebase(() => {
+    if (!user || !firestore) return null;
+    return doc(firestore, 'users', user.uid);
+  }, [user, firestore]);
+  const { data: userData, isLoading: isUserDataLoading } = useDoc(userDocRef);
+
 
   const messagesQuery = useMemoFirebase(() => {
     if (!firestore) return null;
@@ -105,7 +115,7 @@ export default function ChatRoomPage({ params }: { params: { id: string } }) {
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!firestore || !user || message.trim() === '') return;
+    if (!firestore || !user || !userData || message.trim() === '') return;
 
     const messagesRef = collection(
       firestore,
@@ -116,6 +126,7 @@ export default function ChatRoomPage({ params }: { params: { id: string } }) {
     addDocumentNonBlocking(messagesRef, {
       content: message,
       senderId: user.uid,
+      senderUserType: userData.userType || 'student',
       senderName: user.displayName || 'Anonymous',
       senderAvatar: user.photoURL || '',
       createdAt: serverTimestamp(),
@@ -123,7 +134,7 @@ export default function ChatRoomPage({ params }: { params: { id: string } }) {
     setMessage('');
   };
 
-  if (isUserLoading || isLoadingMessages) {
+  if (isUserLoading || isLoadingMessages || isUserDataLoading) {
     return (
       <div className="flex h-screen items-center justify-center">
         <Loader2 className="h-16 w-16 animate-spin text-primary" />
@@ -160,6 +171,7 @@ export default function ChatRoomPage({ params }: { params: { id: string } }) {
           )}
           {messages?.map((msg, index) => {
             const isSender = msg.senderId === user?.uid;
+            const isMentor = msg.senderUserType === 'mentor';
             const showAvatarAndName = index === 0 || messages[index - 1]?.senderId !== msg.senderId;
 
             return (
@@ -180,14 +192,17 @@ export default function ChatRoomPage({ params }: { params: { id: string } }) {
                 )}
                 <div className={cn('max-w-xs md:max-w-md', isSender ? 'text-right' : 'text-left')}>
                     {showAvatarAndName && !isSender && (
-                         <p className="text-xs text-muted-foreground font-semibold mb-1">{msg.senderName}</p>
+                         <p className="text-xs text-muted-foreground font-semibold mb-1 flex items-center gap-1">
+                            {msg.senderName}
+                            {isMentor && <Star className="h-3 w-3 text-accent-foreground" />}
+                         </p>
                     )}
                   <div
                     className={cn(
                       'p-3 rounded-xl',
                       isSender
                         ? 'bg-primary text-primary-foreground rounded-br-none'
-                        : 'bg-muted rounded-bl-none'
+                        : isMentor ? 'bg-accent/20 border border-accent/50 rounded-bl-none' : 'bg-muted rounded-bl-none'
                     )}
                   >
                     <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
@@ -232,3 +247,5 @@ export default function ChatRoomPage({ params }: { params: { id: string } }) {
     </div>
   );
 }
+
+    
