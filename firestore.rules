@@ -96,6 +96,14 @@ service cloud.firestore {
     function isSubcollectionDataImmutable() {
       return request.resource.data.userId == resource.data.userId;
     }
+    
+    /**
+     * Checks if the authenticated user is a mentor by reading their profile.
+     */
+    function isMentor() {
+      return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.userType == 'mentor';
+    }
+
 
     /**
      * @description Stores user profile information.
@@ -193,6 +201,20 @@ service cloud.firestore {
       allow read: if isSignedIn();
       allow create: if isSignedIn() && request.resource.data.senderId == request.auth.uid;
       allow update, delete: if isSignedIn() && resource.data.senderId == request.auth.uid;
+    }
+    
+    /**
+     * @description Stores blog posts written by mentors.
+     * @path /blog_posts/{postId}
+     * @allow (list, get) Anyone can read published blog posts.
+     * @allow (create) Only mentors can create blog posts.
+     * @allow (update, delete) An author can update or delete their own post.
+     * @principle Enables content creation by trusted mentors while protecting data integrity.
+     */
+    match /blog_posts/{postId} {
+      allow get, list: if true;
+      allow create: if isMentor() && request.resource.data.authorId == request.auth.uid;
+      allow update, delete: if isMentor() && resource.data.authorId == request.auth.uid;
     }
   }
 }

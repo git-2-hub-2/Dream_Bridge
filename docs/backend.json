@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "User": {
@@ -265,6 +266,28 @@
         }
       },
       "required": ["id", "content", "senderId", "senderName", "createdAt"]
+    },
+    "BlogPost": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "BlogPost",
+      "type": "object",
+      "description": "Represents a blog post written by a mentor.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the blog post." },
+        "slug": { "type": "string", "description": "URL-friendly slug for the blog post." },
+        "title": { "type": "string", "description": "The title of the blog post." },
+        "excerpt": { "type": "string", "description": "A short summary of the blog post." },
+        "content": { "type": "string", "description": "The full content of the blog post in Markdown format." },
+        "thumbnailUrl": { "type": "string", "description": "URL of the thumbnail image.", "format": "uri" },
+        "authorId": { "type": "string", "description": "The UID of the mentor who wrote the post." },
+        "authorName": { "type": "string", "description": "The name of the mentor author." },
+        "authorAvatar": { "type": "string", "description": "The URL for the author's avatar.", "format": "uri" },
+        "createdAt": { "type": "string", "description": "Timestamp when the post was created.", "format": "date-time" },
+        "updatedAt": { "type": "string", "description": "Timestamp when the post was last updated.", "format": "date-time" },
+        "published": { "type": "boolean", "description": "Whether the post is published or a draft." },
+        "tags": { "type": "array", "description": "An array of tags for the blog post.", "items": { "type": "string" } }
+      },
+      "required": ["id", "slug", "title", "content", "authorId", "authorName", "createdAt", "updatedAt", "published"]
     }
   },
   "auth": {
@@ -418,8 +441,26 @@
             }
           ]
         }
+      },
+      {
+        "path": "/blog_posts/{postId}",
+        "definition": {
+          "entityName": "BlogPost",
+          "schema": {
+            "$ref": "#/backend/entities/BlogPost"
+          },
+          "description": "Stores blog posts created by mentors.",
+          "params": [
+            {
+              "name": "postId",
+              "description": "The unique identifier for the blog post."
+            }
+          ]
+        }
       }
     ],
     "reasoning": "The Firestore data structure is designed to support the Dream Bridge application, focusing on user management, personalized career roadmaps, and efficient data retrieval. The structure leverages path-based ownership for user-specific data and segregates data based on access needs to ensure secure and scalable operations. To achieve Authorization Independence and support the required QAPs, the following strategies are employed:\n\n1.  **Users Collection:** Stores user profiles with standard information. Access is restricted to the user themselves and potentially admins (using a separate `/roles_admin/{uid}` collection). Authorization is based on `request.auth.uid`.\n2.  **User-Owned Subcollections:** User-specific data such as `PersonalityQuizResponse`, `CareerRoadmap`, and `Notification` are stored in subcollections under each user's document (`/users/{userId}/personality_quiz_responses/{responseId}`, etc.). This establishes clear ownership, simplifying security rules and enabling efficient data retrieval.  This enables atomic operations and prevents the need for `get()` calls in security rules.\n\nQAPs (Rules are not Filters) is natively supported by the path-based ownership. Listing `personality_quiz_responses` is always scoped to a specific `userId`, preventing broad, unauthenticated queries.\n\nThis design promotes security, scalability, and ease of maintenance by adhering to the core principles of Authorization Independence, Clarity of Intent, and Structural Segregation."
   }
 }
+
+    
