@@ -65,11 +65,11 @@ export default function QuizPage() {
     setIsSubmitting(true);
 
     try {
-        const suggestionsRef = collection(firestore, 'user_questions');
+        const suggestionsRef = collection(firestore, 'quiz_suggestions');
         await addDocumentNonBlocking(suggestionsRef, {
-            name: user.displayName,
-            email: user.email,
-            question: `[Mentor Suggestion] ${suggestion}`,
+            mentorId: user.uid,
+            mentorName: user.displayName,
+            suggestion: suggestion,
             createdAt: new Date().toISOString(),
         });
 

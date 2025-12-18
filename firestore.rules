@@ -176,6 +176,18 @@ service cloud.firestore {
       allow read, update, delete: if false;
       allow create: if true;
     }
+    
+    /**
+     * @description Stores quiz question suggestions from mentors.
+     * @path /quiz_suggestions/{suggestionId}
+     * @allow (create) Only mentors can submit suggestions.
+     * @deny (get, list, update, delete) Clients cannot read, update, or delete suggestions to protect privacy.
+     * @principle Allows for mentor feedback while keeping the data private for admin review.
+     */
+    match /quiz_suggestions/{suggestionId} {
+      allow read, update, delete: if false;
+      allow create: if isMentor();
+    }
 
     /**
      * @description Stores metadata for community chat rooms.
@@ -218,5 +230,3 @@ service cloud.firestore {
     }
   }
 }
-
-    
