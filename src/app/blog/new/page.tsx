@@ -81,6 +81,11 @@ export default function NewPostPage() {
                 <Label htmlFor="title">Post Title</Label>
                 <Input id="title" placeholder="e.g., A Day in the Life of a Software Engineer" />
               </div>
+               <div className="space-y-2">
+                <Label htmlFor="thumbnail">Thumbnail Image</Label>
+                <Input id="thumbnail" type="file" />
+                <p className="text-sm text-muted-foreground">Upload an image that will appear at the top of your post.</p>
+              </div>
               <div className="space-y-2">
                 <Label htmlFor="excerpt">Excerpt</Label>
                 <Textarea id="excerpt" placeholder="A short, catchy summary of your post." className="min-h-[100px]" />
