@@ -79,7 +79,7 @@ export default function NewPostPage() {
               </div>
                <div className="space-y-2">
                 <Label htmlFor="thumbnail">Thumbnail Image</Label>
-                <Input id="thumbnail" type="file" className="file:bg-primary file:text-primary-foreground hover:file:bg-primary/90 file:rounded-md file:px-3 file:py-1.5 file:mr-4 file:border-none" />
+                <Input id="thumbnail" type="file" className="file:bg-primary file:text-primary-foreground hover:file:bg-primary/90 file:rounded-md file:px-3 file:py-1.5 file:mr-4 file:border-none py-0" />
                 <p className="text-sm text-muted-foreground">Upload an image that will appear at the top of your post.</p>
               </div>
               <div className="space-y-2">
