@@ -216,20 +216,5 @@ service cloud.firestore {
       allow create: if isSignedIn() && request.resource.data.senderId == request.auth.uid;
       allow update, delete: if isSignedIn() && resource.data.senderId == request.auth.uid;
     }
-    
-    /**
-     * @description Stores blog posts written by mentors.
-     * @path /blog_posts/{postId}
-     * @allow (list, get) Anyone can read published blog posts.
-     * @allow (create) Only mentors can create blog posts.
-     * @allow (update, delete) An author can update or delete their own post.
-     * @principle Enables content creation by trusted mentors while protecting data integrity.
-     */
-    match /blog_posts/{postId} {
-      allow get: if resource.data.published == true || (isMentor() && resource.data.authorId == request.auth.uid);
-      allow list: if request.query.where.get('published', false) == true || (isMentor() && request.query.where.get('authorId', '') == request.auth.uid);
-      allow create: if isMentor() && request.resource.data.authorId == request.auth.uid;
-      allow update, delete: if isMentor() && resource.data.authorId == request.auth.uid;
-    }
   }
 }
