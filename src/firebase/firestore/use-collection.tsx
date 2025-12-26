@@ -98,14 +98,6 @@ export function useCollection<T = any>(
          const query = (memoizedTargetRefOrQuery as unknown as InternalQuery)._query;
         let path: string = memoizedTargetRefOrQuery.type === 'collection' ? (memoizedTargetRefOrQuery as CollectionReference).path : query.path.canonicalString();
         
-        // This is a hacky way to get the where clause to work for the error message
-        // It's not perfect, but it's better than nothing.
-        if (query && query.filters.length > 0) {
-            const filter = query.filters[0];
-            const valueAsString = String(filter.value);
-            path += `?where=${filter.field.canonicalString()},${filter.op},${valueAsString}`
-        }
-
         const contextualError = new FirestorePermissionError({
           operation: 'list',
           path,
