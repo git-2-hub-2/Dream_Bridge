@@ -102,7 +102,8 @@ export function useCollection<T = any>(
         // It's not perfect, but it's better than nothing.
         if (query && query.filters.length > 0) {
             const filter = query.filters[0];
-            path += `?where=${filter.field.canonicalString()},${filter.op},${filter.value}`
+            const valueAsString = String(filter.value);
+            path += `?where=${filter.field.canonicalString()},${filter.op},${valueAsString}`
         }
 
         const contextualError = new FirestorePermissionError({
