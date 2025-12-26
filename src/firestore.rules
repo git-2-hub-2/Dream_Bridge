@@ -96,6 +96,14 @@ service cloud.firestore {
     function isSubcollectionDataImmutable() {
       return request.resource.data.userId == resource.data.userId;
     }
+    
+    /**
+     * Checks if the authenticated user is a mentor by reading their profile.
+     */
+    function isMentor() {
+      return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.userType == 'mentor';
+    }
+
 
     /**
      * @description Stores user profile information.
@@ -107,11 +115,11 @@ service cloud.firestore {
      * @principle Restricts access to a user's own data tree and prevents user enumeration.
      */
     match /users/{userId} {
-      allow get: if isOwner(userId);
+      allow get: if isSignedIn();
       allow list: if false;
       allow create: if isOwner(userId) && hasValidUserDataOnCreate(userId);
-      allow update: if isExistingOwner(userId) && isUserDataImmutable();
-      allow delete: if isExistingOwner(userId);
+      allow update: if isOwner(userId);
+      allow delete: if isOwner(userId);
 
       /**
        * @description Stores user-specific responses to personality quizzes.
@@ -121,11 +129,7 @@ service cloud.firestore {
        * @principle Enforces document ownership via path-based security for all operations.
        */
       match /personality_quiz_responses/{responseId} {
-        allow get: if isOwner(userId);
-        allow list: if isOwner(userId);
-        allow create: if isOwner(userId) && hasValidSubcollectionDataOnCreate(userId);
-        allow update: if isExistingOwner(userId) && isSubcollectionDataImmutable();
-        allow delete: if isExistingOwner(userId);
+        allow read, write: if isOwner(userId);
       }
 
       /**
@@ -136,11 +140,7 @@ service cloud.firestore {
        * @principle Enforces document ownership via path-based security for all operations.
        */
       match /career_roadmaps/{roadmapId} {
-        allow get: if isOwner(userId);
-        allow list: if isOwner(userId);
-        allow create: if isOwner(userId) && hasValidSubcollectionDataOnCreate(userId);
-        allow update: if isExistingOwner(userId) && isSubcollectionDataImmutable();
-        allow delete: if isExistingOwner(userId);
+        allow read, write: if isOwner(userId);
       }
 
       /**
@@ -151,11 +151,7 @@ service cloud.firestore {
        * @principle Enforces document ownership via path-based security for all operations.
        */
       match /notifications/{notificationId} {
-        allow get: if isOwner(userId);
-        allow list: if isOwner(userId);
-        allow create: if isOwner(userId) && hasValidSubcollectionDataOnCreate(userId);
-        allow update: if isExistingOwner(userId) && isSubcollectionDataImmutable();
-        allow delete: if isExistingOwner(userId);
+        allow read, write: if isOwner(userId);
       }
     }
 
@@ -167,11 +163,8 @@ service cloud.firestore {
      * @principle Provides public read-access for authenticated users while protecting data integrity by disallowing client writes.
      */
     match /questions/{questionId} {
-      allow get: if isSignedIn();
-      allow list: if isSignedIn();
-      allow create: if false;
-      allow update: if false;
-      allow delete: if false;
+      allow read: if isSignedIn();
+      allow write: if false;
     }
     
     /**
@@ -182,11 +175,63 @@ service cloud.firestore {
      * @principle Allows for public submission while keeping the data private and managed by backend processes only.
      */
     match /user_questions/{questionId} {
-      allow get: if false;
-      allow list: if false;
+      allow read, update, delete: if false;
       allow create: if true;
-      allow update: if false;
-      allow delete: if false;
+    }
+    
+    /**
+     * @description Stores quiz question suggestions from mentors.
+     * @path /quiz_suggestions/{suggestionId}
+     * @allow (create) Only mentors can submit suggestions.
+     * @deny (get, list, update, delete) Clients cannot read, update, or delete suggestions to protect privacy.
+     * @principle Allows for mentor feedback while keeping the data private for admin review.
+     */
+    match /quiz_suggestions/{suggestionId} {
+      allow read, update, delete: if false;
+      allow create: if isMentor();
+    }
+
+    /**
+     * @description Stores metadata for community chat rooms.
+     * @path /communities/{communityId}
+     * @allow (get, list) Any authenticated user can read the list of communities.
+     * @deny (create, update, delete) Communities are managed by admins, not clients.
+     * @principle Allows all users to discover available chat rooms.
+     */
+    match /communities/{communityId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    /**
+     * @description Stores chat messages within a specific community.
+     * @path /community_messages/{communityId}/messages/{messageId}
+     * @allow (list, get) Any authenticated user can read messages in any public community.
+     * @allow (create) Any authenticated user can send a message. The `senderId` must match their own UID.
+     * @allow (update, delete) A user can edit or delete their own message.
+     * @principle Fosters open communication while ensuring message authenticity and user control.
+     */
+    match /community_messages/{communityId}/messages/{messageId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.senderId == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.senderId == request.auth.uid;
+    }
+    
+    /**
+     * @description Stores blog posts written by mentors.
+     * @path /blog_posts/{postId}
+     * @allow (list, get) Anyone can read published blog posts.
+     * @allow (create) Only mentors can create blog posts.
+     * @allow (update, delete) An author can update or delete their own post.
+     * @principle Enables content creation by trusted mentors while protecting data integrity.
+     */
+    match /blog_posts/{postId} {
+      allow get: if resource.data.published == true || (isMentor() && resource.data.authorId == request.auth.uid);
+      allow list: if request.query.where.get('published', false) == true || (isMentor() && request.query.where.get('authorId', '') == request.auth.uid);
+      allow create: if isMentor() && request.resource.data.authorId == request.auth.uid;
+      allow update, delete: if isMentor() && resource.data.authorId == request.auth.uid;
     }
   }
 }
+
+    
