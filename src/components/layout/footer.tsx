@@ -4,7 +4,6 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/icons';
-import { useEffect, useState } from 'react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,6 +12,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Languages, ChevronDown } from 'lucide-react';
 import { useLanguage } from '@/components/language-provider';
+import { ClientOnlyDate } from '../ui/ClientOnlyDate';
 
 const SocialLink = ({
   href,
@@ -82,13 +82,7 @@ const LinkedinIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 export function Footer() {
-  const [year, setYear] = useState<number | null>(null);
   const { setLanguage } = useLanguage();
-
-  useEffect(() => {
-    // This code runs only on the client, after hydration
-    setYear(new Date().getFullYear());
-  }, []);
 
   return (
     <footer className="bg-card border-t">
@@ -164,7 +158,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-8 text-center text-sm text-muted-foreground">
-          © {year || new Date().getFullYear()} Dream Bridge. All rights reserved.
+          © <ClientOnlyDate dateString={new Date().toISOString()} format="yyyy" /> Dream Bridge. All rights reserved.
         </div>
       </div>
     </footer>
