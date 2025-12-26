@@ -115,9 +115,11 @@ service cloud.firestore {
      * @principle Restricts access to a user's own data tree and prevents user enumeration.
      */
     match /users/{userId} {
-      allow get, update, delete: if isOwner(userId);
+      allow get: if isSignedIn();
       allow list: if false;
       allow create: if isOwner(userId) && hasValidUserDataOnCreate(userId);
+      allow update: if isOwner(userId);
+      allow delete: if isOwner(userId);
 
       /**
        * @description Stores user-specific responses to personality quizzes.
@@ -224,7 +226,8 @@ service cloud.firestore {
      * @principle Enables content creation by trusted mentors while protecting data integrity.
      */
     match /blog_posts/{postId} {
-      allow get, list: if true;
+      allow get: if resource.data.published == true || (isMentor() && resource.data.authorId == request.auth.uid);
+      allow list: if request.query.where.get('published', false) == true || (isMentor() && request.query.where.get('authorId', '') == request.auth.uid);
       allow create: if isMentor() && request.resource.data.authorId == request.auth.uid;
       allow update, delete: if isMentor() && resource.data.authorId == request.auth.uid;
     }

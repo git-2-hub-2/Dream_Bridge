@@ -1,6 +1,7 @@
+
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -13,7 +14,6 @@ import {
 } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Input } from '@/components/ui/input';
 import {
   Select,
@@ -22,60 +22,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Search, Filter, Info, PlusCircle } from 'lucide-react';
-import { format } from 'date-fns';
-import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { doc } from 'firebase/firestore';
+import { Search, Filter, Info, PlusCircle, Loader2 } from 'lucide-react';
+import { useUser, useFirestore, useDoc, useCollection, useMemoFirebase } from '@/firebase';
+import { collection, query, where, doc } from 'firebase/firestore';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
+import { ClientOnlyDate } from '@/components/ui/ClientOnlyDate';
 
-
-const blogPosts = [
-  {
-    slug: 'finding-your-passion',
-    title: '5 Ways to Discover Your True Passion in High School',
-    excerpt:
-      "It's never too early to start exploring what you love. Here are five practical ways to start your journey of self-discovery.",
-    author: 'Dr. Emily Carter',
-    authorSlug: 'emily-carter',
-    date: '2024-06-25',
-    tags: ['Career Advice', 'Self-Discovery'],
-  },
-  {
-    slug: 'tech-career-myths',
-    title: 'Debunking Common Myths About Careers in Tech',
-    excerpt:
-      'The tech industry is booming, but many are held back by misconceptions. Let\'s clear the air on a few common myths.',
-    author: 'Alex Rivera',
-    authorSlug: 'alex-rivera',
-    date: '2024-06-22',
-    tags: ['Technology', 'Careers'],
-  },
-  {
-    slug: 'importance-of-soft-skills',
-    title: 'Why Soft Skills Are Your Secret Superpower',
-    excerpt:
-      "In a world focused on technical abilities, don't underestimate the power of soft skills. They might be the key to your success.",
-    author: 'Maria Garcia',
-    authorSlug: 'maria-garcia',
-    date: '2024-06-18',
-    tags: ['Skills', 'Career Advice'],
-  },
-];
-
-// A component to safely format dates on the client
-const ClientFormattedDate = ({ dateString }: { dateString: string }) => {
-  const [formattedDate, setFormattedDate] = useState('');
-
-  useEffect(() => {
-    // Parsing with a time ensures it's interpreted consistently across timezones
-    const date = new Date(dateString + 'T00:00:00');
-    setFormattedDate(format(date, 'MMMM d, yyyy'));
-  }, [dateString]);
-
-  // Render a placeholder or nothing until the client-side formatting is done
-  return <>{formattedDate || '...'}</>;
-};
 
 function MentorActions() {
   const { user, isUserLoading } = useUser();
@@ -116,8 +69,19 @@ function MentorActions() {
 export default function BlogPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [sortOption, setSortOption] = useState('latest');
+  const firestore = useFirestore();
+
+  // Fetch published blog posts from Firestore
+  const postsQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return query(collection(firestore, 'blog_posts'), where('published', '==', true));
+  }, [firestore]);
+
+  const { data: blogPosts, isLoading: isLoadingPosts } = useCollection(postsQuery);
 
   const filteredAndSortedPosts = useMemo(() => {
+    if (!blogPosts) return [];
+    
     const filtered = blogPosts.filter(
       (post) =>
         post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -125,15 +89,15 @@ export default function BlogPage() {
     );
 
     return filtered.sort((a, b) => {
-      const dateA = new Date(a.date).getTime();
-      const dateB = new Date(b.date).getTime();
+      const dateA = new Date(a.createdAt).getTime();
+      const dateB = new Date(b.createdAt).getTime();
       if (sortOption === 'latest') {
         return dateB - dateA;
       } else {
         return dateA - dateB;
       }
     });
-  }, [searchTerm, sortOption]);
+  }, [blogPosts, searchTerm, sortOption]);
 
   return (
     <div className="container mx-auto py-12 px-4 md:px-6">
@@ -172,76 +136,77 @@ export default function BlogPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {filteredAndSortedPosts.map((post) => {
-          const image = PlaceHolderImages.find(
-            (img) => img.id === `blog-image-${post.slug}`
-          );
-          const authorImage = PlaceHolderImages.find(
-            (img) => img.id === `author-image-${post.slug}`
-          );
-          return (
-            <Card
-              key={post.slug}
-              className="flex flex-col overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300"
-            >
-              {image && (
-                <Link href={`/blog/${post.slug}`} className="block">
-                  <div className="aspect-video relative">
-                    <Image
-                      src={image.imageUrl}
-                      alt={image.description}
-                      data-ai-hint={image.imageHint}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                </Link>
-              )}
-              <CardHeader>
-                <div className="flex gap-2 mb-2">
-                  {post.tags.map((tag) => (
-                    <Badge key={tag} variant="secondary">
-                      {tag}
-                    </Badge>
-                  ))}
+      {isLoadingPosts ? (
+        <div className="flex justify-center items-center py-12">
+            <Loader2 className="h-12 w-12 animate-spin text-primary" />
+        </div>
+      ) : (
+        <>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {filteredAndSortedPosts.map((post) => (
+                <Card
+                    key={post.slug}
+                    className="flex flex-col overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300"
+                >
+                    {post.thumbnailUrl && (
+                    <Link href={`/blog/${post.slug}`} className="block">
+                        <div className="aspect-video relative">
+                        <Image
+                            src={post.thumbnailUrl}
+                            alt={post.title}
+                            fill
+                            className="object-cover"
+                        />
+                        </div>
+                    </Link>
+                    )}
+                    <CardHeader>
+                    {post.tags && post.tags.length > 0 && (
+                        <div className="flex gap-2 mb-2">
+                            {post.tags.map((tag: string) => (
+                                <Badge key={tag} variant="secondary">
+                                {tag}
+                                </Badge>
+                            ))}
+                        </div>
+                    )}
+                    <CardTitle>
+                        <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                    </CardTitle>
+                    <CardDescription className="pt-2">
+                        {post.excerpt}
+                    </CardDescription>
+                    </CardHeader>
+                    <CardContent className="flex-grow"></CardContent>
+                    <CardFooter>
+                    <div className="flex items-center gap-3 w-full">
+                        <Avatar>
+                        <AvatarImage src={post.authorAvatar} />
+                        <AvatarFallback>{post.authorName?.charAt(0)}</AvatarFallback>
+                        </Avatar>
+                        <div className="text-sm">
+                        <p className="font-semibold">{post.authorName}</p>
+                        <p className="text-muted-foreground">
+                            <ClientOnlyDate dateString={post.createdAt} format="MMMM d, yyyy" />
+                        </p>
+                        </div>
+                        <Link
+                        href={`/blog/${post.slug}`}
+                        className="ml-auto text-sm font-semibold text-primary hover:underline"
+                        >
+                        Read More &rarr;
+                        </Link>
+                    </div>
+                    </CardFooter>
+                </Card>
+                ))}
+            </div>
+            {filteredAndSortedPosts.length === 0 && (
+                <div className="text-center col-span-full py-12">
+                    <p className="text-muted-foreground">No articles found matching your search.</p>
                 </div>
-                <CardTitle>
-                  <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-                </CardTitle>
-                <CardDescription className="pt-2">
-                  {post.excerpt}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="flex-grow"></CardContent>
-              <CardFooter>
-                <div className="flex items-center gap-3 w-full">
-                  <Avatar>
-                    <AvatarImage src={authorImage?.imageUrl} />
-                    <AvatarFallback>{post.author.charAt(0)}</AvatarFallback>
-                  </Avatar>
-                  <div className="text-sm">
-                    <p className="font-semibold">{post.author}</p>
-                    <p className="text-muted-foreground">
-                       <ClientFormattedDate dateString={post.date} />
-                    </p>
-                  </div>
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    className="ml-auto text-sm font-semibold text-primary hover:underline"
-                  >
-                    Read More &rarr;
-                  </Link>
-                </div>
-              </CardFooter>
-            </Card>
-          );
-        })}
-      </div>
-      {filteredAndSortedPosts.length === 0 && (
-          <div className="text-center col-span-full py-12">
-            <p className="text-muted-foreground">No articles found matching your search.</p>
-          </div>
+            )}
+        </>
       )}
     </div>
   );
