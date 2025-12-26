@@ -19,10 +19,22 @@ export function ClientOnlyDate({ dateString, format: formatString, className }: 
 
   useEffect(() => {
     if (dateString) {
-      // Parsing with a time ensures it's interpreted consistently across timezones
-      const date = new Date(dateString + 'T00:00:00');
+      // Check if the date string already contains a time component.
+      // A simple check for 'T' is sufficient for ISO strings.
+      const isTimePresent = dateString.includes('T');
+      
+      // If no time is present, append it to ensure consistent timezone handling.
+      // Otherwise, use the date string as-is.
+      const dateToParse = isTimePresent ? dateString : `${dateString}T00:00:00`;
+      
       try {
-        setFormattedDate(format(date, formatString));
+        const date = new Date(dateToParse);
+        // Check if the date is valid after parsing
+        if (!isNaN(date.getTime())) {
+          setFormattedDate(format(date, formatString));
+        } else {
+          setFormattedDate("Invalid Date");
+        }
       } catch (e) {
         console.error("Error formatting date:", e);
         setFormattedDate("Invalid Date");
