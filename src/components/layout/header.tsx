@@ -56,19 +56,18 @@ const NavLink = ({
   const isActive = pathname === href;
 
   return (
-    <Button
-      asChild
-      variant="ghost"
-      className={cn(
-        'transition-all duration-300',
-        isActive
-          ? 'text-primary shadow-[0_0_15px_hsl(var(--primary))]'
-          : 'text-muted-foreground hover:text-primary hover:shadow-[0_0_15px_hsl(var(--primary))]',
+      <Link href={href} className={cn("relative font-medium transition-colors hover:text-primary", 
+        isActive ? 'text-primary' : 'text-foreground/60',
         className
-      )}
-    >
-      <Link href={href}>{children}</Link>
-    </Button>
+      )}>
+        {children}
+        <span
+          className={cn(
+            'absolute bottom-[-2px] left-0 h-0.5 w-full bg-primary transition-all duration-300',
+            isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+          )}
+        />
+      </Link>
   );
 };
 
@@ -86,11 +85,13 @@ export function Header() {
             Dream Bridge
           </span>
         </Link>
-        <nav className="hidden gap-2 md:flex">
+        <nav className="hidden gap-6 md:flex">
           {mainNav.map((item) => (
-            <NavLink key={item.href} href={item.href}>
-              {item.title}
-            </NavLink>
+            <div key={item.href} className="group relative">
+                <NavLink href={item.href}>
+                {item.title}
+                </NavLink>
+            </div>
           ))}
         </nav>
         <div className="flex flex-1 items-center justify-end space-x-2">
@@ -129,9 +130,11 @@ export function Header() {
                 <nav className="flex flex-col gap-4">
                   {mainNav.map((item) => (
                     <SheetClose key={item.href} asChild>
-                      <NavLink href={item.href} className="text-lg w-full justify-start">
-                        {item.title}
-                      </NavLink>
+                      <Button asChild variant="ghost" className="text-lg w-full justify-start">
+                        <Link href={item.href}>
+                           {item.title}
+                        </Link>
+                      </Button>
                     </SheetClose>
                   ))}
                 </nav>

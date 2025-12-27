@@ -1145,7 +1145,7 @@ const careerData: Record<string, any> = {
     heroImageId: 'career-graphic-designer',
     description: 'Fashion designers create original clothing, accessories, and footwear. They sketch designs, select fabrics and patterns, and give instructions on how to make the products they designed.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '6,00,000 Rupees / year' },
+      { icon: DollarSign, label: 'Average Salary', value: '3,50,000- Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '1% (Little or no change)' },
        { icon: Briefcase, label: 'Job Availability', value: 'Low (Highly competitive)' },
     ],
