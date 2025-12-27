@@ -24,7 +24,8 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useLanguage } from '@/components/language-provider';
 import { content } from '@/lib/home-content';
-import { useUser } from '@/firebase';
+import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { doc } from 'firebase/firestore';
 
 
 const heroImage = PlaceHolderImages.find((img) => img.id === 'hero');
@@ -48,7 +49,16 @@ export default function Home() {
   const { language } = useLanguage();
   const pageContent = content[language];
   const { user, isUserLoading } = useUser();
-  const isMentor = user && !isUserLoading && user.providerData.some(p => p.providerId === 'password');
+  const firestore = useFirestore();
+
+  const userDocRef = useMemoFirebase(() => {
+    if (!user || !firestore) return null;
+    return doc(firestore, 'users', user.uid);
+  }, [user, firestore]);
+  const { data: userData, isLoading: isUserDataLoading } = useDoc(userDocRef);
+
+  const isLoading = isUserLoading || isUserDataLoading;
+  const isMentor = !isLoading && userData?.userType === 'mentor';
 
   return (
     <div className="flex flex-col">

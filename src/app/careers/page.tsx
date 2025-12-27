@@ -3,14 +3,24 @@
 
 import { careerTreeData } from '@/lib/career-tree-data';
 import { CareerList } from './_components/career-list';
-import { useUser } from '@/firebase';
+import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { Info } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import Link from 'next/link';
+import { doc } from 'firebase/firestore';
 
 function MentorCareersBanner() {
   const { user, isUserLoading } = useUser();
-  const isMentor = user && !isUserLoading && user.providerData.some(p => p.providerId === 'password');
+  const firestore = useFirestore();
+
+  const userDocRef = useMemoFirebase(() => {
+    if (!user || !firestore) return null;
+    return doc(firestore, 'users', user.uid);
+  }, [user, firestore]);
+  const { data: userData, isLoading: isUserDataLoading } = useDoc(userDocRef);
+
+  const isLoading = isUserLoading || isUserDataLoading;
+  const isMentor = !isLoading && userData?.userType === 'mentor';
 
   if (!isMentor) return null;
 
