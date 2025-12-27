@@ -1,4 +1,3 @@
-
 'use client';
 import { useState, useEffect, useRef } from 'react';
 import {
@@ -240,12 +239,14 @@ export default function ChatRoomPage({ params }: { params: { id: string } }) {
                 )}
               >
                 {!isSender && (
-                  <Avatar className={cn('h-8 w-8', !showAvatarAndName && 'invisible')}>
-                    <AvatarImage src={msg.senderAvatar} />
-                    <AvatarFallback>
-                      {msg.senderName.charAt(0)}
-                    </AvatarFallback>
-                  </Avatar>
+                  <Link href={`/profile/${msg.senderId}`} className={cn( !showAvatarAndName && 'invisible')}>
+                    <Avatar className='h-8 w-8'>
+                      <AvatarImage src={msg.senderAvatar} />
+                      <AvatarFallback>
+                        {msg.senderName.charAt(0)}
+                      </AvatarFallback>
+                    </Avatar>
+                  </Link>
                 )}
 
                  {isSender && (
@@ -298,7 +299,9 @@ export default function ChatRoomPage({ params }: { params: { id: string } }) {
                 <div className={cn('max-w-xs md:max-w-md', isSender ? 'text-right' : 'text-left')}>
                     {showAvatarAndName && !isSender && (
                          <p className="text-xs text-muted-foreground font-semibold mb-1 flex items-center gap-1">
-                            {msg.senderName}
+                            <Link href={`/profile/${msg.senderId}`} className="hover:underline">
+                                {msg.senderName}
+                            </Link>
                             {isMentor && <Star className="h-3 w-3 text-accent-foreground" />}
                          </p>
                     )}
@@ -319,12 +322,14 @@ export default function ChatRoomPage({ params }: { params: { id: string } }) {
                 </div>
 
                  {isSender && (
-                  <Avatar className={cn('h-8 w-8', !showAvatarAndName && 'invisible')}>
-                    <AvatarImage src={user?.photoURL || ''} />
-                    <AvatarFallback>
-                      {user?.displayName?.charAt(0) || 'U'}
-                    </AvatarFallback>
-                  </Avatar>
+                   <Link href={`/profile/${user?.uid}`} className={cn( !showAvatarAndName && 'invisible')}>
+                    <Avatar className='h-8 w-8'>
+                      <AvatarImage src={user?.photoURL || ''} />
+                      <AvatarFallback>
+                        {user?.displayName?.charAt(0) || 'U'}
+                      </AvatarFallback>
+                    </Avatar>
+                   </Link>
                 )}
               </div>
             );

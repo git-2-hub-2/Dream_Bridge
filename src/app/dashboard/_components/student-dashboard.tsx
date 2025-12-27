@@ -1,11 +1,10 @@
-
 'use client';
 
 import { useMemo } from 'react';
 import Link from 'next/link';
 import { useUser, useFirestore, useCollection, useDoc, useMemoFirebase } from '@/firebase';
 import { collection, doc } from 'firebase/firestore';
-import { Loader2, User, BookOpen, Globe, Map, Sparkles, ArrowRight, BrainCircuit, Briefcase, Star } from 'lucide-react';
+import { Loader2, User, BookOpen, Globe, Map, Sparkles, ArrowRight, BrainCircuit, Briefcase, Star, Eye } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -127,6 +126,12 @@ export default function StudentDashboard() {
                </Avatar>
               <h2 className="text-2xl font-bold">{user.displayName}</h2>
               <p className="text-sm text-muted-foreground">{user.email}</p>
+              <Button asChild variant="link" size="sm" className="mt-2">
+                <Link href={`/profile/${user.uid}`}>
+                  <Eye className="mr-2 h-4 w-4" />
+                  View Public Profile
+                </Link>
+              </Button>
             </CardContent>
           </Card>
 

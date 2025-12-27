@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -32,6 +31,7 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Textarea } from '@/components/ui/textarea';
 
 export default function SettingsPage() {
   const { user, isUserLoading } = useUser();
@@ -52,6 +52,8 @@ export default function SettingsPage() {
   const [password, setPassword] = useState('');
   const [userType, setUserType] = useState<'student' | 'mentor' | ''>('');
   const [currentlyPursuing, setCurrentlyPursuing] = useState('');
+  const [expertise, setExpertise] = useState('');
+  const [about, setAbout] = useState('');
   const [language, setLanguage] = useState('');
   const [country, setCountry] = useState('');
   const [emailNotificationsEnabled, setEmailNotificationsEnabled] = useState(true);
@@ -66,6 +68,8 @@ export default function SettingsPage() {
       setEmail(user.email || '');
       setUserType(userData.userType || 'student'); // Default to student
       setCurrentlyPursuing(userData.currentlyPursuing || '');
+      setExpertise(userData.expertise || '');
+      setAbout(userData.about || '');
       setLanguage(userData.language || '');
       setCountry(userData.country || '');
       setEmailNotificationsEnabled(userData.emailNotificationsEnabled !== false); // Default to true
@@ -102,6 +106,8 @@ export default function SettingsPage() {
         lastName,
         userType,
         currentlyPursuing,
+        expertise,
+        about,
         language,
         country,
         emailNotificationsEnabled,
@@ -221,16 +227,38 @@ export default function SettingsPage() {
                         </div>
                     </RadioGroup>
                 </div>
+                <div className="space-y-2">
+                    <Label htmlFor="about">About Me</Label>
+                    <Textarea 
+                        id="about"
+                        value={about}
+                        onChange={(e) => setAbout(e.target.value)}
+                        placeholder="Tell us a little bit about yourself..."
+                        className="min-h-[100px]"
+                    />
+                </div>
                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="currently-pursuing">Currently Pursuing</Label>
-                      <Input
-                        id="currently-pursuing"
-                        value={currentlyPursuing}
-                        onChange={(e) => setCurrentlyPursuing(e.target.value)}
-                        placeholder="e.g., High School"
-                      />
-                    </div>
+                    {userType === 'mentor' ? (
+                        <div className="space-y-2">
+                            <Label htmlFor="expertise">Area of Expertise</Label>
+                            <Input
+                                id="expertise"
+                                value={expertise}
+                                onChange={(e) => setExpertise(e.target.value)}
+                                placeholder="e.g., Software Engineering"
+                            />
+                        </div>
+                    ) : (
+                        <div className="space-y-2">
+                            <Label htmlFor="currently-pursuing">Currently Pursuing</Label>
+                            <Input
+                                id="currently-pursuing"
+                                value={currentlyPursuing}
+                                onChange={(e) => setCurrentlyPursuing(e.target.value)}
+                                placeholder="e.g., High School"
+                            />
+                        </div>
+                    )}
                      <div className="space-y-2">
                       <Label htmlFor="language">Language</Label>
                       <Input

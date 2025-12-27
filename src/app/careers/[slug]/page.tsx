@@ -1146,7 +1146,7 @@ const careerData: Record<string, any> = {
     description: 'Fashion designers create original clothing, accessories, and footwear. They sketch designs, select fabrics and patterns, and give instructions on how to make the products they designed.',
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '3,50,000-7,00,000 Rupees / year' },
-      { icon: BarChart, label: 'Job Growth', value: '5% (steady but highly competitive))' },
+      { icon: BarChart, label: 'Job Growth', value: '5% (steady but highly competitive)' },
        { icon: Briefcase, label: 'Job Availability', value: 'Low (Highly competitive)' },
     ],
     groundReality: 'Highs: The dream of bringing your creative vision to life and seeing people wear your art. It\'s a fast-paced, glamorous industry. Lows: It is an intensely competitive and often cut-throat industry. The pressure to create new, successful collections season after season is immense, and success is far from guaranteed.',
@@ -1188,7 +1188,7 @@ const careerData: Record<string, any> = {
     description: 'Industrial designers develop the concepts for manufactured products, such as cars, home appliances, and toys. They combine art, business, and engineering to make products that people use every day.',
     stats: [
       { icon: DollarSign, label: 'Average Salary', value: '5,00,000-9,00,000 Rupees / year' },
-      { icon: BarChart, label: 'Job Growth', value: '5-7% (rapidly growing in the tech/EV sector' },
+      { icon: BarChart, label: 'Job Growth', value: '5-7% (rapidly growing in the tech/EV sector)' },
       { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Competitive)' },
     ],
     groundReality: 'Highs: You get to design the physical products that people interact with every day. It\'s a perfect blend of artistic creativity and engineering problem-solving. Lows: It can be frustrating when your best designs are rejected for being too expensive to manufacture. You must balance creativity with practical constraints.',
