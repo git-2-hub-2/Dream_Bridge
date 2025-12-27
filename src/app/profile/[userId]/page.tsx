@@ -4,6 +4,7 @@
 import { useMemo } from 'react';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
+import { useParams } from 'next/navigation';
 import { Loader2, Briefcase, BookOpen, Map, Mail, Star, ExternalLink, ArrowLeft } from 'lucide-react';
 import {
   Card,
@@ -17,8 +18,9 @@ import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 
-export default function ProfilePage({ params }: { params: { userId: string } }) {
-  const { userId } = params;
+export default function ProfilePage() {
+  const params = useParams();
+  const userId = Array.isArray(params.userId) ? params.userId[0] : params.userId;
   const { user: currentUser } = useUser();
   const firestore = useFirestore();
 

@@ -2,6 +2,7 @@
 'use client';
 
 import Image from 'next/image';
+import { useParams } from 'next/navigation';
 import {
   Card,
   CardContent,
@@ -1019,9 +1020,9 @@ const careerData: Record<string, any> = {
     heroImageId: 'feature-dashboard',
     description: 'Supply chain managers oversee and coordinate the entire process of getting a product from supplier to consumer.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '12,00,000 Rupees / year' },
-      { icon: BarChart, label: 'Job Growth', value: 'Varies' },
-       { icon: Briefcase, label: 'Job Availability', value: 'High (Integral to business)' },
+      { icon: DollarSign, label: 'Average Salary', value: '₹10L – ₹22L' },
+      { icon: BarChart, label: 'Job Growth', value: '10%' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Very High (Integral to business)' },
     ],
     groundReality: 'Highs: You are the mastermind behind a complex global puzzle. The work is crucial for any business that makes or sells a product. Lows: It\'s a high-stress job. When one link in the chain breaks (e.g., a storm, a factory shutdown), you are responsible for fixing it, often under intense pressure.',
     resources: [{ title: 'Association for Supply Chain Management (ASCM)', link: '#' }],
@@ -1033,9 +1034,9 @@ const careerData: Record<string, any> = {
     heroImageId: 'feature-dashboard',
     description: 'Logistics analysts analyze and coordinate an organization\'s supply chain. They manage the entire life cycle of a product, from acquisition to distribution.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '7,00,000 Rupees / year' },
-      { icon: BarChart, label: 'Job Growth', value: 'Varies' },
-      { icon: Briefcase, label: 'Job Availability', value: 'High (Data-driven logistics)' },
+      { icon: DollarSign, label: 'Average Salary', value: '₹6L – ₹14L' },
+      { icon: BarChart, label: 'Job Growth', value: '18%' },
+      { icon: Briefcase, label: 'Job Availability', value: 'High (Tech-driven logistics)' },
     ],
     groundReality: 'Highs: A data-driven role where you can use analytics to make processes more efficient and save your company money. Lows: The work can be a grind of spreadsheets and data analysis. You are often the one who has to figure out what went wrong when a shipment is late or lost.',
     resources: [{ title: 'SOLE - The International Society of Logistics', link: '#' }],
@@ -1047,8 +1048,8 @@ const careerData: Record<string, any> = {
     heroImageId: 'about-hero',
     description: 'Transport planners develop strategies to meet the transportation needs of people and goods, working on projects like public transit systems, road networks, and cycling infrastructure.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '8,00,000 Rupees / year' },
-      { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+      { icon: DollarSign, label: 'Average Salary', value: '₹7L – ₹15L' },
+      { icon: BarChart, label: 'Job Growth', value: '6%' },
        { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Public & private sector)' },
     ],
     groundReality: 'Highs: You get to design the systems that shape how people move through a city. The work has a long-term, visible impact on the community. Lows: The planning process is often slow and involves a lot of public meetings and political debate. It can be hard to please everyone.',
@@ -1061,8 +1062,8 @@ const careerData: Record<string, any> = {
     heroImageId: 'feature-dashboard',
     description: 'Shipping coordinators manage the logistics of sending and receiving products, preparing shipping documents, and tracking shipments.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '4,00,000 Rupees / year' },
-      { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+      { icon: DollarSign, label: 'Average Salary', value: '₹4L – ₹8L' },
+      { icon: BarChart, label: 'Job Growth', value: '5%' },
        { icon: Briefcase, label: 'Job Availability', value: 'High (Core to commerce)' },
     ],
     groundReality: 'Highs: You play a critical, hands-on role in the flow of commerce. There is satisfaction in ensuring everything gets where it needs to go on time. Lows: The job is detail-oriented and can be stressful when shipments are delayed or lost. It involves a lot of paperwork and coordination.',
@@ -1075,8 +1076,8 @@ const careerData: Record<string, any> = {
     heroImageId: 'hero',
     description: 'Renewable energy engineers design and develop systems that harness energy from sources like the sun, wind, and water.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '8,00,000 Rupees / year' },
-      { icon: BarChart, label: 'Job Growth', value: 'High Growth' },
+      { icon: DollarSign, label: 'Average Salary', value: '₹6L – ₹12L' },
+      { icon: BarChart, label: 'Job Growth', value: '9% (High Growth)' },
        { icon: Briefcase, label: 'Job Availability', value: 'High (Growing sector)' },
     ],
     groundReality: 'Highs: A mission-driven engineering career where you directly contribute to solving climate change. The field is new, growing, and innovative. Lows: The technology is still evolving, and some projects may not be economically viable. The work can be subject to changes in government policy and subsidies.',
@@ -1089,8 +1090,8 @@ const careerData: Record<string, any> = {
     heroImageId: 'hero',
     description: 'Petroleum engineers design and develop methods for extracting oil and gas from deposits below the Earth\'s surface.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '12,00,000 Rupees / year' },
-      { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+      { icon: DollarSign, label: 'Average Salary', value: '₹8L – ₹18L' },
+      { icon: BarChart, label: 'Job Growth', value: '2%' },
       { icon: Briefcase, label: 'Job Availability', value: 'Low (Cyclical industry)' },
     ],
     groundReality: 'Highs: The pay is traditionally very high. The technical challenges of extracting resources from deep within the earth are immense and can be intellectually rewarding. Lows: It\'s a "boom and bust" industry, with job security tied to global oil prices. The work can be in remote locations and faces increasing criticism due to environmental concerns.',
@@ -1103,9 +1104,9 @@ const careerData: Record<string, any> = {
     heroImageId: 'feature-dashboard',
     description: 'Utility operations managers oversee the generation, transmission, and distribution of electricity, gas, or water.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '10,00,000 Rupees / year' },
-      { icon: BarChart, label: 'Job Growth', value: 'Varies' },
-      { icon: Briefcase, label: 'Job Availability', value: 'Low (Requires experience)' },
+      { icon: DollarSign, label: 'Average Salary', value: '₹12L – ₹25L' },
+      { icon: BarChart, label: 'Job Growth', value: '5%' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Aging workforce)' },
     ],
     groundReality: 'Highs: You are in charge of an essential service that powers communities. It\'s a stable, high-responsibility leadership role. Lows: The pressure is immense, especially during power outages or emergencies. The infrastructure is often old, and you must operate within a heavily regulated environment.',
     resources: [{ title: 'American Public Power Association', link: '#' }],
@@ -1117,9 +1118,9 @@ const careerData: Record<string, any> = {
     heroImageId: 'feature-community',
     description: 'EHS specialists ensure that organizations comply with environmental regulations and maintain a safe workplace for employees.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '7,00,000 Rupees / year' },
-      { icon: BarChart, label: 'Job Growth', value: '4% (As fast as average)' },
-       { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Required in many industries)' },
+      { icon: DollarSign, label: 'Average Salary', value: '₹5L – ₹11L' },
+      { icon: BarChart, label: 'Job Growth', value: '7% (As fast as average)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'high (Required in many industries)' },
     ],
     groundReality: 'Highs: You are a protector, ensuring both the environment and your colleagues are kept safe. It\'s a role with a strong moral compass. Lows: You are often seen as the "rule police" and have to enforce regulations that can be costly or inconvenient for the company. The job involves a lot of paperwork and attention to legal detail.',
     resources: [{ title: 'Board of Certified Safety Professionals', link: '#' }],
@@ -1131,9 +1132,9 @@ const careerData: Record<string, any> = {
     heroImageId: 'hero',
     description: 'Power plant operators and technicians control the machinery that generates electricity. They monitor and maintain systems in power plants.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '6,00,000 Rupees / year' },
-      { icon: BarChart, label: 'Job Growth', value: 'Varies' },
-      { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Essential service)' },
+      { icon: DollarSign, label: 'Average Salary', value: '₹4L – ₹8L' },
+      { icon: BarChart, label: 'Job Growth', value: '3%' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Moderate (but stable)' },
     ],
     groundReality: 'Highs: A highly skilled, stable job responsible for keeping the lights on for everyone. The work is hands-on and technical. Lows: The job often requires working in shifts (including nights) in a loud, industrial environment. The responsibility is high, as a small mistake can cause major outages.',
     resources: [{ title: 'Energy.gov', link: '#' }],
@@ -1228,8 +1229,9 @@ const getCareerData = (slug: string) => {
 };
 
 
-export default function CareerPage({ params }: { params: { slug: string } }) {
-  const { slug } = params;
+export default function CareerPage() {
+  const params = useParams();
+  const slug = Array.isArray(params.slug) ? params.slug[0] : params.slug;
   const data = getCareerData(slug);
 
   return (

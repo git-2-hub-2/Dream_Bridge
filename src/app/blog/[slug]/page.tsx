@@ -3,6 +3,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { useParams } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -76,8 +77,10 @@ const getPostData = (slug: string) => {
   return { post, image, authorImage };
 };
 
-export default function BlogPostPage({ params }: { params: { slug: string } }) {
-  const { post, image, authorImage } = getPostData(params.slug);
+export default function BlogPostPage() {
+  const params = useParams();
+  const slug = Array.isArray(params.slug) ? params.slug[0] : params.slug;
+  const { post, image, authorImage } = getPostData(slug);
 
   if (!post) {
     return (

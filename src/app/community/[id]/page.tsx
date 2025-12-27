@@ -1,3 +1,4 @@
+
 'use client';
 import { useState, useEffect, useRef } from 'react';
 import {
@@ -18,7 +19,7 @@ import {
   serverTimestamp,
   doc,
 } from 'firebase/firestore';
-import { useRouter } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import {
   Loader2,
   Send,
@@ -100,8 +101,9 @@ const communityDetails: Record<string, { name: string; icon: React.ElementType }
   'fashion-design': { name: 'Fashion & Design', icon: Palette },
 };
 
-export default function ChatRoomPage({ params }: { params: { id: string } }) {
-  const { id: communityId } = params;
+export default function ChatRoomPage() {
+  const params = useParams();
+  const communityId = Array.isArray(params.id) ? params.id[0] : params.id;
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
   const router = useRouter();
