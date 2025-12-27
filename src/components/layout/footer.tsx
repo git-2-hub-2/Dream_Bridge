@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -100,6 +99,12 @@ export function Footer() {
               className="text-sm hover:underline underline-offset-4"
             >
               About Us
+            </Link>
+             <Link
+              href="/blog"
+              className="text-sm hover:underline underline-offset-4"
+            >
+              Blog
             </Link>
              <Link
               href="/faqs"
