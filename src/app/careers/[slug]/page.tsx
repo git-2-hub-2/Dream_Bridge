@@ -2,7 +2,6 @@
 'use client';
 
 import Image from 'next/image';
-import { useParams } from 'next/navigation';
 import {
   Card,
   CardContent,
@@ -45,7 +44,7 @@ const careerData: Record<string, any> = {
     ],
     groundReality: 'Highs: The creative satisfaction of bringing an idea to life, working in collaborative teams, and the flexibility that often comes with developer roles. Lows: The work can be repetitive at times, and dealing with vague requirements or difficult clients (in freelance/agency settings) can be challenging.',
     resources: [
-      { title: 'HackerRank', link: '#' },
+      { title: 'HackerRank', link: 'https://www.hackerrank.com/' },
       { title: 'LeetCode', link: '#' },
       { title: 'GitHub', link: '#' },
     ],
@@ -796,8 +795,8 @@ const careerData: Record<string, any> = {
     heroImageId: 'about-hero',
     description: 'Agricultural scientists research ways to improve the efficiency and safety of agricultural products and processes.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '6,00,000 Rupees / year' },
-      { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+      { icon: DollarSign, label: 'Average Salary', value: '6L-14L Rupees / year' },
+      { icon: BarChart, label: 'Job Growth', value: '6%' },
       { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Govt. & private sector)' },
     ],
     groundReality: 'Highs: Playing a key role in feeding the world and make farming more sustainable. The work can involve a satisfying mix of lab research and hands-on fieldwork. Lows: Research can be slow, and funding can be dependent on grants. The work is often tied to seasonal cycles.',
@@ -810,8 +809,8 @@ const careerData: Record<string, any> = {
     heroImageId: 'about-hero',
     description: 'Horticulturists cultivate fruits, vegetables, nuts, and ornamental plants. They work to improve crop yield, quality, and resistance to disease.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '5,00,000 Rupees / year' },
-      { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+      { icon: DollarSign, label: 'Average Salary', value: '4L-10L Rupees / year' },
+      { icon: BarChart, label: 'Job Growth', value: '4%' },
       { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Diverse opportunities)' },
     ],
     groundReality: 'Highs: A career for those who genuinely love working with plants. You get to be outdoors and see the direct results of your care and effort. Lows: The work is physically demanding and subject to the whims of weather and pests. The pay may not be as high as in other scientific fields.',
@@ -824,8 +823,8 @@ const careerData: Record<string, any> = {
     heroImageId: 'about-hero',
     description: 'Environmental consultants advise organizations on how to comply with environmental regulations and reduce their environmental impact.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '6,50,000 Rupees / year' },
-      { icon: BarChart, label: 'Job Growth', value: '6% (Faster than average)' },
+      { icon: DollarSign, label: 'Average Salary', value: '7L-18L Rupees / year' },
+      { icon: BarChart, label: 'Job Growth', value: '8% (Faster than average)' },
        { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Growing field)' },
     ],
     groundReality: 'Highs: You get to be a problem-solver for the planet, helping companies become more sustainable. The work is important and varied. Lows: You often have to deliver bad news or costly recommendations to clients. The work can involve a lot of dense reports and navigating complex legal regulations.',
@@ -838,9 +837,9 @@ const careerData: Record<string, any> = {
     heroImageId: 'about-hero',
     description: 'Wildlife conservationists work to protect wildlife and their habitats. They may conduct research, manage protected areas, or work on policy and education.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '6,00,000 Rupees / year' },
-      { icon: BarChart, label: 'Job Growth', value: '1% (Little or no change)' },
-       { icon: Briefcase, label: 'Job Availability', value: 'Low (Highly competitive)' },
+      { icon: DollarSign, label: 'Average Salary', value: '3L-7L Rupees / year' },
+      { icon: BarChart, label: 'Job Growth', value: '5% (Little or no change)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'Low (Govt./NGO Limited)' },
     ],
     groundReality: 'Highs: A true passion-driven career for animal lovers. The fieldwork can take you to incredible, remote places. Lows: It\'s a very competitive field with low pay and high educational requirements. The work can be physically demanding and emotionally draining when conservation efforts fail.',
     resources: [{ title: 'Wildlife Conservation Society', link: '#' }],
@@ -852,7 +851,7 @@ const careerData: Record<string, any> = {
     heroImageId: 'about-hero',
     description: 'Forestry officers manage forests for conservation, recreation, and timber production. They oversee activities like planting, harvesting, and fire prevention.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '7,00,000 Rupees / year' },
+      { icon: DollarSign, label: 'Average Salary', value: ' 6L-12L Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '1% (Little or no change)' },
        { icon: Briefcase, label: 'Job Availability', value: 'Low (Mainly government jobs)' },
     ],
@@ -880,8 +879,8 @@ const careerData: Record<string, any> = {
     heroImageId: 'feature-community',
     description: 'Coaches instruct athletes on the fundamentals of a sport and prepare them for competition.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '5,00,000 Rupees / year' },
-      { icon: BarChart, label: 'Job Growth', value: '11% (Much faster than average)' },
+      { icon: DollarSign, label: 'Average Salary', value: '4L-12L Rupees / year' },
+      { icon: BarChart, label: 'Job Growth', value: '9% (Much faster than average)' },
        { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Many levels)' },
     ],
     groundReality: 'Highs: The fulfillment of mentoring athletes and building a winning team. It\'s a career of leadership and strategy. Lows: The hours are long and often include nights and weekends. Your job security is often tied directly to your team\'s win-loss record.',
@@ -908,7 +907,7 @@ const careerData: Record<string, any> = {
     heroImageId: 'feature-community',
     description: 'Fitness trainers and instructors lead, instruct, and motivate individuals or groups in exercise activities.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '4,00,000 Rupees / year' },
+      { icon: DollarSign, label: 'Average Salary', value: '3L-8L Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '14% (Much faster than average)' },
        { icon: Briefcase, label: 'Job Availability', value: 'High (Gyms, freelance)' },
     ],
@@ -922,8 +921,8 @@ const careerData: Record<string, any> = {
     heroImageId: 'hero',
     description: 'Physical education (PE) teachers instruct students in sports, physical fitness, and health.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '5,50,000 Rupees / year' },
-      { icon: BarChart, label: 'Job Growth', value: '4% (As fast as average)' },
+      { icon: DollarSign, label: 'Average Salary', value: '4L-9L Rupees / year' },
+      { icon: BarChart, label: 'Job Growth', value: '2-3% (As fast as average)' },
        { icon: Briefcase, label: 'Job Availability', value: 'High (In schools)' },
     ],
     groundReality: 'Highs: A great way to share your love of sports and fitness with kids. You get to be active all day. Lows: It can be challenging to manage a large group of energetic kids. PE programs are often the first to face budget cuts in schools.',
@@ -936,7 +935,7 @@ const careerData: Record<string, any> = {
     heroImageId: 'feature-community',
     description: 'Social workers help people solve and cope with problems in their everyday lives. They work with individuals, families, and communities.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '4,00,000 Rupees / year' },
+      { icon: DollarSign, label: 'Average Salary', value: '3L-4L Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '7% (Faster than average)' },
       { icon: Briefcase, label: 'Job Availability', value: 'High (Govt. and NGOs)' },
     ],
@@ -950,9 +949,9 @@ const careerData: Record<string, any> = {
     heroImageId: 'feature-community',
     description: 'Program managers in non-governmental organizations (NGOs) plan, execute, and oversee programs that aim to achieve the organization\'s mission.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '7,00,000 Rupees / year' },
-      { icon: BarChart, label: 'Job Growth', value: 'Varies' },
-      { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Competitive)' },
+      { icon: DollarSign, label: 'Average Salary', value: '6L-9L Rupees / year' },
+      { icon: BarChart, label: 'Job Growth', value: '6%' },
+      { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Competitive & Funding Dependent)' },
     ],
     groundReality: 'Highs: You get to lead projects that are directly aligned with a cause you care about. The work is mission-driven and impactful. Lows: The non-profit world is often under-funded, so you have to do more with less. The pressure to achieve results and report to donors can be intense.',
     resources: [{ title: 'InsideNGO', link: '#' }],
@@ -964,8 +963,8 @@ const careerData: Record<string, any> = {
     heroImageId: 'feature-community',
     description: 'Community organizers work to build power within communities to bring about social change. They identify common problems and unite people to take action.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '3,50,000 Rupees / year' },
-      { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+      { icon: DollarSign, label: 'Average Salary', value: '4L-8L Rupees / year' },
+      { icon: BarChart, label: 'Job Growth', value: '5%' },
        { icon: Briefcase, label: 'Job Availability', value: 'Low (Mainly non-profits)' },
     ],
     groundReality: 'Highs: Empowering people to fight for change in their own communities is incredibly rewarding. It\'s grassroots activism at its finest. Lows: The pay is very low, and the hours are long and irregular. The work is often a slow, uphill battle against powerful interests, which can be frustrating.',
@@ -978,7 +977,7 @@ const careerData: Record<string, any> = {
     heroImageId: 'feature-dashboard',
     description: 'Fundraising specialists (or development officers) raise money for non-profit organizations from individuals, foundations, and corporations.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '5,50,000 Rupees / year' },
+      { icon: DollarSign, label: 'Average Salary', value: '5L-12L Rupees / year' },
       { icon: BarChart, label: 'Job Growth', value: '9% (Faster than average)' },
        { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Demand in non-profits)' },
     ],
@@ -992,8 +991,8 @@ const careerData: Record<string, any> = {
     heroImageId: 'feature-community',
     description: 'Human rights advocates work to protect and promote human rights around the world through research, advocacy, and litigation.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: 'Varies Widely' },
-      { icon: BarChart, label: 'Job Growth', value: 'Varies' },
+      { icon: DollarSign, label: 'Average Salary', value: '5L-12L(Varies Widely)' },
+      { icon: BarChart, label: 'Job Growth', value: '4%' },
        { icon: Briefcase, label: 'Job Availability', value: 'Low (Highly competitive)' },
     ],
     groundReality: 'Highs: A deeply meaningful career fighting for justice and giving a voice to the voiceless. Lows: The work is emotionally harrowing, as you are exposed to the worst of human behavior. The field is highly competitive, the pay is often low, and the risk of burnout is very high.',
@@ -1006,7 +1005,7 @@ const careerData: Record<string, any> = {
     heroImageId: 'hero',
     description: 'Pilots fly and navigate airplanes, helicopters, and other aircraft.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '15,00,000+ Rupees / year' },
+      { icon: DollarSign, label: 'Average Salary', value: '20L-60L rupees per year' },
       { icon: BarChart, label: 'Job Growth', value: '4% (As fast as average)' },
       { icon: Briefcase, label: 'Job Availability', value: 'Moderate (High training cost)' },
     ],
@@ -1020,7 +1019,7 @@ const careerData: Record<string, any> = {
     heroImageId: 'feature-dashboard',
     description: 'Supply chain managers oversee and coordinate the entire process of getting a product from supplier to consumer.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '₹10L – ₹22L' },
+      { icon: DollarSign, label: 'Average Salary', value: '10L-22L rupees/year' },
       { icon: BarChart, label: 'Job Growth', value: '10%' },
        { icon: Briefcase, label: 'Job Availability', value: 'Very High (Integral to business)' },
     ],
@@ -1034,7 +1033,7 @@ const careerData: Record<string, any> = {
     heroImageId: 'feature-dashboard',
     description: 'Logistics analysts analyze and coordinate an organization\'s supply chain. They manage the entire life cycle of a product, from acquisition to distribution.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '₹6L – ₹14L' },
+      { icon: DollarSign, label: 'Average Salary', value: '₹6L-14L rupees/year' },
       { icon: BarChart, label: 'Job Growth', value: '18%' },
       { icon: Briefcase, label: 'Job Availability', value: 'High (Tech-driven logistics)' },
     ],
@@ -1048,7 +1047,7 @@ const careerData: Record<string, any> = {
     heroImageId: 'about-hero',
     description: 'Transport planners develop strategies to meet the transportation needs of people and goods, working on projects like public transit systems, road networks, and cycling infrastructure.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '₹7L – ₹15L' },
+      { icon: DollarSign, label: 'Average Salary', value: '7L-15L rupees/year' },
       { icon: BarChart, label: 'Job Growth', value: '6%' },
        { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Public & private sector)' },
     ],
@@ -1062,7 +1061,7 @@ const careerData: Record<string, any> = {
     heroImageId: 'feature-dashboard',
     description: 'Shipping coordinators manage the logistics of sending and receiving products, preparing shipping documents, and tracking shipments.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '₹4L – ₹8L' },
+      { icon: DollarSign, label: 'Average Salary', value: '4L-8L rupees/year' },
       { icon: BarChart, label: 'Job Growth', value: '5%' },
        { icon: Briefcase, label: 'Job Availability', value: 'High (Core to commerce)' },
     ],
@@ -1076,7 +1075,7 @@ const careerData: Record<string, any> = {
     heroImageId: 'hero',
     description: 'Renewable energy engineers design and develop systems that harness energy from sources like the sun, wind, and water.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '₹6L – ₹12L' },
+      { icon: DollarSign, label: 'Average Salary', value: '6,00,000-12,00,000 rupees/year' },
       { icon: BarChart, label: 'Job Growth', value: '9% (High Growth)' },
        { icon: Briefcase, label: 'Job Availability', value: 'High (Growing sector)' },
     ],
@@ -1090,7 +1089,7 @@ const careerData: Record<string, any> = {
     heroImageId: 'hero',
     description: 'Petroleum engineers design and develop methods for extracting oil and gas from deposits below the Earth\'s surface.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '₹8L – ₹18L' },
+      { icon: DollarSign, label: 'Average Salary', value: '8,00,000-18,00,000 rupees/year' },
       { icon: BarChart, label: 'Job Growth', value: '2%' },
       { icon: Briefcase, label: 'Job Availability', value: 'Low (Cyclical industry)' },
     ],
@@ -1104,7 +1103,7 @@ const careerData: Record<string, any> = {
     heroImageId: 'feature-dashboard',
     description: 'Utility operations managers oversee the generation, transmission, and distribution of electricity, gas, or water.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '₹12L – ₹25L' },
+      { icon: DollarSign, label: 'Average Salary', value: '12,00,000-25,00,000 rupees/year' },
       { icon: BarChart, label: 'Job Growth', value: '5%' },
       { icon: Briefcase, label: 'Job Availability', value: 'Moderate (Aging workforce)' },
     ],
@@ -1118,7 +1117,7 @@ const careerData: Record<string, any> = {
     heroImageId: 'feature-community',
     description: 'EHS specialists ensure that organizations comply with environmental regulations and maintain a safe workplace for employees.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '₹5L – ₹11L' },
+      { icon: DollarSign, label: 'Average Salary', value: '5,00,000-11,00,000 rupees/year' },
       { icon: BarChart, label: 'Job Growth', value: '7% (As fast as average)' },
        { icon: Briefcase, label: 'Job Availability', value: 'high (Required in many industries)' },
     ],
@@ -1132,7 +1131,7 @@ const careerData: Record<string, any> = {
     heroImageId: 'hero',
     description: 'Power plant operators and technicians control the machinery that generates electricity. They monitor and maintain systems in power plants.',
     stats: [
-      { icon: DollarSign, label: 'Average Salary', value: '₹4L – ₹8L' },
+      { icon: DollarSign, label: 'Average Salary', value: '4,00,000-8,00,000 rupees/year' },
       { icon: BarChart, label: 'Job Growth', value: '3%' },
       { icon: Briefcase, label: 'Job Availability', value: 'Moderate (but stable)' },
     ],
@@ -1150,7 +1149,9 @@ const careerData: Record<string, any> = {
       { icon: BarChart, label: 'Job Growth', value: '5% (steady but highly competitive)' },
        { icon: Briefcase, label: 'Job Availability', value: 'Low (Highly competitive)' },
     ],
-    groundReality: 'Highs: The dream of bringing your creative vision to life and seeing people wear your art. It\'s a fast-paced, glamorous industry. Lows: It is an intensely competitive and often cut-throat industry. The pressure to create new, successful collections season after season is immense, and success is far from guaranteed.',
+    groundReality: 'HIGHS:Creative Fulfillment: Seeing a 2D sketch evolve into a tangible garment worn by people.
+
+Cultural Influence: The potential to define the "look" of a generation or start a global trend.',
     resources: [{ title: 'Council of Fashion Designers of America (CFDA)', link: '#' }],
     exams: ['A degree in fashion design is the typical path. A strong portfolio is essential.'],
     keySkills: ['Creativity', 'Drawing', 'Sewing/Draping', 'Trend Awareness'],
@@ -1229,9 +1230,8 @@ const getCareerData = (slug: string) => {
 };
 
 
-export default function CareerPage() {
-  const params = useParams();
-  const slug = Array.isArray(params.slug) ? params.slug[0] : params.slug;
+export default function CareerPage({ params }: { params: { slug: string } }) {
+  const { slug } = params;
   const data = getCareerData(slug);
 
   return (

@@ -119,7 +119,7 @@ export default function ChatRoomPage() {
   const { data: userData, isLoading: isUserDataLoading } = useDoc(userDocRef);
 
   const messagesQuery = useMemoFirebase(() => {
-    if (!firestore) return null;
+    if (!firestore || !communityId) return null;
     return query(
       collection(firestore, 'community_messages', communityId, 'messages'),
       orderBy('createdAt', 'asc'),
