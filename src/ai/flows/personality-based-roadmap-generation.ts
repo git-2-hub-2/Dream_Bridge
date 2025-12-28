@@ -10,7 +10,17 @@
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import {z} from 'zod';
+import { careerTreeData } from '@/lib/career-tree-data';
+
+// Flatten the career tree to get a simple list of available careers
+const availableCareers = careerTreeData.flatMap(category => 
+    category.careers.map(career => ({
+        slug: career.slug,
+        title: career.title,
+    }))
+);
+
 
 const RoadmapInputSchema = z.object({
   personalityTraits: z
@@ -45,14 +55,21 @@ const prompt = ai.definePrompt({
   output: {schema: RoadmapOutputSchema},
   prompt: `You are a career guidance counselor specializing in helping early school students discover potential career paths.
 
-  Based on the following information about the student, generate a personalized career roadmap that includes 3-5 potential career paths aligned with their interests, strengths, and learning style. For each career path, provide a title, a URL-friendly slug, and a brief one-sentence description.
+  Based on the following information about the student, generate a personalized career roadmap that includes 3-5 potential career paths aligned with their interests, strengths, and learning style.
 
-  Personality Traits: {{{personalityTraits}}}
-  Interests: {{{interests}}}
-  Skills: {{{skills}}}
-  Learning Style: {{{learningStyle}}}
+  CRITICAL: You MUST choose careers exclusively from the following list of available career paths. Do not invent new ones.
+  Available Careers:
+  ${availableCareers.map(c => `- ${c.title} (slug: ${c.slug})`).join('\n')}
 
-  Respond with a JSON object containing a "careerPaths" array.`,
+  For each recommended career path, you must provide the exact title, the exact URL-friendly slug from the list, and a brief one-sentence description of why it fits the student.
+
+  Student's Information:
+  - Personality Traits: {{{personalityTraits}}}
+  - Interests: {{{interests}}}
+  - Skills: {{{skills}}}
+  - Learning Style: {{{learningStyle}}}
+
+  Respond with a JSON object containing a "careerPaths" array. Ensure the 'slug' and 'title' in your response exactly match an entry from the provided list.`,
 });
 
 const generateRoadmapFlow = ai.defineFlow(
