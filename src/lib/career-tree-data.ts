@@ -8,12 +8,14 @@ export const careerTreeData = [
         { title: 'Business Consultant', slug: 'business-consultant'},
         { title: 'Human Resources Manager', slug: 'human-resources-manager'},
         { title: 'Investment Banker', slug: 'investment-banker'},
+        { title: 'Auditor', slug: 'auditor'},
       ],
     },
     {
       name: 'Technology & Engineering',
       careers: [
         { title: 'Software Developer', slug: 'software-developer' },
+        { title: 'Software Engineer', slug: 'software-engineer' },
         { title: 'Data Scientist', slug: 'data-scientist' },
         { title: 'Cybersecurity Specialist', slug: 'cybersecurity-specialist' },
         { title: 'Mechanical Engineer', slug: 'mechanical-engineer' },
@@ -23,6 +25,7 @@ export const careerTreeData = [
     {
       name: 'Healthcare & Medicine',
       careers: [
+        { title: 'Doctor', slug: 'doctor' },
         { title: 'Physician', slug: 'physician' },
         { title: 'Surgeon', slug: 'surgeon' },
         { title: 'Nurse', slug: 'nurse' },

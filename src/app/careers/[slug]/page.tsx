@@ -172,6 +172,22 @@ const careerData: Record<string, any> = {
     exams: ['CPA (Certified Public Accountant) is a key certification for public accountants.'],
     keySkills: ['Attention to Detail', 'Tax Law', 'Auditing', 'Bookkeeping'],
   },
+  'auditor': {
+    title: 'Auditor',
+    heroImageId: 'feature-dashboard',
+    description: 'Auditors independently check and verify the financial records and statements of organizations to ensure they are accurate and comply with laws and regulations.',
+    stats: [
+      { icon: DollarSign, label: 'Average Salary', value: '8,50,000 Rupees / year' },
+      { icon: BarChart, label: 'Job Growth', value: '6% (Faster than average)' },
+      { icon: Briefcase, label: 'Job Availability', value: 'High (Est. 10,000+/year)' },
+    ],
+    groundReality: 'Highs: It\'s like being a financial detective. You play a crucial role in maintaining trust and integrity in the business world. The work is stable and provides a strong foundation for a career in finance. Lows: The work can be highly repetitive and involves a lot of box-ticking. You are often seen as an outsider by the company you are auditing, and the travel can be extensive during busy season.',
+    resources: [
+      { title: 'The Institute of Internal Auditors (IIA)', link: '#' },
+    ],
+    exams: ['Certifications like Certified Internal Auditor (CIA) or Certified Public Accountant (CPA) are standard.'],
+    keySkills: ['Attention to Detail', 'Skepticism', 'Accounting', 'Communication'],
+  },
   'business-consultant': {
     title: 'Business Consultant',
     heroImageId: 'career-software-engineer',
@@ -222,6 +238,23 @@ const careerData: Record<string, any> = {
     ],
     exams: ['FINRA licenses like the Series 7 and Series 63 are often required.'],
     keySkills: ['Financial Modeling', 'Valuation', 'Negotiation', 'High Stamina'],
+  },
+    'doctor': {
+    title: 'Doctor',
+    heroImageId: 'feature-community',
+    description: 'Doctors diagnose and treat injuries or illnesses. They examine patients; take medical histories; prescribe medications; and order, perform, and interpret diagnostic tests.',
+    stats: [
+      { icon: DollarSign, label: 'Average Salary', value: '18,00,000+ Rupees / year' },
+      { icon: BarChart, label: 'Job Growth', value: '3% (As fast as average)' },
+       { icon: Briefcase, label: 'Job Availability', value: 'High (Est. 25,000+/year)' },
+    ],
+    groundReality: 'Highs: The profound satisfaction of helping and healing people. It\'s a highly respected and intellectually stimulating career where you make a direct impact on lives. Lows: The path to becoming a physician is incredibly long and expensive. The job involves high-stakes decisions, immense responsibility, and can be emotionally and physically draining.',
+    resources: [
+      { title: 'American Medical Association (AMA)', link: '#' },
+      { title: 'Khan Academy - MCAT', link: '#' },
+    ],
+    exams: ['MCAT (Medical College Admission Test) is required for medical school. USMLE (United States Medical Licensing Examination) is required for licensure.'],
+    keySkills: ['Empathy', 'Problem-Solving', 'Communication', 'Medical Knowledge'],
   },
     'physician': {
     title: 'Physician',
@@ -1231,9 +1264,10 @@ const getCareerData = (slug: string) => {
 };
 
 
-export default function CareerPage({ params }: { params: { slug: string } }) {
-  const { slug } = useParams();
-  const data = getCareerData(slug);
+export default function CareerPage() {
+  const params = useParams();
+  const slug = Array.isArray(params.slug) ? params.slug[0] : params.slug;
+  const data = getCareerData(slug as string);
 
   return (
     <div className="bg-background">
