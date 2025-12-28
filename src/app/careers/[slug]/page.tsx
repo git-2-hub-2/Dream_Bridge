@@ -13,6 +13,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { DollarSign, BarChart, BookOpen, User, Star, Briefcase } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { useParams } from 'next/navigation';
 
 const careerData: Record<string, any> = {
   'software-engineer': {
@@ -1231,7 +1232,7 @@ const getCareerData = (slug: string) => {
 
 
 export default function CareerPage({ params }: { params: { slug: string } }) {
-  const { slug } = params;
+  const { slug } = useParams();
   const data = getCareerData(slug);
 
   return (
