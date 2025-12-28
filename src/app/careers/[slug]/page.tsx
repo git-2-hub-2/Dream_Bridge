@@ -513,7 +513,7 @@ const careerData: Record<string, any> = {
     ],
     groundReality: 'Highs: The ability to use research and data to influence important decisions and improve society. The work is intellectually stimulating and mission-driven. Lows: Change can be slow and political, and your well-researched recommendations may be ignored for political reasons. The work is often behind-the-scenes with little public recognition.',
     resources: [{ title: 'Association for Public Policy Analysis and Management', link: '#' }],
-    exams: ['No single exam. Advanced degrees in public policy or a related field are common.'],
+    exams: ['A master\'s degree in public policy or a related field is common.'],
     keySkills: ['Research', 'Writing', 'Data Analysis', 'Critical Thinking'],
   },
   'diplomat': {
@@ -1183,9 +1183,9 @@ const careerData: Record<string, any> = {
       { icon: BarChart, label: 'Job Growth', value: '5% (steady but highly competitive)' },
        { icon: Briefcase, label: 'Job Availability', value: 'Low (Highly competitive)' },
     ],
-    groundReality: 'HIGHS:Creative Fulfillment: Seeing a 2D sketch evolve into a tangible garment worn by people.
+    groundReality: `HIGHS:Creative Fulfillment: Seeing a 2D sketch evolve into a tangible garment worn by people.
 
-Cultural Influence: The potential to define the "look" of a generation or start a global trend.',
+Cultural Influence: The potential to define the "look" of a generation or start a global trend.`,
     resources: [{ title: 'Council of Fashion Designers of America (CFDA)', link: '#' }],
     exams: ['A degree in fashion design is the typical path. A strong portfolio is essential.'],
     keySkills: ['Creativity', 'Drawing', 'Sewing/Draping', 'Trend Awareness'],
@@ -1367,3 +1367,6 @@ export default function CareerPage() {
     </div>
   );
 }
+
+    
+    
